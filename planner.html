@@ -103,7 +103,7 @@
 
   main {
     display: grid;
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 1fr;
     gap: 16px;
     padding: 16px;
     align-items: start;
@@ -122,13 +122,22 @@
   .card .body { padding: 12px 14px; }
 
   /* Library */
-  .library { position: sticky; top: 76px; max-height: calc(100vh - 92px); display: flex; flex-direction: column; }
-  .lib-filters { display: grid; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
-  .lib-filters .row { display: flex; gap: 6px; }
-  .lib-filters .row > * { flex: 1; min-width: 0; }
+  .lib-filters {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+  }
+  .lib-filters input[type=search] { flex: 1 1 240px; min-width: 0; }
+  .lib-filters select { flex: 0 1 auto; min-width: 0; }
+  .lib-filters .lib-hint { flex-basis: 100%; }
   .lib-hint { font-size: 12px; color: var(--muted); }
   .lib-hint b { color: var(--accent); }
-  .lib-list { overflow-y: auto; padding: 8px; display: grid; gap: 6px; }
+  .lib-list {
+    padding: 12px 14px; display: grid; gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  #librarySection, #week { scroll-margin-top: 130px; }
+  .meal.dim { opacity: .4; }
+  .meal.dim:hover { opacity: .8; }
   .meal {
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -192,7 +201,7 @@
   .bar .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* Bottom panels */
-  .bottom { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
   .stat { background: var(--surface-2); border-radius: 8px; padding: 10px; }
   .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
@@ -223,6 +232,17 @@
   }
   .toast.show { opacity: 1; }
 
+  .pickbar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20;
+    display: none; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--on-accent);
+    padding: 8px 8px 8px 16px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    max-width: calc(100vw - 32px); font-size: 13px;
+  }
+  .pickbar.show { display: flex; }
+  .pickbar button { border: none; background: rgba(255,255,255,.2); color: inherit; border-radius: 999px; padding: 4px 12px; }
+  .pickbar button:hover { background: rgba(255,255,255,.3); }
+
   dialog {
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -246,9 +266,9 @@
   }
 
   @media (max-width: 900px) {
-    main { grid-template-columns: 1fr; }
-    .library { position: static; max-height: 60vh; }
-    .bottom { grid-column: 1; grid-template-columns: 1fr; }
+    .bottom { grid-template-columns: 1fr; }
+    header { position: static; }
+    #librarySection, #week { scroll-margin-top: 12px; }
     .week-nav strong { min-width: 0; }
   }
 </style>
@@ -278,11 +298,13 @@
 <div id="banner" class="banner"></div>
 
 <main>
-  <aside class="card library">
+
+  <section class="week" id="week"></section>
+
+  <section class="card library" id="librarySection">
     <h2>Meals <span class="tag" id="mealCount"></span></h2>
     <div class="lib-filters">
       <input type="search" id="search" placeholder="Search meals or ingredients…">
-      <div class="row">
         <select id="catFilter">
           <option value="">All categories</option>
           <option>Breakfast</option>
@@ -297,7 +319,6 @@
           <option value="iron">Most iron</option>
           <option value="name">A–Z</option>
         </select>
-      </div>
       <label class="check"><input type="checkbox" id="saleOnly"> Only meals with offers</label>
       <div class="lib-hint" id="libHint"></div>
     </div>
@@ -306,9 +327,7 @@
       <div class="goal-grid" id="goalInputs"></div>
     </details>
     <div class="lib-list" id="library"></div>
-  </aside>
-
-  <section class="week" id="week"></section>
+  </section>
 
   <div class="bottom">
     <section class="card">
@@ -332,6 +351,8 @@
   <div class="files" id="reportFiles"></div>
   <pre id="reportText"></pre>
 </dialog>
+
+<div class="pickbar" id="pickbar"><span id="pickText"></span><button id="pickCancel">Cancel</button></div>
 
 <div class="toast" id="toast"></div>
 
@@ -369,14 +390,16 @@
   const discounts = DATA.discounts;
   const offers = discounts ? discounts.offers : [];
 
-  // Group ingredient spellings ("Tomato"/"Tomatoes", "Avacado"/"Avocado") under one key
-  const ALIASES = { avacado: "avocado", borocolli: "broccoli" };
+  // Duplicate spellings ("Tomato"/"Tomatoes", "Avacado"/"Avocado") share one key.
+  // The mapping comes from ingredients.py, the same rules scheduler.py uses.
+  const ING_MAP = DATA.ingredients || {};
   function ingKey(name) {
-    let k = name.trim().toLowerCase();
-    k = ALIASES[k] || k;
-    if (k.endsWith("oes")) k = k.slice(0, -2);
-    else if (k.endsWith("s") && !k.endsWith("ss") && k.length > 4) k = k.slice(0, -1);
-    return k;
+    const hit = ING_MAP[name.trim()];
+    return hit ? hit.key : name.trim().toLowerCase();
+  }
+  function ingName(name) {
+    const hit = ING_MAP[name.trim()];
+    return hit ? hit.name : name.trim();
   }
 
   // ingredient key -> sorted offers (cheapest first)
@@ -595,8 +618,9 @@
       class: cls,
       onclick: () => {
         selected = isSel ? null : { date: iso(date), slot };
-        if (selected) document.getElementById("catFilter").value = slot;
         render();
+        if (selected) setTimeout(() =>
+          document.getElementById("librarySection").scrollIntoView({ block: "start" }));
       },
       ondragover: e => { e.preventDefault(); node.classList.add("dragover"); },
       ondragleave: () => node.classList.remove("dragover"),
@@ -611,7 +635,7 @@
         ? [el("div", { class: "title" }, meal.title),
            el("div", { class: "sub" }, round(meal.nutrition.protein_g) + "g protein · " + round(meal.nutrition.kcal) + " kcal",
              meal.saleIngredients.length ? el("span", { class: "tag sale", style: "margin-left:6px" }, "🏷 " + meal.saleIngredients.length) : null)]
-        : el("div", { class: "placeholder" }, isSel ? "Pick a meal from the list →" : "Click to choose"));
+        : el("div", { class: "placeholder" }, isSel ? "Pick a meal below ↓" : "Click to choose"));
     return node;
   }
 
@@ -646,13 +670,16 @@
       name: (a, b) => a.title.localeCompare(b.title),
     };
     list.sort(sorters[sort]);
+    // While filling a slot, meals that fit it come first; the others stay visible but dimmed
+    const fits = m => !selected || m.categories.includes(selected.slot);
+    if (selected) list.sort((a, b) => fits(b) - fits(a));
 
     document.getElementById("mealCount").textContent = list.length + " / " + meals.length;
     const hint = document.getElementById("libHint");
     hint.innerHTML = "";
     if (selected) {
       const d = new Date(selected.date + "T00:00");
-      hint.append("Filling ", el("b", {}, fmtDay.format(d) + " " + selected.slot), ". Click a meal, or drag it onto any slot.");
+      hint.append("Filling ", el("b", {}, fmtDay.format(d) + " " + selected.slot), ". Meals for " + selected.slot + " are shown first; the others are dimmed but can still be picked.");
     } else {
       hint.append("Click a slot, then a meal — or drag meals onto the week.");
     }
@@ -667,7 +694,7 @@
         return i + ": " + o.title + " (" + o.store + " " + euro(o.price) + ")";
       }).join("\n");
       wrap.append(el("div", {
-        class: "meal", draggable: "true",
+        class: "meal" + (fits(m) ? "" : " dim"), draggable: "true",
         title: m.ingredients.join(", ") + (saleTitles ? "\n\nOn offer:\n" + saleTitles : ""),
         ondragstart: e => e.dataTransfer.setData("text/plain", m.title),
         onclick: () => assignFromLibrary(m),
@@ -697,18 +724,21 @@
       return;
     }
     const date = new Date(selected.date + "T00:00");
-    setMeal(date, selected.slot, meal);
+    const slot = selected.slot;
+    setMeal(date, slot, meal);
+    toast(meal.title + " → " + fmtDay.format(date) + " " + slot);
 
     // Move selection to the next empty slot of the same type
     const dates = weekDates();
     const start = dates.findIndex(d => iso(d) === selected.date);
     selected = null;
     for (let i = start + 1; i < dates.length; i++) {
-      const s = document.getElementById("catFilter").value || meal.categories[0];
-      if (!getMeal(dates[i], s)) { selected = { date: iso(dates[i]), slot: s }; break; }
+      if (!getMeal(dates[i], slot)) { selected = { date: iso(dates[i]), slot }; break; }
     }
     saveState();
     render();
+    if (!selected) setTimeout(() =>
+      document.getElementById("week").scrollIntoView({ block: "start" }));
   }
 
   function shoppingItems() {
@@ -718,13 +748,13 @@
       if (!m) continue;
       for (const ing of m.ingredients) {
         const key = ingKey(ing);
-        const item = items.get(key) || { key, name: ing, count: 0, offers: offersByKey.get(key) || [] };
-        if (item.name === item.name.toLowerCase()) item.name = ing;
+        const item = items.get(key) || { key, name: ingName(ing), variants: new Set(), count: 0, offers: offersByKey.get(key) || [] };
+        item.variants.add(ing.trim());
         item.count++;
         items.set(key, item);
       }
     }
-    return [...items.values()].sort((a, b) => a.name.localeCompare(b.name));
+    return [...items.values()].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   }
 
   function renderShopping() {
@@ -742,7 +772,8 @@
           saveState(); renderShopping();
         }
       }),
-      el("div", { class: "item" }, item.name,
+      el("div", { class: "item", title: item.variants.size > 1 ? "Merged: " + [...item.variants].sort().join(", ") : null }, item.name,
+        item.variants.size > 1 ? el("span", { class: "count" }, " (" + item.variants.size + " spellings)") : null,
         item.offers.length ? el("div", { class: "offer" },
           "🏷 " + item.offers[0].title + " · " + item.offers[0].store + " " + euro(item.offers[0].price) +
           (item.offers[0].regularPrice ? " (was " + euro(item.offers[0].regularPrice) + ")" : "") +
@@ -800,7 +831,17 @@
     }
   }
 
+  function renderPickbar() {
+    const bar = document.getElementById("pickbar");
+    bar.classList.toggle("show", !!selected);
+    if (selected) {
+      const d = new Date(selected.date + "T00:00");
+      document.getElementById("pickText").textContent = "Filling " + fmtDay.format(d) + " " + selected.slot + " — click a meal";
+    }
+  }
+
   function render() {
+    renderPickbar();
     renderWeekLabel();
     renderWeek();
     renderLibrary();
@@ -884,14 +925,11 @@
     navigator.clipboard.writeText(text).then(() => toast("Copied"), () => toast("Copy failed"));
   };
   document.getElementById("downloadList").onclick = () => {
-    // Same format as scheduler.py's shopping_list.txt (one ingredient per line, sorted)
-    const names = new Set();
-    for (const d of weekDates()) for (const s of SLOTS) {
-      const m = getMeal(d, s);
-      if (m) m.ingredients.forEach(i => names.add(i));
-    }
-    if (!names.size) return toast("List is empty");
-    const sorted = [...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    // Same format as scheduler.py's shopping_list.txt (one ingredient per line, duplicates merged)
+    const names = shoppingItems().map(i => i.name);
+    if (!names.length) return toast("List is empty");
+    const lower = x => x.toLowerCase();
+    const sorted = names.sort((a, b) => (lower(a) < lower(b) ? -1 : lower(a) > lower(b) ? 1 : 0)); // matches Python's sort
     download("shopping_list.txt", sorted.join("\n") + "\n", "text/plain");
   };
 
@@ -952,6 +990,7 @@
   for (const id of ["search", "catFilter", "sortBy", "saleOnly"]) {
     document.getElementById(id).addEventListener("input", renderLibrary);
   }
+  document.getElementById("pickCancel").onclick = () => { selected = null; render(); };
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && selected) { selected = null; render(); }
   });

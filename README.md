@@ -117,6 +117,20 @@ python3 scheduler.py -nm \
 4. Confirm the import.
 5. Open any event to view nutritional information in the description.
 
+## 🧹 Duplicate Ingredients (`ingredients.py`)
+
+Both shopping lists, the one from `scheduler.py` and the one from the web planner, merge different spellings of the same ingredient:
+
+- case differences: `bay leaf` / `Bay Leaf`
+- plurals: `Tomato` / `Tomatoes`, `Cardamom` / `Cardamoms`
+- typos and synonyms listed in `ALIASES`: `Avacado` → `Avocado`, `Rajma` → `Kidney Beans`
+
+See what gets merged in your `Meals.csv`:
+```bash
+python3 ingredients.py
+```
+If two different names mean the same thing to buy, add a line to `ALIASES` in `ingredients.py`. Both lists pick it up automatically.
+
 ## 🏷️ REWE Discounts (`discounts.py`)
 
 Fetches this week's offers from your REWE market and matches them (German product names) to the ingredients in `Meals.csv`. Output: `discounts.json`.

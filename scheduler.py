@@ -6,6 +6,8 @@ import os
 import random
 from datetime import datetime, time, timedelta
 
+from ingredients import dedupe_ingredients
+
 # ------------------------------------------------------------------
 # Constants
 # ------------------------------------------------------------------
@@ -429,9 +431,11 @@ LOCATION:{EVENT_ADDRESS}"""
 # ------------------------------------------------------------------
 
 
-def write_shopping_list(ingredients, list_filename=OUTPUT_SHOPPING_LIST_FILENAME):
+def write_shopping_list(ingredients, list_filename=OUTPUT_SHOPPING_LIST_FILENAME, vocabulary=None):
+    # Merge duplicate spellings ("Tomato"/"Tomatoes", "Avacado"/"Avocado", ...).
+    # vocabulary = all ingredients in Meals.csv, so names are the same every week.
     with open(list_filename, "w") as f:
-        for item in sorted(ingredients):
+        for item in dedupe_ingredients(ingredients, vocabulary):
             f.write(f"{item}\n")
     return list_filename
 
@@ -616,7 +620,8 @@ def create_schedule_and_list(
     with open(ics_filename, "w") as f:
         f.write("\n".join(ics_content))
 
-    write_shopping_list(unique_ingredients, list_filename)
+    all_ingredients = [i for items in meal_data.values() for meal in items for i in meal["ingredients"]]
+    write_shopping_list(unique_ingredients, list_filename, all_ingredients)
     
     # Generate nutrition report if we have nutritional data
     if daily_nutrition_totals and nutrition_goals:
