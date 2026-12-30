@@ -6,6 +6,8 @@
 
 Plan a week of meals around your nutrition goals and this week's supermarket offers. ProTeen reads your meals from a CSV file and gives you a calendar, a shopping list and a nutrition report.
 
+**📱 Want it on your phone? [Install ProTeen on Android or iPhone](INSTALL.md)**, step by step and without computer knowledge.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/planner-dark.png">
   <img alt="The ProTeen planner showing a full week of meals with nutrition bars for each day" src="images/planner-light.png">

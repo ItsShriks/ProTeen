@@ -2,6 +2,8 @@
 
 One [Capacitor](https://capacitorjs.com) app for both platforms. Its screens are built from [`../planner.html`](../planner.html) and [`../Meals.csv`](../Meals.csv), so changes to the web planner reach the apps the next time you build.
 
+Only want to use the app? Follow the [install guide](../INSTALL.md). This page is for developers.
+
 ## What you need
 
 - [Node.js](https://nodejs.org) 24 or newer, and Python 3
