@@ -17,7 +17,8 @@ public class ProTeenHealthInfoActivity extends Activity {
         text.setTextSize(17);
         text.setText(
             "ProTeen saves the nutrition of meals you mark with \u201cAte it\u201d, and the water you log.\n\n" +
-            "It reads water you logged in other apps, so your daily total is right.\n\n" +
+            "It reads water you logged in other apps, so your daily total is right. If you turn it on in " +
+            "Settings, it also reads the nutrition of the last 7 days to suggest meals and adjust your goals.\n\n" +
             "ProTeen doesn\u2019t send any of this anywhere."
         );
         setContentView(text);

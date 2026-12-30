@@ -220,14 +220,35 @@ body[data-tab="settings"] .week-nav { display: none; }
 @media (prefers-reduced-motion: reduce) { .water-today .arc, .water-today .level { transition: none; } }
 
 /* Which day and time a meal goes to */
-.pick-days { display: flex; gap: .375rem; padding: 0 1rem .75rem; }
+.pick-days { display: flex; gap: .375rem; padding: 0 1rem .75rem; overflow-x: auto; scrollbar-width: none; }
 .pick-times { display: grid; gap: .5rem; padding: 0 1rem; }
 .pick-days button, .pick-times button { border: none; background: var(--bar-bg); min-width: 0; }
-.pick-days button { flex: 1; display: grid; justify-items: center; gap: .125rem; padding: .5rem 0; border-radius: 14px; }
+.pick-days button { flex: 0 0 3.25rem; display: grid; justify-items: center; gap: .125rem; padding: .5rem 0; border-radius: 14px; }
 .pick-days span { font-size: .6875rem; opacity: .8; }
 .pick-times button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; border-radius: 14px; }
 .pick-times span { font-size: .8125rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pick-slot button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 
-/* Days that are over can only be looked at */
-.slot.past { cursor: default; touch-action: auto; opacity: .6; transform: none !important; }
+/* Meals: where the next one goes, and suggestions */
+.filling { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .625rem .625rem .625rem 1rem; border-radius: 16px; background: var(--accent-soft); font-size: 1rem; color: var(--text); }
+.filling span { min-width: 0; }
+.filling small { display: block; font-size: .75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filling button { flex: none; border: none; border-radius: 999px; background: var(--surface); color: var(--accent); font-weight: 600; }
+#suggest:empty { display: none; }
+#suggest { border-bottom: 1px solid var(--border); overflow: visible; max-height: none; }
+#suggest h3 { grid-column: 1 / -1; margin: 0; font-size: 1rem; font-weight: 650; }
+.why { font-size: .8125rem; font-weight: 600; color: var(--protein_g); }
+.elsewhere { margin: .5rem 0 0; font-size: .75rem; color: var(--muted); }
+.health-card p { margin: 0 0 .5rem; }
+.settings .check { display: flex; margin: .75rem 1rem; font-size: 1rem; }
+.settings .banner { border-radius: 22px; }
+[hidden] { display: none !important; }
+
+/* Windows stay clear of the status bar, camera and home bar */
+dialog {
+  --room: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.5rem);
+  inset: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); margin: auto; max-height: var(--room);
+}
+dialog .meal-form { max-height: calc(var(--room) - 3.5rem); }
+#reportDialog[open] { display: flex; flex-direction: column; }
+#reportDialog .report-body { max-height: none; min-height: 0; }

@@ -3,7 +3,7 @@ import HealthKit
 import UIKit
 
 /// Saves the nutrition of meals that were eaten and water to Apple Health.
-/// The only thing it reads is water from other apps, so that the total is right.
+/// Reads water from other apps for the total and, if turned on in Settings, nutrition for suggestions and goals.
 @objc(ProTeenHealthPlugin)
 public class ProTeenHealthPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "ProTeenHealthPlugin"
@@ -12,7 +12,8 @@ public class ProTeenHealthPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "logMeal", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openNutrition", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "logWater", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "readWater", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "readWater", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "readNutrition", returnType: CAPPluginReturnPromise)
     ]
 
     private let store = HKHealthStore()
@@ -133,6 +134,38 @@ public class ProTeenHealthPlugin: CAPPlugin, CAPBridgedPlugin {
                     ]
                 }
                 call.resolve(["drinks": drinks])
+            } catch {
+                call.reject(error.localizedDescription)
+            }
+        }
+    }
+
+    /// {from, to}: the six nutrients with a goal. Answers {entries: [{at, own, key, value}]}.
+    @objc func readNutrition(_ call: CAPPluginCall) {
+        guard HKHealthStore.isHealthDataAvailable() else { return call.reject("Apple Health isn't available on this device.") }
+        guard let from = call.getDouble("from"), let to = call.getDouble("to") else { return call.reject("Invalid period") }
+        let wanted = Self.nutrients.prefix(6)
+        Task {
+            do {
+                // iOS only shows this the first time
+                try await store.requestAuthorization(toShare: [], read: Set(wanted.map { $0.type }))
+                let period = HKQuery.predicateForSamples(
+                    withStart: Date(timeIntervalSince1970: from / 1000), end: Date(timeIntervalSince1970: to / 1000))
+                var entries: [JSObject] = []
+                for nutrient in wanted {
+                    let samples = try await HKSampleQueryDescriptor(
+                        predicates: [.quantitySample(type: nutrient.type, predicate: period)],
+                        sortDescriptors: [SortDescriptor(\.startDate)]).result(for: store)
+                    for sample in samples {
+                        entries.append([
+                            "at": sample.startDate.timeIntervalSince1970 * 1000,
+                            "own": sample.sourceRevision.source == HKSource.default(),
+                            "key": nutrient.key,
+                            "value": sample.quantity.doubleValue(for: nutrient.unit)
+                        ])
+                    }
+                }
+                call.resolve(["entries": entries])
             } catch {
                 call.reject(error.localizedDescription)
             }

@@ -95,6 +95,9 @@ window.PROTEEN_APP = {
   // Water. Reading gives what other apps saved: [{at, ml, source}]
   logWater: drink => ProTeenHealth.logWater(drink),
   readWater: async (from, to) => (await ProTeenHealth.readWater({ from: from.getTime(), to: to.getTime() })).drinks,
+  // Nutrition of a period: [{at, own, key, value}], own if ProTeen saved it. Only asks for access if `ask` is true.
+  readNutrition: async (from, to, ask) =>
+    (await ProTeenHealth.readNutrition({ from: from.getTime(), to: to.getTime(), ask })).entries,
   openHealth: () => ProTeenHealth.openNutrition(),
   // Apple's Liquid Glass tab bar. show() resolves to false before iOS 26, where the web one stays.
   tabs: ios ? {

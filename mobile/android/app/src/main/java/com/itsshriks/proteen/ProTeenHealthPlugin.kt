@@ -35,7 +35,7 @@ import kotlinx.coroutines.sync.withLock
 
 /**
  * Saves the nutrition of meals that were eaten and water to Health Connect.
- * The only thing it reads is water from other apps, so that the total is right.
+ * Reads water from other apps for the total and, if turned on in Settings, nutrition for suggestions and goals.
  */
 @CapacitorPlugin(name = "ProTeenHealth")
 class ProTeenHealthPlugin : Plugin() {
@@ -48,6 +48,7 @@ class ProTeenHealthPlugin : Plugin() {
     private var answer: CompletableDeferred<Unit>? = null
 
     private val writeMeals = HealthPermission.getWritePermission(NutritionRecord::class)
+    private val readMeals = HealthPermission.getReadPermission(NutritionRecord::class)
     private val writeWater = HealthPermission.getWritePermission(HydrationRecord::class)
     private val readWater = HealthPermission.getReadPermission(HydrationRecord::class)
 
@@ -185,6 +186,36 @@ class ProTeenHealthPlugin : Plugin() {
             }
         }
         JSObject().put("drinks", drinks)
+    }
+
+    /** {from, to, ask}: the six nutrients with a goal. Answers {entries: [{at, own, key, value}]}. */
+    @PluginMethod
+    fun readNutrition(call: PluginCall) = run(call) {
+        val client = client()
+        val granted = if (call.getBoolean("ask", false) == true) allowed(client, setOf(readMeals))
+            else client.permissionController.getGrantedPermissions()
+        if (readMeals !in granted) throw Problem("Open Health Connect > App permissions > ProTeen and allow reading nutrition.")
+        val range = TimeRangeFilter.between(
+            Instant.ofEpochMilli(call.data.optLong("from")), Instant.ofEpochMilli(call.data.optLong("to")))
+        val entries = JSArray()
+        for (record in client.readRecords(ReadRecordsRequest(NutritionRecord::class, range)).records) {
+            val values = mapOf(
+                "kcal" to record.energy?.inKilocalories,
+                "protein_g" to record.protein?.inGrams,
+                "fat_g" to record.totalFat?.inGrams,
+                "carbs_g" to record.totalCarbohydrate?.inGrams,
+                "iron_mg" to record.iron?.inMilligrams,
+                "fiber_g" to record.dietaryFiber?.inGrams)
+            for ((key, value) in values) {
+                if (value == null) continue
+                entries.put(JSObject()
+                    .put("at", record.startTime.toEpochMilli())
+                    .put("own", record.metadata.dataOrigin.packageName == context.packageName)
+                    .put("key", key)
+                    .put("value", value))
+            }
+        }
+        JSObject().put("entries", entries)
     }
 
     private fun appName(id: String): String = try {

@@ -31,7 +31,7 @@
 	<key>NSRemindersUsageDescription</key>
 	<string>ProTeen adds your shopping list to the reminders list you choose and keeps it up to date.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>ProTeen reads water you logged in other apps, so your daily total is right.</string>
+	<string>ProTeen reads water from other apps for your daily total and, if you turn it on, nutrition to suggest meals and adjust your goals.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>ProTeen saves the nutrition of meals you mark as eaten, and the water you log.</string>
 	<key>UIApplicationSceneManifest</key>
