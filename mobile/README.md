@@ -39,7 +39,8 @@ After changing `planner.html`, `Meals.csv`, `Recipes.md` or anything in `src/`, 
 - **Four tabs:** Plan (one day at a time), Meals, Shopping and Nutrition.
 - **Add to Calendar** asks which calendar to use, then adds the week with nutrition, ingredients and recipe in the notes. Do it again after changing your plan to update it. Only events that ProTeen added are ever changed.
 - **Add to Reminders** (iPhone) puts what's still to buy into the Reminders list you choose. Each note says when you're cooking with it. Items that are already in the list aren't added twice, and items you typed yourself are never changed. On Android, **Remind me** adds one calendar event with the list and an alert, because Android has no shared reminders app.
-- **Water** has quick amounts, a daily goal and the last 7 days. On iPhone it's synced with Apple Health, including water logged in other apps. On Android it stays in the app.
+- **Water** has quick amounts, a daily goal and the last 7 days. It's synced with Apple Health or, on Android, Health Connect, including water logged in other apps.
+- **Health Connect** (Android) also gets the nutrition of meals you mark with **Ate it**. It's part of Android 14 and later; older phones need the Health Connect app from the Play Store.
 - **Settings** (gear button) keeps the calendar and Reminders list you chose, so you're only asked once.
 - **Liquid Glass:** on iOS 26 and later, the tab bar is Apple's own. Older iPhones and Android get a similar one drawn by the app.
 - **Open Apple Health** goes to Health's Nutrition section. Apple doesn't document that link, so it may stop working after an iOS update.

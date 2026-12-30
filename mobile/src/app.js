@@ -11,7 +11,7 @@ import { loveNotes } from "./notes.js";
 import { readOffers } from "./offers.js";
 import { nutritionReport } from "./report.js";
 
-// Native code: ProTeenCalendarPlugin (.swift and .java), ProTeenHealthPlugin.swift, ProTeenTabsPlugin.swift
+// Native code: ProTeenCalendarPlugin (.swift and .java), ProTeenHealthPlugin (.swift and .kt), ProTeenTabsPlugin.swift
 const ProTeenCalendar = registerPlugin("ProTeenCalendar");
 const ProTeenHealth = registerPlugin("ProTeenHealth");
 const ProTeenTabs = registerPlugin("ProTeenTabs");
@@ -91,13 +91,13 @@ window.PROTEEN_APP = {
   }),
   // iPhone: {items, list} with everything still to buy. Android: {items, week, due} for one week.
   syncShopping: options => ProTeenCalendar.syncShopping(options),
-  // Apple Health, so iPhone only
-  logMeal: ios
-    ? ({ at, ...meal }) => ProTeenHealth.logMeal({ ...meal, at: at.getTime() }) : null,
-  // Water in Health. Reading gives what other apps saved: [{at, ml, source}]
-  logWater: ios ? drink => ProTeenHealth.logWater(drink) : null,
-  readWater: ios ? async (from, to) => (await ProTeenHealth.readWater({ from: from.getTime(), to: to.getTime() })).drinks : null,
-  openHealth: ios ? () => ProTeenHealth.openNutrition() : null,
+  // Apple Health on iPhone, Health Connect on Android
+  healthName: ios ? "Apple Health" : "Health Connect",
+  logMeal: ({ at, ...meal }) => ProTeenHealth.logMeal({ ...meal, at: at.getTime() }),
+  // Water. Reading gives what other apps saved: [{at, ml, source}]
+  logWater: drink => ProTeenHealth.logWater(drink),
+  readWater: async (from, to) => (await ProTeenHealth.readWater({ from: from.getTime(), to: to.getTime() })).drinks,
+  openHealth: () => ProTeenHealth.openNutrition(),
   // Apple's Liquid Glass tab bar. show() resolves to false before iOS 26, where the web one stays.
   tabs: ios ? {
     show: async (tabs, onSelect) => {

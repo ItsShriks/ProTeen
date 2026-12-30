@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ProTeenCalendarPlugin.class);
         registerPlugin(ProTeenNotesPlugin.class);
+        registerPlugin(ProTeenHealthPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

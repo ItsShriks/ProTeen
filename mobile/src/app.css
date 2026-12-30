@@ -48,7 +48,8 @@ main { gap: 1rem; padding-top: .25rem; }
 .banner { margin: 0; }
 .bottom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .bottom:not(:has(> :not(.off))) { display: none; }
-.shop-scroll { max-height: none; }
+/* The page scrolls here. As a scroll area of its own, "contain" would block swipes on Android. */
+.shop-scroll { max-height: none; overflow: visible; overscroll-behavior: auto; }
 .shop > h2 { flex-wrap: wrap; }
 main > .toolbar .group { flex: 1 1 auto; }
 main > .toolbar .group button { flex: 1 1 auto; white-space: nowrap; padding-inline: .625rem; }
@@ -87,6 +88,7 @@ body:not([data-tab="meals"]) .pickbar { display: none; }
 }
 .daystrip .now span, .daystrip .now em { color: var(--accent); font-weight: 700; }
 .daystrip .on em { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.daystrip .past { opacity: .4; }
 @media (min-width: 701px) { .daystrip { display: none; } }
 @media (max-width: 700px) {
   .day { flex-basis: 100%; }
@@ -216,3 +218,13 @@ body[data-tab="settings"] .week-nav { display: none; }
 #moreNutrients .levels { margin-top: 0; gap: .875rem 1.25rem; }
 #moreNutrients .levels div { font-size: .8125rem; }
 @media (prefers-reduced-motion: reduce) { .water-today .arc, .water-today .level { transition: none; } }
+
+/* Which day and time a meal goes to */
+.pick-days { display: flex; gap: .375rem; padding: 0 1rem .75rem; }
+.pick-times { display: grid; gap: .5rem; padding: 0 1rem; }
+.pick-days button, .pick-times button { border: none; background: var(--bar-bg); min-width: 0; }
+.pick-days button { flex: 1; display: grid; justify-items: center; gap: .125rem; padding: .5rem 0; border-radius: 14px; }
+.pick-days span { font-size: .6875rem; opacity: .8; }
+.pick-times button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; border-radius: 14px; }
+.pick-times span { font-size: .8125rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-slot button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }

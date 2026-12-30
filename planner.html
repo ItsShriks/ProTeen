@@ -662,6 +662,9 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function weekDates() { return Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)); }
+  // In the app, days that are over are left as they were: nothing plans, buys or exports for them
+  const isPast = d => !!APP && iso(d) < iso(new Date());
+  const daysAhead = () => weekDates().filter(d => !isPast(d));
   const fmtDay = new Intl.DateTimeFormat(undefined, { weekday: "short" });
   const fmtDate = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
 
@@ -757,7 +760,7 @@
   }
 
   function autoFill(overwrite) {
-    for (const d of weekDates()) {
+    for (const d of daysAhead()) {
       if (overwrite) for (const s of SLOTS) setMeal(d, s, null);
       for (const s of SLOTS) if (!getMeal(d, s)) setMeal(d, s, pickMeal(d, s, 0.6));
     }
@@ -979,7 +982,48 @@
     }
   }
 
+  // In the app: which day and time? Starts with the day that's open in the plan.
+  function askSlot(meal) {
+    const days = daysAhead().length ? daysAhead() : weekDates();
+    const firstTime = d => SLOTS.find(s => meal.categories.includes(s) && !getMeal(d, s)) || SLOTS.find(s => meal.categories.includes(s));
+    let day = days.find(d => iso(d) === iso(weekDates()[activeDay])) || days[0], time = firstTime(day);
+    const dayRow = el("div", { class: "pick-days" }), timeRow = el("div", { class: "pick-times" });
+    const draw = () => {
+      dayRow.replaceChildren(...days.map(d => el("button", {
+        type: "button", "aria-pressed": String(d === day), onclick: () => { day = d; time = firstTime(d); draw(); },
+      }, el("span", {}, fmtDay.format(d)), el("b", {}, String(d.getDate())))));
+      timeRow.replaceChildren(...SLOTS.map(s => {
+        const there = getMeal(day, s);
+        return el("button", { type: "button", "aria-pressed": String(s === time), onclick: () => { time = s; draw(); } },
+          el("b", {}, s), el("span", {}, there ? "Replaces " + there.title : "Empty"));
+      }));
+    };
+    draw();
+    const dialog = el("dialog", { class: "ask pick-slot" }, el("h2", {}, meal.title), dayRow, timeRow,
+      el("div", { class: "toolbar" },
+        el("button", { type: "button", onclick: () => dialog.close() }, "Cancel"),
+        el("button", { type: "button", class: "primary", onclick: () => { dialog.close(); placeMeal(meal, day, time); } }, "Add to plan")));
+    dialog.addEventListener("close", () => setTimeout(() => dialog.remove(), 400)); // after the closing animation
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
+  // In the app: puts the meal in the plan and opens that day
+  function placeMeal(meal, date, slot) {
+    const { undo } = changePlan(() => setMeal(date, slot, meal));
+    const day = weekDates().findIndex(d => iso(d) === iso(date));
+    if (day >= 0) activeDay = day;
+    selected = null;
+    render();
+    showTab("plan");
+    toast(meal.title + " → " + fmtDay.format(date) + " " + slot, undo);
+  }
+
   function assignFromLibrary(meal) {
+    if (APP) {
+      if (selected) placeMeal(meal, new Date(selected.date + "T00:00"), selected.slot); else askSlot(meal);
+      return;
+    }
     if (!selected) {
       // Default: first empty slot in this week that the meal fits
       for (const d of weekDates()) for (const s of SLOTS) {
@@ -1001,8 +1045,7 @@
     const dates = weekDates();
     const start = dates.findIndex(d => iso(d) === selected.date);
     selected = null;
-    // (in the app: go back to the day instead)
-    for (let i = start + 1; i < dates.length && !APP; i++) {
+    for (let i = start + 1; i < dates.length; i++) {
       if (!getMeal(dates[i], slot)) { selected = { date: iso(dates[i]), slot }; break; }
     }
     saveState();
@@ -1012,7 +1055,7 @@
 
   function shoppingItems() {
     const items = new Map(); // key -> {name, count, offers}
-    for (const d of weekDates()) for (const s of SLOTS) {
+    for (const d of daysAhead()) for (const s of SLOTS) {
       const m = getMeal(d, s);
       if (!m) continue;
       for (const ing of m.ingredients) {
@@ -1030,7 +1073,7 @@
     const wrap = document.getElementById("shopping");
     wrap.innerHTML = "";
     const items = shoppingItems();
-    if (!items.length) { wrap.append(el("div", { class: "empty" }, "Plan some meals to build your list.")); return; }
+    if (!items.length) { wrap.append(el("div", { class: "empty" }, daysAhead().length ? "Plan some meals to build your list." : "This week is over.")); return; }
 
     const checkedForWeek = state.checked[iso(weekStart)] || {};
     const row = item => el("li", { class: checkedForWeek[item.key] ? "done" : "" }, el("label", {},
@@ -1248,6 +1291,7 @@
         useOwnMeal(own);
         saveState(); render(); close();
         toast(meal ? "Saved " + title : title + " added to your meals");
+        if (APP && !meal) assignFromLibrary(mealByTitle.get(title)); // straight into the plan
       },
     },
       el("label", {}, "Name", field("title", { type: "text", value: meal ? meal.title : "", maxlength: "80" })),
@@ -1408,6 +1452,7 @@ Rules:
           }
           saveState(); render();
         });
+        if (APP && added.length === 1) assignFromLibrary(mealByTitle.get(added[0].title)); // straight into the plan
       },
     },
       el("label", {}, "1. Which meals? One or several", wishes),
@@ -1606,7 +1651,7 @@ Rules:
         el("div", {}, el("button", { "aria-label": "Lower goal", onclick: () => setGoal(state.waterGoal - 250) }, "−"), goalText,
           el("button", { "aria-label": "Raise goal", onclick: () => setGoal(state.waterGoal + 250) }, "+"))),
       listTitle, list,
-      APP.logWater ? el("p", { class: "lib-hint" }, "Synced with Apple Health, including water from other apps.") : "");
+      APP.logWater ? el("p", { class: "lib-hint" }, "Synced with " + APP.healthName + ", including water from other apps.") : "");
 
     renderWater = () => {
       const now = new Date(), today = waterOn(now), share = today.total / state.waterGoal;
@@ -1678,9 +1723,9 @@ Rules:
       el("div", { class: "card rows" }, pick("event"), APP.choose ? pick("reminder") : null),
       el("p", {}, APP.choose ? "Meals go to this calendar and shopping goes to this list, without asking again."
         : "Meals go to this calendar, without asking again."),
-      ...(APP.openHealth ? [el("h3", {}, "Apple Health"),
-        el("div", { class: "card rows" }, row("Open Nutrition in Health", "", openHealth)),
-        el("p", {}, "Only meals you mark with “Ate it” are saved to Health.")] : []));
+      ...(APP.openHealth ? [el("h3", {}, APP.healthName),
+        el("div", { class: "card rows" }, row(APP.platform === "android" ? "Open Health Connect" : "Open Nutrition in Health", "", openHealth)),
+        el("p", {}, "Only meals you mark with “Ate it” are saved to " + APP.healthName + ".")] : []));
   }
 
   // ----------------------------------------------------------------
@@ -1715,7 +1760,7 @@ Rules:
     show(stats, "nutrition").before(show(el("div", { class: "trends", id: "trends" }), "nutrition"));
     stats.after(show(el("div", { class: "card" }, $("details.goals")), "nutrition"),
       show(el("div", { class: "report-actions" }, $("#showReport"),
-        APP.openHealth ? el("button", { onclick: openHealth }, "Open Apple Health") : null), "nutrition"));
+        APP.openHealth ? el("button", { onclick: openHealth }, "Open " + APP.healthName) : null), "nutrition"));
     $("details.goals").open = true;
     $("#trends").after(show(el("div", { class: "card" }, el("h2", {}, "More nutrients, daily average"), el("div", { class: "body", id: "moreNutrients" })), "nutrition"));
     main.append(show(el("section", { class: "settings", id: "settings" }), "settings"),
@@ -1758,6 +1803,20 @@ Rules:
     }, { passive: true });
   }
 
+  // The app can stay open for days: move on to the new day
+  let shownDay = iso(new Date());
+  document.addEventListener("visibilitychange", () => {
+    if (!APP || document.hidden || shownDay === iso(new Date())) return;
+    if (iso(weekStart) === iso(mondayOf(new Date(shownDay + "T00:00")))) {
+      weekStart = mondayOf(new Date());
+      activeDay = (new Date().getDay() + 6) % 7;
+      selected = null;
+    }
+    shownDay = iso(new Date());
+    render();
+    if (tab === "plan") showDay(false);
+  });
+
   const dayStep = week => week.children[1].offsetLeft - week.children[0].offsetLeft;
   function showDay(smooth) {
     const week = document.getElementById("week");
@@ -1788,7 +1847,7 @@ Rules:
     document.getElementById("dayStrip").replaceChildren(...weekDates().map((d, i) => {
       const share = Math.min(dayTotals(d).protein_g / (state.goals.protein_g || 1), 1);
       return el("button", {
-        class: (i === activeDay ? "on" : "") + (iso(d) === todayIso ? " now" : ""), "aria-pressed": String(i === activeDay),
+        class: (i === activeDay ? "on" : "") + (iso(d) === todayIso ? " now" : "") + (isPast(d) ? " past" : ""), "aria-pressed": String(i === activeDay),
         "aria-label": fmtDay.format(d) + " " + fmtDate.format(d) + ", " + round(share * 100) + "% of protein goal planned",
         onclick: () => { activeDay = i; renderDayStrip(); showDay(true); },
       }, el("span", {}, fmtDay.format(d).slice(0, 1)),
@@ -2025,7 +2084,7 @@ Rules:
   // This week's meals as calendar events: [{id, title, start, end, notes}]
   function weekEvents() {
     const events = [];
-    for (const d of weekDates()) for (const s of SLOTS) {
+    for (const d of daysAhead()) for (const s of SLOTS) {
       const m = getMeal(d, s);
       if (!m) continue;
       const start = mealTime(d, s);
@@ -2058,7 +2117,8 @@ Rules:
 
   // In the app: put the week into one of the phone's calendars. Doing it again updates it.
   async function addToCalendar() {
-    const week = iso(weekStart), events = weekEvents();
+    const week = iso(weekStart), events = weekEvents(), days = daysAhead();
+    if (!days.length) { toast("This week is over"); return; }
     const added = state.calendarWeeks = state.calendarWeeks || {};
     if (!events.length && !added[week]) { toast("Nothing planned this week"); return; }
     const button = document.getElementById("exportIcs");
@@ -2067,7 +2127,7 @@ Rules:
       if (events.length) {
         if (await target("event") == null) return;
       }
-      await APP.replaceEvents(weekStart, addDays(weekStart, 7), events.map(({ id, ...e }) => e), state.calendarId || "");
+      await APP.replaceEvents(days[0], addDays(weekStart, 7), events.map(({ id, ...e }) => e), state.calendarId || "");
       const updated = added[week];
       if (events.length) added[week] = true; else delete added[week];
       saveState();
@@ -2160,7 +2220,7 @@ Rules:
     }
   }
 
-  // Apple Health only gets what was really eaten: one meal at a time, never the plan itself
+  // Apple Health and Health Connect only get what was really eaten: one meal at a time, never the plan itself
   const eatenId = (date, slot, meal) => slotId(date, slot) + "|" + meal.title;
   async function toggleEaten(date, slot, meal) {
     const id = eatenId(date, slot, meal), eaten = state.eaten = state.eaten || {};
@@ -2170,7 +2230,7 @@ Rules:
       if (eaten[id]) delete eaten[id]; else eaten[id] = true;
       saveState();
       render();
-      toast(meal.title + (eaten[id] ? " saved to Health" : " removed from Health"));
+      toast(meal.title + (eaten[id] ? " saved to " : " removed from ") + APP.healthName);
     } catch (e) {
       toast(e.message);
     }
@@ -2220,12 +2280,12 @@ Rules:
     if (result.count) toast(message, result.undo); else toast(nothing);
   }
   document.getElementById("autoFill").onclick = () =>
-    planAction(() => autoFill(false), "Filled the empty slots", "No empty slots this week");
+    planAction(() => autoFill(false), "Filled the empty slots", daysAhead().length ? "No empty slots this week" : "This week is over");
   document.getElementById("reshuffle").onclick = () =>
-    planAction(() => autoFill(true), "Planned a new week", "Nothing changed");
+    planAction(() => autoFill(true), "Planned a new week", daysAhead().length ? "Nothing changed" : "This week is over");
   document.getElementById("clearWeek").onclick = () =>
-    planAction(() => { for (const d of weekDates()) for (const s of SLOTS) setMeal(d, s, null); },
-      "Cleared the week", "Nothing planned this week");
+    planAction(() => { for (const d of daysAhead()) for (const s of SLOTS) setMeal(d, s, null); },
+      APP ? "Cleared today and the days ahead" : "Cleared the week", "Nothing planned to clear");
   document.getElementById("exportIcs").onclick = exportIcs;
   document.getElementById("copyList").onclick = () => {
     const text = shoppingText();
@@ -2297,7 +2357,7 @@ Rules:
         el("div", { class: "levels" }, NUTRIENTS.map(n => el("div", { style: color(n) + ";--w:" + clamp(d.totals[n.key] / (state.goals[n.key] || 1), 0, 1) * 100 + "%" },
           el("b", {}, n.label), el("span", {}, round(d.totals[n.key]).toLocaleString() + unit(n)), el("i", {})))))),
       APP ? el("div", { class: "report-actions" },
-        APP.openHealth ? el("button", { onclick: openHealth }, "Open Apple Health") : null,
+        APP.openHealth ? el("button", { onclick: openHealth }, "Open " + APP.healthName) : null,
         el("button", { onclick: () => APP.share([{ name: "nutrition_report.txt", text }]).catch(e => toast(e.message)) }, "Share as text")) : null,
       el("details", {}, el("summary", {}, "Text version"), el("pre", { id: "reportText" }, text)));
   }
