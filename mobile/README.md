@@ -41,7 +41,6 @@ After changing `planner.html`, `Meals.csv`, `Recipes.md` or anything in `src/`, 
 - **Add to Reminders** (iPhone) puts what's still to buy into the Reminders list you choose. Each note says when you're cooking with it. Items that are already in the list aren't added twice, and items you typed yourself are never changed. On Android, **Remind me** adds one calendar event with the list and an alert, because Android has no shared reminders app.
 - **Water** has quick amounts, a daily goal and the last 7 days. On iPhone it's synced with Apple Health, including water logged in other apps. On Android it stays in the app.
 - **Settings** (gear button) keeps the calendar and Reminders list you chose, so you're only asked once.
-- **Love notes** are flirty notifications four times a day (8:00, 10:30, 16:30 and 19:30), on once the phone allows notifications. There is no switch in the app yet. The lines are in `src/notes.js`.
 - **Liquid Glass:** on iOS 26 and later, the tab bar is Apple's own. Older iPhones and Android get a similar one drawn by the app.
 - **Open Apple Health** goes to Health's Nutrition section. Apple doesn't document that link, so it may stop working after an iOS update.
 - **Ate it** (iPhone) saves that one meal's nutrition to Apple Health. Tap it again to remove it. Planned meals are never sent to Health on their own, and the app doesn't read your health data.
