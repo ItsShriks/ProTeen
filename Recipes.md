@@ -469,3 +469,160 @@ Change anything you like. Each heading has to match the `TITLE` in `Meals.csv`, 
 
 ## Pizza Hut Margherita (L)
 1. Order a whole Margherita from Pizza Hut. The nutrition values are for the whole 13 inch pizza.
+
+## Chio Tortillas Nacho Cheese
+1. Put 30 g nacho cheese tortilla chips in a bowl. The nutrition values are for this amount.
+
+## Caramel Oat Milk Coffee
+1. Brew 1 espresso or a small strong coffee.
+2. Heat and froth 130 ml oat milk.
+3. Stir 1 tsp caramel syrup into the coffee, then pour in the milk.
+
+## Penne with Halloumi
+1. Cook 100 g red lentil penne in salted water as the packet says. Keep a few spoons of the water.
+2. Fry 110 g sliced halloumi in a dry non-stick pan until golden on both sides, then take it out.
+3. In the same pan, cook 1 sliced garlic clove and 100 g cherry tomatoes for 5 minutes until soft.
+4. Toss with the penne, Italian herbs and a little pasta water. Top with the halloumi.
+
+## Dr. Oetker Pasta Pizza
+1. Heat the oven as the packet says.
+2. Bake the frozen pizza until the cheese is golden. The nutrition values are for the whole pizza.
+
+## Wagner Pizzeria Style Margherita
+1. Heat the oven as the packet says.
+2. Bake the frozen pizza until the cheese is golden. The nutrition values are for the whole pizza.
+
+## Knorr Pasta Formaggiana
+1. Bring the water to the boil as the packet says and stir in 1 portion of the pasta mix.
+2. Simmer until the pasta is soft, stirring often.
+3. Rest for 2 minutes so the sauce thickens.
+
+## Edeka Hummus Natur
+1. Serve 100 g hummus, with vegetable sticks or bread if you like. The nutrition values are for the hummus only.
+
+## Tofu Hummus
+1. Pat 60 g tofu dry and cut it into cubes. Brown it in a dry non-stick pan for 6 to 8 minutes.
+2. Cut 1/2 cucumber and 1/2 carrot into sticks.
+3. Spread 30 g hummus on a plate. Top with the tofu, lemon juice and chili flakes, and serve with the vegetables.
+
+## Milka Nussini
+1. Have 1 bar. The nutrition values are for the whole bar.
+
+## Mushroom Pasta
+1. Cook 60 g pasta in salted water. Keep a few spoons of the water.
+2. Fry 150 g sliced mushrooms in 1 tsp oil over high heat until brown.
+3. Add 1 chopped garlic clove and cook for 1 minute. Stir in 1 tbsp cream and a little pasta water.
+4. Toss with the pasta, salt and black pepper.
+
+## Pizza Margherita Extra Cheese
+1. Knead 45 g flour, a pinch of dry yeast, a pinch of salt and about 28 ml warm water into a dough. Let it rise for 40 minutes.
+2. Heat the oven to 250 °C. Roll the dough out thin.
+3. Spread with 2 tbsp passata and Italian herbs, and top with 50 g mozzarella.
+4. Bake for 8 to 10 minutes until the cheese bubbles.
+
+## Maggi Noodle Cup Chili
+1. Open the cup and pour in boiling water up to the line.
+2. Cover, wait 5 minutes and stir well.
+
+## Whole Pizza
+1. Knead 170 g flour, 1/2 tsp dry yeast, 1/2 tsp salt, 1 tsp olive oil and about 105 ml warm water into a dough. Let it rise for 40 minutes.
+2. Heat the oven to 250 °C. Roll the dough out into one large pizza.
+3. Spread with 80 g passata and Italian herbs. Top with 130 g mozzarella and 1 tsp olive oil.
+4. Bake for 10 to 12 minutes. The nutrition values are for the whole pizza.
+
+## Rice Flour with Mint Chutney
+1. Whisk 50 g rice flour, a pinch of salt, a few cumin seeds and about 130 ml water into a thin batter.
+2. Blend a handful each of mint and coriander leaves with 1 green chilli, lemon juice, salt and a splash of water.
+3. Pour the batter thinly into a hot non-stick pan. Cover and cook for 2 to 3 minutes until the edges lift.
+4. Make the rest the same way and serve with the chutney.
+
+## Japanese Curry Rice
+1. Cook 80 g rice.
+2. Fry 1/2 sliced onion in 1 tsp oil until golden. Add 1 small potato and 1/2 carrot in chunks and fry for 2 minutes.
+3. Add 250 ml water and simmer for 15 minutes until soft.
+4. Turn off the heat and stir in 25 g curry roux until it melts. Check that the roux has no meat extract if you want it vegetarian.
+5. Add 100 g tofu cubes, simmer for 5 minutes and serve with the rice.
+
+## Samosa Chole Chaat
+1. Bake 1 small samosa as the packet says until crisp.
+2. Warm 60 g canned chickpeas with a splash of water and a pinch of chat masala.
+3. Break up the samosa and spoon the chickpeas over it.
+4. Top with 2 tbsp yogurt, 1 tsp each of tamarind and green chutney, chopped onion and coriander.
+
+## Samosa Chole
+1. Bake 1 large samosa as the packet says until crisp.
+2. Fry 1/4 chopped onion, ginger and garlic in 1 tsp oil. Add 1/2 chopped tomato, 1 tsp chole masala, turmeric and salt, and cook until soft.
+3. Add 100 g canned chickpeas and 80 ml water. Simmer for 10 minutes and mash a few of the chickpeas.
+4. Serve the chole over or next to the samosa.
+
+## Milbona Back-Camembert
+1. Heat the oven as the packet says.
+2. Bake 1 portion of breaded camembert until golden and soft inside.
+3. Rest for 2 minutes before eating, because the cheese is very hot.
+
+## Black Coffee
+1. Brew 1 cup of coffee and drink it without milk or sugar.
+
+## dmBio Tofu Natur
+1. Pat 100 g tofu dry and slice it.
+2. Brown it in a dry non-stick pan for 3 to 4 minutes on each side. The nutrition values are for the tofu only.
+
+## Mac and Cheese
+1. Cook 60 g macaroni in salted water.
+2. Melt 1 tsp butter, stir in 1 tsp flour and cook for 1 minute. Whisk in 80 ml milk and simmer until thick.
+3. Take off the heat and melt in 40 g grated cheddar. Season with black pepper.
+4. Stir in the macaroni and serve right away.
+
+## Paneer Butter Masala with Garlic Naan
+1. Mix 65 g flour, 1/4 tsp baking powder, a pinch of salt, 1 tbsp yogurt and a little water into a soft dough. Rest for 30 minutes.
+2. Simmer 1/2 onion, 2 tomatoes, 4 cashews, ginger and garlic in 100 ml water for 12 minutes, then blend until smooth.
+3. Melt 2 tsp butter. Add 1 tsp Kashmiri chilli and the sauce, and simmer for 8 minutes.
+4. Add 80 g paneer cubes, 1 tbsp cream, garam masala, kasuri methi and salt. Simmer for 4 minutes.
+5. Roll out the dough, press in chopped garlic and cook in a hot dry pan on both sides. Serve together.
+
+## Starbucks Caffè Latte
+1. Shake the chilled cup and drink it cold. The nutrition values look like they are for 100 ml, so a full 220 ml cup has about 2.2 times as much.
+
+## ja! Tortilla Chips Cheese
+1. Put 100 g cheese tortilla chips in a bowl. The nutrition values are for this amount, so 30 g has about a third.
+
+## Yellow Split Lentils
+1. Rinse 65 g yellow split lentils.
+2. Simmer with 300 ml water, 1/4 tsp turmeric and 1 garlic clove for 30 to 40 minutes until soft.
+3. Stir in a pinch of roasted cumin and lemon juice. The sodium value is without added salt.
+
+## Chocolate Pudding
+1. Mix 1 tbsp cornstarch, 1 tsp cocoa powder and 1 tbsp sugar with 2 tbsp cold milk until smooth.
+2. Heat 80 ml milk until it steams, then whisk in the mix.
+3. Simmer for 1 to 2 minutes, stirring, until thick. Eat warm or chill for 1 hour.
+
+## Burger King Plant-Based Chicken
+1. Order the plant-based chicken at Burger King. The nutrition values are for 1 serving without sides or sauce.
+
+## Garlic Sauce Margherita Pizza
+1. Knead 115 g flour, 1/3 tsp dry yeast, a pinch of salt and about 70 ml warm water into a dough. Let it rise for 40 minutes.
+2. Heat the oven to 250 °C. Roll the dough out, spread with 3 tbsp passata and Italian herbs, and top with 75 g mozzarella.
+3. Bake for 10 to 12 minutes.
+4. Mix 2 tbsp yogurt, 1 grated garlic clove, 1 tsp olive oil and salt. Drizzle over the pizza.
+
+## Langos
+1. Knead 75 g flour, 1/4 tsp dry yeast, a pinch of salt and about 50 ml warm water into a soft dough. Let it rise for 40 minutes.
+2. Stretch the dough into a flat round with oiled hands.
+3. Fry in hot oil for 2 minutes on each side until golden, then drain on kitchen paper.
+4. Rub with garlic, and top with 1 tbsp sour cream and 20 g grated gouda.
+
+## Nestlé Choclait Chips Original
+1. Put the chips in a bowl. The nutrition values look like they are for 100 g, so 25 g has about a quarter.
+
+## Fusilli with Halloumi
+1. Cook 70 g fusilli in salted water. Keep a few spoons of the water.
+2. Fry 55 g halloumi cubes in 1 tsp olive oil until golden, then take them out.
+3. In the same pan, cook 1/2 chopped capsicum, 80 g cherry tomatoes and 1 sliced garlic clove for 6 minutes.
+4. Toss with the fusilli, Italian herbs and a little pasta water. Top with the halloumi.
+
+## Iced Cola with Lime
+1. Fill a glass with ice.
+2. Pour in 300 ml cola and add the juice of 1 lime wedge.
+
+## Pasta
+1. Cook 60 g pasta in salted water as the packet says, then drain. The nutrition values are without sauce.
