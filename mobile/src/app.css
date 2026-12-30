@@ -228,3 +228,6 @@ body[data-tab="settings"] .week-nav { display: none; }
 .pick-times button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; border-radius: 14px; }
 .pick-times span { font-size: .8125rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pick-slot button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+/* Days that are over can only be looked at */
+.slot.past { cursor: default; touch-action: auto; opacity: .6; transform: none !important; }

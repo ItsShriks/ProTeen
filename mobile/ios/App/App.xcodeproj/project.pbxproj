@@ -23,7 +23,6 @@
 		A1B2C3D42F00000100000008 /* CalendarPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F00000100000009 /* CalendarPicker.swift */; };
 		A1B2C3D42F0000010000000A /* ProTeenTabsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F0000010000000B /* ProTeenTabsPlugin.swift */; };
 		A1B2C3D42F0000010000000C /* ProTeenLoadingPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F0000010000000D /* ProTeenLoadingPlugin.swift */; };
-		A1B2C3D42F0000010000000E /* ProTeenNotesPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D42F0000010000000F /* ProTeenNotesPlugin.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,7 +44,6 @@
 		A1B2C3D42F00000100000009 /* CalendarPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPicker.swift; sourceTree = "<group>"; };
 		A1B2C3D42F0000010000000B /* ProTeenTabsPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTeenTabsPlugin.swift; sourceTree = "<group>"; };
 		A1B2C3D42F0000010000000D /* ProTeenLoadingPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTeenLoadingPlugin.swift; sourceTree = "<group>"; };
-		A1B2C3D42F0000010000000F /* ProTeenNotesPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTeenNotesPlugin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,7 +83,6 @@
 				A1B2C3D42F00000100000009 /* CalendarPicker.swift */,
 				A1B2C3D42F0000010000000B /* ProTeenTabsPlugin.swift */,
 				A1B2C3D42F0000010000000D /* ProTeenLoadingPlugin.swift */,
-				A1B2C3D42F0000010000000F /* ProTeenNotesPlugin.swift */,
 				A1B2C3D42F00000100000006 /* ProTeenHealthPlugin.swift */,
 				A1B2C3D42F00000100000007 /* App.entitlements */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
@@ -188,7 +185,6 @@
 				A1B2C3D42F00000100000008 /* CalendarPicker.swift in Sources */,
 				A1B2C3D42F0000010000000A /* ProTeenTabsPlugin.swift in Sources */,
 				A1B2C3D42F0000010000000C /* ProTeenLoadingPlugin.swift in Sources */,
-				A1B2C3D42F0000010000000E /* ProTeenNotesPlugin.swift in Sources */,
 				A1B2C3D42F00000100000005 /* ProTeenHealthPlugin.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,

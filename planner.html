@@ -624,13 +624,8 @@
   }
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
-    if (APP) {
-      APP.storeState(STORAGE_KEY, JSON.stringify(state));
-      clearTimeout(notesTimer);
-      notesTimer = setTimeout(planNotes, 1500); // the plan may have changed
-    }
+    if (APP) APP.storeState(STORAGE_KEY, JSON.stringify(state));
   }
-  let notesTimer;
 
   const state = Object.assign({ plan: {}, goals: {}, checked: {} }, loadState());
   for (const n of NUTRIENTS) if (!(n.key in state.goals)) state.goals[n.key] = n.def;
@@ -831,6 +826,7 @@
   function eatenButton(date, slot, meal) {
     if (!APP || !APP.logMeal || iso(date) > iso(new Date())) return null;
     const done = !!(state.eaten || {})[eatenId(date, slot, meal)];
+    if (isPast(date)) return done ? el("div", { class: "sub" }, "✓ In Health") : null;
     return el("button", {
       class: "eaten" + (done ? " on" : ""), "aria-pressed": String(done),
       "aria-label": done ? "Remove " + meal.title + " from Health" : "Ate " + meal.title + ", save to Health",
@@ -840,6 +836,13 @@
 
   function renderSlot(date, slot) {
     const meal = getMeal(date, slot);
+    if (isPast(date)) return el("div", { class: "slot past" + (meal ? " filled" : "") }, // only to look at
+      el("div", { class: "label" }, slot),
+      meal
+        ? [el("div", { class: "title" }, meal.title),
+           el("div", { class: "sub" }, round(meal.nutrition.protein_g) + "g protein · " + round(meal.nutrition.kcal) + " kcal"),
+           eatenButton(date, slot, meal)]
+        : el("div", { class: "placeholder" }, "Nothing planned"));
     const isSel = selected && selected.date === iso(date) && selected.slot === slot;
     const cls = "slot" + (meal ? " filled" : "") + (isSel ? " selected" : "") +
       (flight && flight.fromId === slotId(date, slot) ? " landing" : "");
@@ -984,7 +987,8 @@
 
   // In the app: which day and time? Starts with the day that's open in the plan.
   function askSlot(meal) {
-    const days = daysAhead().length ? daysAhead() : weekDates();
+    const days = daysAhead();
+    if (!days.length) { toast("This week is over. Go to a later week to add meals."); return; }
     const firstTime = d => SLOTS.find(s => meal.categories.includes(s) && !getMeal(d, s)) || SLOTS.find(s => meal.categories.includes(s));
     let day = days.find(d => iso(d) === iso(weekDates()[activeDay])) || days[0], time = firstTime(day);
     const dayRow = el("div", { class: "pick-days" }), timeRow = el("div", { class: "pick-times" });
@@ -1291,7 +1295,7 @@
         useOwnMeal(own);
         saveState(); render(); close();
         toast(meal ? "Saved " + title : title + " added to your meals");
-        if (APP && !meal) assignFromLibrary(mealByTitle.get(title)); // straight into the plan
+        if (APP && !meal && daysAhead().length) assignFromLibrary(mealByTitle.get(title)); // straight into the plan
       },
     },
       el("label", {}, "Name", field("title", { type: "text", value: meal ? meal.title : "", maxlength: "80" })),
@@ -1452,7 +1456,7 @@ Rules:
           }
           saveState(); render();
         });
-        if (APP && added.length === 1) assignFromLibrary(mealByTitle.get(added[0].title)); // straight into the plan
+        if (APP && added.length === 1 && daysAhead().length) assignFromLibrary(mealByTitle.get(added[0].title)); // straight into the plan
       },
     },
       el("label", {}, "1. Which meals? One or several", wishes),
@@ -1686,27 +1690,6 @@ Rules:
     document.addEventListener("visibilitychange", () => { if (!document.hidden && tab === "water") openWater(); });
   }
 
-  // Love notes: flirty notifications for every meal of the next seven days (app only)
-  function nextMeals() {
-    const now = new Date(), list = [];
-    for (let i = 0; i < 7; i++) for (const slot of SLOTS) {
-      const day = addDays(new Date(now.getFullYear(), now.getMonth(), now.getDate()), i), meal = getMeal(day, slot);
-      list.push({ at: mealTime(day, slot), title: meal ? meal.title : null });
-    }
-    return list;
-  }
-
-  // The phone itself asks for permission, once. Turning them off is up to the phone's settings.
-  async function planNotes() {
-    const ask = !state.notesAsked;
-    try {
-      await APP.notes(nextMeals(), ask);
-      if (ask) { state.notesAsked = true; saveState(); }
-    } catch (e) {
-      console.error("Could not plan notifications", e);
-    }
-  }
-
   function renderSettings() {
     const row = (label, value, onclick) => el("button", { class: "row", onclick }, el("span", {}, label), el("em", {}, value || ""));
     const pick = type => {
@@ -1873,7 +1856,7 @@ Rules:
 
   function slotAt(x, y) {
     const hit = document.elementsFromPoint(x, y).find(n => !n.closest(".ghost"));
-    return hit ? hit.closest(".slot") : null;
+    return hit ? hit.closest(".slot:not(.past)") : null;
   }
 
   function pressCard(e, meal, fromId) {
@@ -2451,7 +2434,6 @@ Rules:
   render();
   if (APP) {
     showTab("plan");
-    setTimeout(planNotes, 2500); // after the loading screen
     return;
   }
 

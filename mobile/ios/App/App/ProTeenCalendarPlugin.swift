@@ -1,6 +1,7 @@
 import Capacitor
 import EventKit
 import UIKit
+import UserNotifications
 
 /// Puts planned meals in a calendar and the shopping list in Reminders.
 /// Only events and reminders that ProTeen added itself are ever changed or removed.
@@ -291,7 +292,8 @@ class ProTeenViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(ProTeenHealthPlugin())
         bridge?.registerPluginInstance(tabs)
         bridge?.registerPluginInstance(loading)
-        bridge?.registerPluginInstance(ProTeenNotesPlugin())
+        // Earlier versions planned notifications days ahead, and iOS keeps those after an update
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
     }
 
     override func viewDidLoad() {

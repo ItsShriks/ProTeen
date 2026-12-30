@@ -7,7 +7,6 @@ import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { Preferences } from "@capacitor/preferences";
 import { Share } from "@capacitor/share";
-import { loveNotes } from "./notes.js";
 import { readOffers } from "./offers.js";
 import { nutritionReport } from "./report.js";
 
@@ -16,7 +15,6 @@ const ProTeenCalendar = registerPlugin("ProTeenCalendar");
 const ProTeenHealth = registerPlugin("ProTeenHealth");
 const ProTeenTabs = registerPlugin("ProTeenTabs");
 const ProTeenLoading = registerPlugin("ProTeenLoading");
-const ProTeenNotes = registerPlugin("ProTeenNotes");
 
 const STATE_KEY = "proteen-planner-v1"; // STORAGE_KEY in planner.html
 const OFFERS_KEY = "proteen-offers-v1";
@@ -107,8 +105,6 @@ window.PROTEEN_APP = {
     select: id => { ProTeenTabs.select({ id }).catch(() => {}); },
     hide: hidden => { ProTeenTabs.hide({ hidden }).catch(() => {}); },
   } : null,
-  // Plans the love notes for [{at, title}]
-  notes: (upcoming, ask) => ProTeenNotes.schedule({ notes: loveNotes(upcoming), ask }),
   offerControls,
   report: nutritionReport,
   storeState: (key, value) => { Preferences.set({ key, value }).catch(() => {}); },
