@@ -14,6 +14,7 @@ from ingredients import dedupe_ingredients
 
 OUTPUT_ICS_FILENAME = "meal_plan.ics"
 OUTPUT_SHOPPING_LIST_FILENAME = "shopping_list.txt"
+RECIPES_FILENAME = "Recipes.md"  # next to the meals file
 
 EVENT_ADDRESS = "Home"
 
@@ -236,6 +237,25 @@ def parse_arguments():
 # ------------------------------------------------------------------
 
 
+def load_recipes(meals_filename):
+    """Read Recipes.md: {meal title: [step, ...]}. The file is optional."""
+    path = os.path.join(os.path.dirname(meals_filename), RECIPES_FILENAME)
+    recipes = {}
+    if not os.path.exists(path):
+        return recipes
+
+    steps = None
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("## "):
+                steps = recipes.setdefault(line[3:].strip(), [])
+            elif steps is not None and line:
+                number, dot, text = line.partition(". ")
+                steps.append(text if dot and number.isdigit() else line)
+    return {title: steps for title, steps in recipes.items() if steps}
+
+
 def parse_data(filename):
     meal_items = {"Breakfast": [], "Lunch": [], "Snack": [], "Dinner": []}
 
@@ -243,6 +263,7 @@ def parse_data(filename):
         raise FileNotFoundError(f"File '{filename}' not found.")
 
     print(f"Reading data from {filename}...")
+    recipes = load_recipes(filename)
 
     with open(filename, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -251,6 +272,10 @@ def parse_data(filename):
             required_headers = ["TITLE", "TOTAL_HOURS", "CATEGORY", "Ingredients"]
 
             if not all(h in row for h in required_headers):
+                continue
+
+            # Meals marked "no" are only used when picked by hand in the planner
+            if (row.get("AUTO_PLAN") or "").strip().lower() == "no":
                 continue
 
             category = row["CATEGORY"].strip()
@@ -264,6 +289,7 @@ def parse_data(filename):
                         for i in row["Ingredients"].split(",")
                         if i.strip()
                     ],
+                    "recipe": recipes.get(row["TITLE"].strip()),
                 }
                 
                 # Parse nutritional information if available
@@ -393,7 +419,7 @@ def select_meal_for_nutrition(available_meals, current_nutrition, nutrition_goal
 # ------------------------------------------------------------------
 
 
-def generate_ics_event(start_dt, end_dt, summary, nutrition=None):
+def generate_ics_event(start_dt, end_dt, summary, nutrition=None, recipe=None):
     dt_format = "%Y%m%dT%H%M%S"
     uid = f"{start_dt.strftime('%Y%m%d%H%M%S')}-{random.getrandbits(64)}@meal-scheduler.com"
     
@@ -409,6 +435,12 @@ def generate_ics_event(start_dt, end_dt, summary, nutrition=None):
             f"Fiber: {nutrition.get('fiber_g', 0):.1f}g",
         ]
         description = "\\n".join(nutrition_lines)
+    if recipe:
+        steps = "\n".join(f"{i}. {step}" for i, step in enumerate(recipe, 1))
+        text = ("\n\n" if description else "") + "Recipe (1 serving):\n" + steps
+        for char, escaped in (("\\", "\\\\"), (";", "\\;"), (",", "\\,"), ("\n", "\\n")):
+            text = text.replace(char, escaped)
+        description += text
     
     event = f"""BEGIN:VEVENT
 UID:{uid}
@@ -580,7 +612,7 @@ def create_schedule_and_list(
                             daily_nutrition[nutrient] += value
                     
                     ics_content.append(
-                        generate_ics_event(start_dt, end_dt, meal["title"], meal.get("nutrition"))
+                        generate_ics_event(start_dt, end_dt, meal["title"], meal.get("nutrition"), meal.get("recipe"))
                     )
                     scheduled = True
                     break
@@ -606,7 +638,7 @@ def create_schedule_and_list(
                         daily_nutrition[nutrient] += value
                 
                 ics_content.append(
-                    generate_ics_event(fallback_start, end_dt, meal["title"], meal.get("nutrition"))
+                    generate_ics_event(fallback_start, end_dt, meal["title"], meal.get("nutrition"), meal.get("recipe"))
                 )
 
                 print(f"⚠️  Warning: Could not find non-overlapping slot for {category} on {current_date}, scheduled at {fallback_start.time()}")
@@ -617,7 +649,7 @@ def create_schedule_and_list(
 
     ics_content.append("END:VCALENDAR")
 
-    with open(ics_filename, "w") as f:
+    with open(ics_filename, "w", encoding="utf-8") as f:
         f.write("\n".join(ics_content))
 
     all_ingredients = [i for items in meal_data.values() for meal in items for i in meal["ingredients"]]

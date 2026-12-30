@@ -1,0 +1,13 @@
+{
+  "appId": "com.itsshriks.proteen",
+  "appName": "ProTeen",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover"
+    }
+  },
+  "android": {
+    "backgroundColor": "#2F7A4F"
+  }
+}

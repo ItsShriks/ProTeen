@@ -1,158 +1,207 @@
-TITLE,TOTAL_HOURS,CATEGORY,Ingredients,Protein_g,KCal,Fat_g,Carbs_g,Iron_mg,Fiber_g
-Paneer Kolhapuri,1.5,Lunch,"Cumin, Coriander Seeds, Cloves, Cardamom, Black Pepper, Kashmiri Red Chilli, Coconut Dry, Paneer, bay leaf, Onion, Tomato, Ginger Paste, Garlic Paste, Salt, Turmeric, Kasuri Methi",18,420,28,22,3.2,4.5
-Paneer Kolhapuri,1.5,Dinner,"Cumin, Coriander Seeds, Cloves, Cardamom, Black Pepper, Kashmiri Red Chilli, Coconut Dry, Paneer, bay leaf, Onion, Tomato, Ginger Paste, Garlic Paste, Salt, Turmeric, Kasuri Methi",18,420,28,22,3.2,4.5
-Paneer Tikka Masala,1.5,Lunch,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Paneer",20,480,32,26,3.5,5.0
-Paneer Tikka Masala,1.5,Dinner,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Paneer",20,480,32,26,3.5,5.0
-Dal Khichdi,1,Lunch,"Rice, Yellow Moong Dal, Tur Dal, Red Dal, Turmeric, Salt, Ghee, Cumin Seeds, Asafoetida, Green Chilies, Ginger, Garlic, Schezwan Chutney",14,380,8,62,4.8,8.5
-Dal Khichdi,1,Dinner,"Rice, Yellow Moong Dal, Tur Dal, Red Dal, Turmeric, Salt, Ghee, Cumin Seeds, Asafoetida, Green Chilies, Ginger, Garlic, Schezwan Chutney",14,380,8,62,4.8,8.5
-Dal Khichdi,1,Breakfast,"Rice, Yellow Moong Dal, Tur Dal, Red Dal, Turmeric, Salt, Ghee, Cumin Seeds, Asafoetida, Green Chilies, Ginger, Garlic, Schezwan Chutney",14,380,8,62,4.8,8.5
-Dal Rice,1,Lunch,"Rice, Tur Dal, Turmeric, Salt, Cumin Seeds, Oil Or Ghee, Garlic",12,360,6,65,4.2,7.0
-Dal Rice,1,Dinner,"Rice, Tur Dal, Turmeric, Salt, Cumin Seeds, Oil Or Ghee, Garlic",12,360,6,65,4.2,7.0
-Pav Bhaji,1,Lunch,"Potato, Cauliflower, Green Peas, Carrot, Capsicum, Tomatoes, Onion, Butter, Pav Bhaji Masala, Turmeric, Red Chili Powder, Salt, Garlic, Ginger, Lemon, Coriander Leaves, Pav",10,450,18,62,3.8,9.0
-Pav Bhaji,1,Dinner,"Potato, Cauliflower, Green Peas, Carrot, Capsicum, Tomatoes, Onion, Butter, Pav Bhaji Masala, Turmeric, Red Chili Powder, Salt, Garlic, Ginger, Lemon, Coriander Leaves, Pav",10,450,18,62,3.8,9.0
-Pav Bhaji,1,Breakfast,"Potato, Cauliflower, Green Peas, Carrot, Capsicum, Tomatoes, Onion, Butter, Pav Bhaji Masala, Turmeric, Red Chili Powder, Salt, Garlic, Ginger, Lemon, Coriander Leaves, Pav",10,450,18,62,3.8,9.0
-Soya Tikka Masala,1.5,Lunch,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Soya",25,420,26,24,5.2,6.5
-Soya Tikka Masala,1.5,Dinner,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Soya",25,420,26,24,5.2,6.5
-Pancakes,0.5,Breakfast,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5
-Pancakes,0.5,Lunch,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5
-Pancakes,0.5,Dinner,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5
-Pancakes,0.5,Snack,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5
-Müsli,0.5,Breakfast,"Müsli, Milk, Sugar, Chocolate Powder",10,280,6,45,2.5,6.0
-Müsli,0.5,Snack,"Müsli, Milk, Sugar, Chocolate Powder",10,280,6,45,2.5,6.0
-Pohe,1,Breakfast,"Pohe, Onion, Green Chilies, Mustard Seeds, Curry Leaves, Turmeric, Peanuts, Salt, Lemon, Oil, Coriander Leaves, Potato",6,320,14,48,2.8,4.0
-Pohe,1,Dinner,"Pohe, Onion, Green Chilies, Mustard Seeds, Curry Leaves, Turmeric, Peanuts, Salt, Lemon, Oil, Coriander Leaves, Potato",6,320,14,48,2.8,4.0
-Pohe,1,Snack,"Pohe, Onion, Green Chilies, Mustard Seeds, Curry Leaves, Turmeric, Peanuts, Salt, Lemon, Oil, Coriander Leaves, Potato",6,320,14,48,2.8,4.0
-Upma,1,Breakfast,"Semolina, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",8,280,10,42,2.2,3.5
-Upma,1,Dinner,"Semolina, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",8,280,10,42,2.2,3.5
-Upma,1,Snack,"Semolina, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",8,280,10,42,2.2,3.5
-Quinoa Upma,1,Breakfast,"Quinoa, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",10,310,11,44,3.8,5.5
-Quinoa Upma,1,Dinner,"Quinoa, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",10,310,11,44,3.8,5.5
-Quinoa Upma,1,Snack,"Quinoa, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",10,310,11,44,3.8,5.5
-Peanut Butter Toast,0.5,Breakfast,"Bread, Peanut Butter",12,340,18,32,1.5,4.0
-Peanut Butter Toast,0.5,Snack,"Bread, Peanut Butter",12,340,18,32,1.5,4.0
-God Sheera,1,Breakfast,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0
-God Sheera,1,Dinner,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0
-God Sheera,1,Lunch,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0
-God Sheera,1,Snack,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0
-Rajma Rice,1,Lunch,"Kidney Beans, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Garam Masala, Oil, Salt",16,420,8,68,5.5,12.0
-Rajma Rice,1,Dinner,"Kidney Beans, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Garam Masala, Oil, Salt",16,420,8,68,5.5,12.0
-Chole Rice,1,Lunch,"Chickpeas, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Chole Masala, Oil, Salt",15,410,7,70,4.8,11.5
-Chole Rice,1,Dinner,"Chickpeas, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Chole Masala, Oil, Salt",15,410,7,70,4.8,11.5
-Dal Makhani,1,Lunch,"Whole Urad Dal, Rajma, Cream, Butter, Tomatoes, Ginger, Garlic, Chili Powder, Garam Masala, Salt, Oil",18,460,24,45,6.2,10.0
-Dal Makhani,1,Dinner,"Whole Urad Dal, Rajma, Cream, Butter, Tomatoes, Ginger, Garlic, Chili Powder, Garam Masala, Salt, Oil",18,460,24,45,6.2,10.0
-Grilled Soja Hummus,1,Lunch,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0
-Grilled Soja Hummus,1,Dinner,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0
-Grilled Soja Hummus,1,Snack,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0
-Grilled Soja Hummus,1,Breakfast,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0
-Pithla Bhakari,1.5,Lunch ,"Gram Flour, Onion, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Garlic, Salt, Oil, Jowar Flour",12,340,10,52,3.5,7.5
-Pithla Bhakari,1.5,Dinner,"Gram Flour, Onion, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Garlic, Salt, Oil, Jowar Flour",12,340,10,52,3.5,7.5
-Palak Paneer,1.5,Lunch ,"Paneer, Spinach, Onion, Tomatoes, Ginger, Garlic, Green Chilies, Cream, Turmeric, Cumin, Garam Masala, Salt, Oil",19,400,26,20,5.8,6.5
-Palak Paneer,1.5,Dinner,"Paneer, Spinach, Onion, Tomatoes, Ginger, Garlic, Green Chilies, Cream, Turmeric, Cumin, Garam Masala, Salt, Oil",19,400,26,20,5.8,6.5
-Besan Chilla,1,Breakfast,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0
-Besan Chilla,1,Lunch,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0
-Besan Chilla,1,Dinner,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0
-Besan Chilla,1,Snack,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0
-Pudina Sandwich,1,Breakfast,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0
-Pudina Sandwich,1,Lunch,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0
-Pudina Sandwich,1,Dinner,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0
-Pudina Sandwich,1,Snack,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0
-Dosa,1,Breakfast,"Dosa Batter, Sambhar Masala, Green Chutney ",8,320,8,58,2.8,5.5
-Dosa,1,Lunch,"Dosa Batter, Sambhar Masala, Green Chutney ",8,320,8,58,2.8,5.5
-Dosa,1,Dinner,"Dosa Batter, Sambhar Masala, Green Chutney ",8,320,8,58,2.8,5.5
-Idli,1,Breakfast,"Dosa Batter, Sambhar Masala, Green Chutney ",7,280,6,52,2.5,4.5
-Idli,1,Lunch,"Dosa Batter, Sambhar Masala, Green Chutney ",7,280,6,52,2.5,4.5
-Idli,1,Dinner,"Dosa Batter, Sambhar Masala, Green Chutney ",7,280,6,52,2.5,4.5
-Sabudana Khichdi,1,Breakfast,"Sabudana, Potato, Peanuts, Green Chilies, Cumin Seeds, Salt, Ghee, Lemon, Coriander Leaves",5,340,16,48,1.5,2.5
-Sabudana Khichdi,1,Lunch,"Sabudana, Potato, Peanuts, Green Chilies, Cumin Seeds, Salt, Ghee, Lemon, Coriander Leaves",5,340,16,48,1.5,2.5
-Sabudana Khichdi,1,Dinner,"Sabudana, Potato, Peanuts, Green Chilies, Cumin Seeds, Salt, Ghee, Lemon, Coriander Leaves",5,340,16,48,1.5,2.5
-Tacos,1,Breakfast,"Taco Shells, Kidney Beans, Tomatoes, Onion, Cheese, Sour Cream, Salsa, Avacado",14,420,22,42,3.8,9.0
-Tacos,1,Lunch,"Taco Shells, Kidney Beans, Tomatoes, Onion, Cheese, Sour Cream, Salsa, Avacado",14,420,22,42,3.8,9.0
-Tacos,1,Dinner,"Taco Shells, Kidney Beans, Tomatoes, Onion, Cheese, Sour Cream, Salsa, Avacado",14,420,22,42,3.8,9.0
-Jam Sandwich,0.5,Breakfast,"Bread, Fruit Jam",4,240,4,46,1.2,2.0
-Jam Sandwich,0.5,Lunch,"Bread, Fruit Jam",4,240,4,46,1.2,2.0
-Jam Sandwich,0.5,Dinner,"Bread, Fruit Jam",4,240,4,46,1.2,2.0
-Jam Sandwich,0.5,Snack,"Bread, Fruit Jam",4,240,4,46,1.2,2.0
-Peanut Sandwich,0.5,Breakfast,"Bread, Peanut Butter",12,340,18,32,1.5,4.0
-Peanut Sandwich,0.5,Lunch,"Bread, Peanut Butter",12,340,18,32,1.5,4.0
-Peanut Sandwich,0.5,Dinner,"Bread, Peanut Butter",12,340,18,32,1.5,4.0
-Peanut Sandwich,0.5,Snack,"Bread, Peanut Butter",12,340,18,32,1.5,4.0
-White Sauce Pasta,1,Lunch,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn",14,480,20,58,2.5,5.0
-White Sauce Pasta,1,Dinner,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn",14,480,20,58,2.5,5.0
-Red Sauce Pasta,1,Lunch,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn, Tomatoes",13,460,18,60,3.2,6.0
-Red Sauce Pasta,1,Dinner,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn, Tomatoes",13,460,18,60,3.2,6.0
-Hakka Noodles,1,Lunch,"Noodles, Cabbage, Carrot, Capsicum, Onion, Soy Sauce, Vinegar, Schezwan Chutney, Black Pepper, Salt, Oil",9,380,12,62,2.8,5.5
-Hakka Noodles,1,Dinner,"Noodles, Cabbage, Carrot, Capsicum, Onion, Soy Sauce, Vinegar, Schezwan Chutney, Black Pepper, Salt, Oil",9,380,12,62,2.8,5.5
-Lasagna,2,Lunch,"Lasagna Sheets, Tomatoes, Cheese, White Sauce, Vegetables, Garlic, Onion, Olive Oil, Salt, Black Pepper",16,520,26,52,3.5,6.5
-Lasagna,2,Dinner,"Lasagna Sheets, Tomatoes, Cheese, White Sauce, Vegetables, Garlic, Onion, Olive Oil, Salt, Black Pepper",16,520,26,52,3.5,6.5
-Pizza,0.5,Lunch,Frozen Pizza,12,380,16,44,2.2,3.0
-Pizza,0.5,Dinner,Frozen Pizza,12,380,16,44,2.2,3.0
-Pizza,0.5,Snack,Frozen Pizza,12,380,16,44,2.2,3.0
-Spring Roll,0.5,Breakfast,Frozen Spring Rolls,6,280,14,32,1.8,3.5
-Spring Roll,0.5,Breakfast,Frozen Spring Rolls,6,280,14,32,1.8,3.5
-Spring Roll,0.5,Snack,Frozen Spring Rolls,6,280,14,32,1.8,3.5
-Spring Roll,0.5,Breakfast,Frozen Spring Rolls,6,280,14,32,1.8,3.5
-Spring Roll,0.5,Dinner,Frozen Spring Rolls,6,280,14,32,1.8,3.5
-Vegane Maultaschen in Brühe,0.25,Lunch,"Vegane Maultaschen, Vegetable Broth, Onion, Salt, Black Pepper, Coriander Leaves",14,340,10,48,3.2,4.5
-Vegane Maultaschen in Brühe,0.25,Dinner,"Vegane Maultaschen, Vegetable Broth, Onion, Salt, Black Pepper, Coriander Leaves",14,340,10,48,3.2,4.5
-Angebratene Vegane Maultaschen,0.25,Lunch,"Vegane Maultaschen, Onion, Butter, Salt, Black Pepper, Turmeric, Coriander Leaves",14,390,16,48,3.2,4.5
-Angebratene Vegane Maultaschen,0.25,Dinner,"Vegane Maultaschen, Onion, Butter, Salt, Black Pepper, Turmeric, Coriander Leaves",14,390,16,48,3.2,4.5
-Fresh Pesto Gnocchi,0.25,Lunch,"Fresh Gnocchi, Pesto Verde, Cherry Tomatoes, Olive Oil, Salt, Black Pepper, Gouda Cheese",11,420,16,58,2.4,4.0
-Fresh Pesto Gnocchi,0.25,Dinner,"Fresh Gnocchi, Pesto Verde, Cherry Tomatoes, Olive Oil, Salt, Black Pepper, Gouda Cheese",11,420,16,58,2.4,4.0
-Cheese Tortellini in Passata,0.25,Lunch,"Fresh Cheese Tortellini, Tomato Passata, Cream, Garlic, Salt, Black Pepper, Italian Herbs",15,440,18,54,2.8,4.2
-Cheese Tortellini in Passata,0.25,Dinner,"Fresh Cheese Tortellini, Tomato Passata, Cream, Garlic, Salt, Black Pepper, Italian Herbs",15,440,18,54,2.8,4.2
-Falafel Hummus Wrap,0.25,Lunch,"Tortilla Wraps, Falafel, Hummus, Tomatoes, Salad Mix, Lemon, Salt, Olive Oil",15,410,17,52,4.5,8.5
-Falafel Hummus Wrap,0.25,Dinner,"Tortilla Wraps, Falafel, Hummus, Tomatoes, Salad Mix, Lemon, Salt, Olive Oil",15,410,17,52,4.5,8.5
-Falafel Hummus Wrap,0.25,Snack,"Tortilla Wraps, Falafel, Hummus, Tomatoes, Salad Mix, Lemon, Salt, Olive Oil",15,410,17,52,4.5,8.5
-Paneer Bhurji Toast,0.25,Breakfast,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5
-Paneer Bhurji Toast,0.25,Lunch,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5
-Paneer Bhurji Toast,0.25,Dinner,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5
-Paneer Bhurji Toast,0.25,Snack,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5
-Smoked Tofu Bhurji Toast,0.25,Breakfast,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0
-Smoked Tofu Bhurji Toast,0.25,Lunch,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0
-Smoked Tofu Bhurji Toast,0.25,Dinner,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0
-Smoked Tofu Bhurji Toast,0.25,Snack,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0
-Canned Chickpea Chaat,0.25,Breakfast,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0
-Canned Chickpea Chaat,0.25,Lunch,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0
-Canned Chickpea Chaat,0.25,Dinner,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0
-Canned Chickpea Chaat,0.25,Snack,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0
-Smoked Tofu Wok Stir Fry,0.25,Lunch,"Smoked Tofu, Frozen Wok Vegetables, Soy Sauce, Schezwan Chutney, Garlic, Salt, Oil",21,330,14,28,5.1,7.2
-Smoked Tofu Wok Stir Fry,0.25,Dinner,"Smoked Tofu, Frozen Wok Vegetables, Soy Sauce, Schezwan Chutney, Garlic, Salt, Oil",21,330,14,28,5.1,7.2
-High Protein Quark Berry Bowl,0.25,Breakfast,"Magerquark, Rolled Oats, Frozen Berries, Milk, Honey, Nuts, Chia Seeds",32,360,6,45,2.6,6.5
-High Protein Quark Berry Bowl,0.25,Snack,"Magerquark, Rolled Oats, Frozen Berries, Milk, Honey, Nuts, Chia Seeds",32,360,6,45,2.6,6.5
-Overnight Peanut Butter Oats,0.25,Breakfast,"Rolled Oats, Milk, Peanut Butter, Banana, Chia Seeds, Honey",16,410,15,56,3.1,7.0
-Overnight Peanut Butter Oats,0.25,Snack,"Rolled Oats, Milk, Peanut Butter, Banana, Chia Seeds, Honey",16,410,15,56,3.1,7.0
-Baked Beans on Cheese Toast,0.25,Breakfast,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0
-Baked Beans on Cheese Toast,0.25,Lunch,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0
-Baked Beans on Cheese Toast,0.25,Dinner,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0
-Baked Beans on Cheese Toast,0.25,Snack,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0
-Masala Maggi with Peas and Paneer,0.25,Lunch,"Instant Noodles, Paneer, Green Peas, Butter, Garam Masala, Salt, Turmeric",15,420,20,46,2.5,3.8
-Masala Maggi with Peas and Paneer,0.25,Dinner,"Instant Noodles, Paneer, Green Peas, Butter, Garam Masala, Salt, Turmeric",15,420,20,46,2.5,3.8
-Masala Maggi with Peas and Paneer,0.25,Snack,"Instant Noodles, Paneer, Green Peas, Butter, Garam Masala, Salt, Turmeric",15,420,20,46,2.5,3.8
-Couscous and Bean Salad Bowl,0.25,Lunch,"Instant Couscous, Kidney Beans, Canned Corn, Feta Cheese, Cherry Tomatoes, Cucumber, Olive Oil, Lemon, Salt",17,430,14,60,4.6,9.5
-Couscous and Bean Salad Bowl,0.25,Dinner,"Instant Couscous, Kidney Beans, Canned Corn, Feta Cheese, Cherry Tomatoes, Cucumber, Olive Oil, Lemon, Salt",17,430,14,60,4.6,9.5
-Curd Rice with Tadka,0.25,Lunch,"Rice, Yogurt, Mustard Seeds, Curry Leaves, Green Chilies, Ginger, Ghee, Salt",11,340,10,52,1.8,2.0
-Curd Rice with Tadka,0.25,Dinner,"Rice, Yogurt, Mustard Seeds, Curry Leaves, Green Chilies, Ginger, Ghee, Salt",11,340,10,52,1.8,2.0
-German Brotzeit Platter,0.25,Breakfast,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0
-German Brotzeit Platter,0.25,Lunch,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0
-German Brotzeit Platter,0.25,Dinner,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0
-German Brotzeit Platter,0.25,Snack,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0
-Cheesy Bean Quesadilla,0.25,Lunch,"Tortilla Wraps, Gouda Cheese, Kidney Beans, Canned Corn, Salsa, Butter, Salt",16,390,17,44,3.2,6.5
-Cheesy Bean Quesadilla,0.25,Dinner,"Tortilla Wraps, Gouda Cheese, Kidney Beans, Canned Corn, Salsa, Butter, Salt",16,390,17,44,3.2,6.5
-Cheesy Bean Quesadilla,0.25,Snack,"Tortilla Wraps, Gouda Cheese, Kidney Beans, Canned Corn, Salsa, Butter, Salt",16,390,17,44,3.2,6.5
-Avocado Mozzarella Toast,0.25,Breakfast,"Whole Grain Bread, Avocado, Tomatoes, Mozzarella, Olive Oil, Salt, Black Pepper, Chili Flakes",14,370,22,30,2.2,6.5
-Avocado Mozzarella Toast,0.25,Lunch,"Whole Grain Bread, Avocado, Tomatoes, Mozzarella, Olive Oil, Salt, Black Pepper, Chili Flakes",14,370,22,30,2.2,6.5
-Avocado Mozzarella Toast,0.25,Snack,"Whole Grain Bread, Avocado, Tomatoes, Mozzarella, Olive Oil, Salt, Black Pepper, Chili Flakes",14,370,22,30,2.2,6.5
-Soy Milk Oats Shake,0.25,Breakfast,"Soy Milk, Rolled Oats, Peanut Butter, Banana, Honey, Chia Seeds",20,390,15,48,3.5,5.5
-Soy Milk Oats Shake,0.25,Snack,"Soy Milk, Rolled Oats, Peanut Butter, Banana, Honey, Chia Seeds",20,390,15,48,3.5,5.5
-Canned Lentil Soup with Broetchen,0.25,Lunch,"Canned Lentil Soup, Bread, Butter, Salt, Black Pepper",18,380,9,56,5.5,11.0
-Canned Lentil Soup with Broetchen,0.25,Dinner,"Canned Lentil Soup, Bread, Butter, Salt, Black Pepper",18,380,9,56,5.5,11.0
-Korniger Frischkaese Bowl,0.25,Breakfast,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0
-Korniger Frischkaese Bowl,0.25,Lunch,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0
-Korniger Frischkaese Bowl,0.25,Dinner,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0
-Korniger Frischkaese Bowl,0.25,Snack,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0not
-Tomato Soup with Cheddar Cheese and Bread,0.25,Breakfast,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7
-Tomato Soup with Cheddar Cheese and Bread,0.25,Lunch,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7
-Tomato Soup with Cheddar Cheese and Bread,0.25,Dinner,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7
-Tomato Soup with Cheddar Cheese and Bread,0.25,Snack,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7
+TITLE,TOTAL_HOURS,CATEGORY,Ingredients,Protein_g,KCal,Fat_g,Carbs_g,Iron_mg,Fiber_g,AUTO_PLAN,SatFat_g,Sugar_g,Sodium_mg,Calcium_mg,Potassium_mg,Magnesium_mg,Zinc_mg,VitaminC_mg,VitaminB12_ug
+Paneer Kolhapuri,1.5,Lunch,"Cumin, Coriander Seeds, Cloves, Cardamom, Black Pepper, Kashmiri Red Chilli, Coconut Dry, Paneer, bay leaf, Onion, Tomato, Ginger Paste, Garlic Paste, Salt, Turmeric, Kasuri Methi",18,420,28,22,3.2,4.5,,16,7,650,420,480,55,2.6,15,0.8
+Paneer Kolhapuri,1.5,Dinner,"Cumin, Coriander Seeds, Cloves, Cardamom, Black Pepper, Kashmiri Red Chilli, Coconut Dry, Paneer, bay leaf, Onion, Tomato, Ginger Paste, Garlic Paste, Salt, Turmeric, Kasuri Methi",18,420,28,22,3.2,4.5,,16,7,650,420,480,55,2.6,15,0.8
+Paneer Tikka Masala,1.5,Lunch,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Paneer",20,480,32,26,3.5,5.0,,17,10,720,450,520,65,2.8,18,0.9
+Paneer Tikka Masala,1.5,Dinner,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Paneer",20,480,32,26,3.5,5.0,,17,10,720,450,520,65,2.8,18,0.9
+Dal Khichdi,1,Lunch,"Rice, Yellow Moong Dal, Tur Dal, Red Dal, Turmeric, Salt, Ghee, Cumin Seeds, Asafoetida, Green Chilies, Ginger, Garlic, Schezwan Chutney",14,380,8,62,4.8,8.5,,4,3,480,55,480,85,2,5,0
+Dal Khichdi,1,Dinner,"Rice, Yellow Moong Dal, Tur Dal, Red Dal, Turmeric, Salt, Ghee, Cumin Seeds, Asafoetida, Green Chilies, Ginger, Garlic, Schezwan Chutney",14,380,8,62,4.8,8.5,,4,3,480,55,480,85,2,5,0
+Dal Khichdi,1,Breakfast,"Rice, Yellow Moong Dal, Tur Dal, Red Dal, Turmeric, Salt, Ghee, Cumin Seeds, Asafoetida, Green Chilies, Ginger, Garlic, Schezwan Chutney",14,380,8,62,4.8,8.5,,4,3,480,55,480,85,2,5,0
+Dal Rice,1,Lunch,"Rice, Tur Dal, Turmeric, Salt, Cumin Seeds, Oil Or Ghee, Garlic",12,360,6,65,4.2,7.0,,3,2,450,45,430,75,1.8,3,0
+Dal Rice,1,Dinner,"Rice, Tur Dal, Turmeric, Salt, Cumin Seeds, Oil Or Ghee, Garlic",12,360,6,65,4.2,7.0,,3,2,450,45,430,75,1.8,3,0
+Pav Bhaji,1,Lunch,"Potato, Cauliflower, Green Peas, Carrot, Capsicum, Tomatoes, Onion, Butter, Pav Bhaji Masala, Turmeric, Red Chili Powder, Salt, Garlic, Ginger, Lemon, Coriander Leaves, Pav",10,450,18,62,3.8,9.0,,9,10,850,110,850,75,1.7,60,0.1
+Pav Bhaji,1,Dinner,"Potato, Cauliflower, Green Peas, Carrot, Capsicum, Tomatoes, Onion, Butter, Pav Bhaji Masala, Turmeric, Red Chili Powder, Salt, Garlic, Ginger, Lemon, Coriander Leaves, Pav",10,450,18,62,3.8,9.0,,9,10,850,110,850,75,1.7,60,0.1
+Pav Bhaji,1,Breakfast,"Potato, Cauliflower, Green Peas, Carrot, Capsicum, Tomatoes, Onion, Butter, Pav Bhaji Masala, Turmeric, Red Chili Powder, Salt, Garlic, Ginger, Lemon, Coriander Leaves, Pav",10,450,18,62,3.8,9.0,,9,10,850,110,850,75,1.7,60,0.1
+Soya Tikka Masala,1.5,Lunch,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Soya",25,420,26,24,5.2,6.5,,9,10,700,200,1050,145,2.7,18,0.2
+Soya Tikka Masala,1.5,Dinner,"Cardamoms, Onion, Tomatoes, Sugar, Cashew, Sugar, Salt, Kashmiri Red Chilli, Garam Masala, Coriander Powder, Bay Leaf, Cinnamon, Cloves, Butter, Ginger Paste, Garlic Paste, Coriander, Cream, Kasuri Methi, Soya",25,420,26,24,5.2,6.5,,9,10,700,200,1050,145,2.7,18,0.2
+Pancakes,0.5,Breakfast,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5,,7,14,420,150,220,35,0.8,1,0.4
+Pancakes,0.5,Lunch,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5,,7,14,420,150,220,35,0.8,1,0.4
+Pancakes,0.5,Dinner,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5,,7,14,420,150,220,35,0.8,1,0.4
+Pancakes,0.5,Snack,"Flour 405, Milk, Sugar, Baking Powder, Salt, Butter, Chocolate Chips, Ei Ersatz",8,320,12,48,1.8,2.5,,7,14,420,150,220,35,0.8,1,0.4
+Müsli,0.5,Breakfast,"Müsli, Milk, Sugar, Chocolate Powder",10,280,6,45,2.5,6.0,,2,16,110,220,420,75,1.7,2,0.7
+Müsli,0.5,Snack,"Müsli, Milk, Sugar, Chocolate Powder",10,280,6,45,2.5,6.0,,2,16,110,220,420,75,1.7,2,0.7
+Pohe,1,Breakfast,"Pohe, Onion, Green Chilies, Mustard Seeds, Curry Leaves, Turmeric, Peanuts, Salt, Lemon, Oil, Coriander Leaves, Potato",6,320,14,48,2.8,4.0,,2,4,420,35,270,60,1.2,14,0
+Pohe,1,Dinner,"Pohe, Onion, Green Chilies, Mustard Seeds, Curry Leaves, Turmeric, Peanuts, Salt, Lemon, Oil, Coriander Leaves, Potato",6,320,14,48,2.8,4.0,,2,4,420,35,270,60,1.2,14,0
+Pohe,1,Snack,"Pohe, Onion, Green Chilies, Mustard Seeds, Curry Leaves, Turmeric, Peanuts, Salt, Lemon, Oil, Coriander Leaves, Potato",6,320,14,48,2.8,4.0,,2,4,420,35,270,60,1.2,14,0
+Upma,1,Breakfast,"Semolina, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",8,280,10,42,2.2,3.5,,2,3,430,35,220,40,0.9,6,0
+Upma,1,Dinner,"Semolina, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",8,280,10,42,2.2,3.5,,2,3,430,35,220,40,0.9,6,0
+Upma,1,Snack,"Semolina, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",8,280,10,42,2.2,3.5,,2,3,430,35,220,40,0.9,6,0
+Quinoa Upma,1,Breakfast,"Quinoa, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",10,310,11,44,3.8,5.5,,1.5,3,420,55,430,125,2,7,0
+Quinoa Upma,1,Dinner,"Quinoa, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",10,310,11,44,3.8,5.5,,1.5,3,420,55,430,125,2,7,0
+Quinoa Upma,1,Snack,"Quinoa, Onion, Red Chillies, Green Chilies, Ginger, Mustard Seeds, Urad Dal, Chana Dal, Curry Leaves, Salt, Oil",10,310,11,44,3.8,5.5,,1.5,3,420,55,430,125,2,7,0
+Peanut Butter Toast,0.5,Breakfast,"Bread, Peanut Butter",12,340,18,32,1.5,4.0,,3.5,6,420,70,330,85,1.7,0,0
+Peanut Butter Toast,0.5,Snack,"Bread, Peanut Butter",12,340,18,32,1.5,4.0,,3.5,6,420,70,330,85,1.7,0,0
+God Sheera,1,Breakfast,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0,,8,24,60,130,210,40,0.9,1,0.4
+God Sheera,1,Dinner,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0,,8,24,60,130,210,40,0.9,1,0.4
+God Sheera,1,Lunch,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0,,8,24,60,130,210,40,0.9,1,0.4
+God Sheera,1,Snack,"Semolina, Ghee, Sugar, Milk, Cardamom, Nuts, Cashew",7,380,16,52,1.8,2.0,,8,24,60,130,210,40,0.9,1,0.4
+Rajma Rice,1,Lunch,"Kidney Beans, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Garam Masala, Oil, Salt",16,420,8,68,5.5,12.0,,1.5,5,520,80,720,90,2,15,0
+Rajma Rice,1,Dinner,"Kidney Beans, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Garam Masala, Oil, Salt",16,420,8,68,5.5,12.0,,1.5,5,520,80,720,90,2,15,0
+Chole Rice,1,Lunch,"Chickpeas, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Chole Masala, Oil, Salt",15,410,7,70,4.8,11.5,,1,6,520,90,560,85,2.3,14,0
+Chole Rice,1,Dinner,"Chickpeas, Rice, Onion, Tomatoes, Ginger, Garlic, Cumin, Turmeric, Chili Powder, Chole Masala, Oil, Salt",15,410,7,70,4.8,11.5,,1,6,520,90,560,85,2.3,14,0
+Dal Makhani,1,Lunch,"Whole Urad Dal, Rajma, Cream, Butter, Tomatoes, Ginger, Garlic, Chili Powder, Garam Masala, Salt, Oil",18,460,24,45,6.2,10.0,,13,5,620,140,700,110,2.3,12,0.2
+Dal Makhani,1,Dinner,"Whole Urad Dal, Rajma, Cream, Butter, Tomatoes, Ginger, Garlic, Chili Powder, Garam Masala, Salt, Oil",18,460,24,45,6.2,10.0,,13,5,620,140,700,110,2.3,12,0.2
+Grilled Soja Hummus,1,Lunch,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0,,2.5,5,560,190,1050,160,2.8,14,0
+Grilled Soja Hummus,1,Dinner,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0,,2.5,5,560,190,1050,160,2.8,14,0
+Grilled Soja Hummus,1,Snack,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0,,2.5,5,560,190,1050,160,2.8,14,0
+Grilled Soja Hummus,1,Breakfast,"Soya, Hummus, Olive Oil, Garlic, Lemon, Red Paprika Chilli, Salt",22,380,20,28,4.5,8.0,,2.5,5,560,190,1050,160,2.8,14,0
+Pithla Bhakari,1.5,Lunch ,"Gram Flour, Onion, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Garlic, Salt, Oil, Jowar Flour",12,340,10,52,3.5,7.5,,1.2,5,430,45,480,115,1.9,10,0
+Pithla Bhakari,1.5,Dinner,"Gram Flour, Onion, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Garlic, Salt, Oil, Jowar Flour",12,340,10,52,3.5,7.5,,1.2,5,430,45,480,115,1.9,10,0
+Palak Paneer,1.5,Lunch ,"Paneer, Spinach, Onion, Tomatoes, Ginger, Garlic, Green Chilies, Cream, Turmeric, Cumin, Garam Masala, Salt, Oil",19,400,26,20,5.8,6.5,,15,6,640,520,780,115,2.8,32,0.8
+Palak Paneer,1.5,Dinner,"Paneer, Spinach, Onion, Tomatoes, Ginger, Garlic, Green Chilies, Cream, Turmeric, Cumin, Garam Masala, Salt, Oil",19,400,26,20,5.8,6.5,,15,6,640,520,780,115,2.8,32,0.8
+Besan Chilla,1,Breakfast,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0,,1.5,5,400,45,440,80,1.3,12,0
+Besan Chilla,1,Lunch,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0,,1.5,5,400,45,440,80,1.3,12,0
+Besan Chilla,1,Dinner,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0,,1.5,5,400,45,440,80,1.3,12,0
+Besan Chilla,1,Snack,"Gram Flour, Onion, Green Chilies, Turmeric, Cumin, Salt, Coriander Leaves, Oil, Tomatoes",10,260,12,28,3.2,5.0,,1.5,5,400,45,440,80,1.3,12,0
+Pudina Sandwich,1,Breakfast,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0,,8,4,560,90,220,35,0.8,12,0
+Pudina Sandwich,1,Lunch,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0,,8,4,560,90,220,35,0.8,12,0
+Pudina Sandwich,1,Dinner,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0,,8,4,560,90,220,35,0.8,12,0
+Pudina Sandwich,1,Snack,"Bread, Coriander, Mint, Lemon, Chat Masala, Butter, Salt",6,280,14,35,1.8,3.0,,8,4,560,90,220,35,0.8,12,0
+Dosa,1,Breakfast,"Dosa Batter, Sambhar Masala, Green Chutney ",8,320,8,58,2.8,5.5,,1.5,3,620,50,270,55,1.2,4,0
+Dosa,1,Lunch,"Dosa Batter, Sambhar Masala, Green Chutney ",8,320,8,58,2.8,5.5,,1.5,3,620,50,270,55,1.2,4,0
+Dosa,1,Dinner,"Dosa Batter, Sambhar Masala, Green Chutney ",8,320,8,58,2.8,5.5,,1.5,3,620,50,270,55,1.2,4,0
+Idli,1,Breakfast,"Dosa Batter, Sambhar Masala, Green Chutney ",7,280,6,52,2.5,4.5,,1,3,600,55,260,55,1.2,4,0
+Idli,1,Lunch,"Dosa Batter, Sambhar Masala, Green Chutney ",7,280,6,52,2.5,4.5,,1,3,600,55,260,55,1.2,4,0
+Idli,1,Dinner,"Dosa Batter, Sambhar Masala, Green Chutney ",7,280,6,52,2.5,4.5,,1,3,600,55,260,55,1.2,4,0
+Sabudana Khichdi,1,Breakfast,"Sabudana, Potato, Peanuts, Green Chilies, Cumin Seeds, Salt, Ghee, Lemon, Coriander Leaves",5,340,16,48,1.5,2.5,,6,2,400,35,350,50,0.8,14,0
+Sabudana Khichdi,1,Lunch,"Sabudana, Potato, Peanuts, Green Chilies, Cumin Seeds, Salt, Ghee, Lemon, Coriander Leaves",5,340,16,48,1.5,2.5,,6,2,400,35,350,50,0.8,14,0
+Sabudana Khichdi,1,Dinner,"Sabudana, Potato, Peanuts, Green Chilies, Cumin Seeds, Salt, Ghee, Lemon, Coriander Leaves",5,340,16,48,1.5,2.5,,6,2,400,35,350,50,0.8,14,0
+Tacos,1,Breakfast,"Taco Shells, Kidney Beans, Tomatoes, Onion, Cheese, Sour Cream, Salsa, Avacado",14,420,22,42,3.8,9.0,,9,6,680,210,560,75,2,14,0.5
+Tacos,1,Lunch,"Taco Shells, Kidney Beans, Tomatoes, Onion, Cheese, Sour Cream, Salsa, Avacado",14,420,22,42,3.8,9.0,,9,6,680,210,560,75,2,14,0.5
+Tacos,1,Dinner,"Taco Shells, Kidney Beans, Tomatoes, Onion, Cheese, Sour Cream, Salsa, Avacado",14,420,22,42,3.8,9.0,,9,6,680,210,560,75,2,14,0.5
+Jam Sandwich,0.5,Breakfast,"Bread, Fruit Jam",4,240,4,46,1.2,2.0,,0.8,20,360,60,110,25,0.6,3,0
+Jam Sandwich,0.5,Lunch,"Bread, Fruit Jam",4,240,4,46,1.2,2.0,,0.8,20,360,60,110,25,0.6,3,0
+Jam Sandwich,0.5,Dinner,"Bread, Fruit Jam",4,240,4,46,1.2,2.0,,0.8,20,360,60,110,25,0.6,3,0
+Jam Sandwich,0.5,Snack,"Bread, Fruit Jam",4,240,4,46,1.2,2.0,,0.8,20,360,60,110,25,0.6,3,0
+Peanut Sandwich,0.5,Breakfast,"Bread, Peanut Butter",12,340,18,32,1.5,4.0,,3.5,6,420,70,330,85,1.7,0,0
+Peanut Sandwich,0.5,Lunch,"Bread, Peanut Butter",12,340,18,32,1.5,4.0,,3.5,6,420,70,330,85,1.7,0,0
+Peanut Sandwich,0.5,Dinner,"Bread, Peanut Butter",12,340,18,32,1.5,4.0,,3.5,6,420,70,330,85,1.7,0,0
+Peanut Sandwich,0.5,Snack,"Bread, Peanut Butter",12,340,18,32,1.5,4.0,,3.5,6,420,70,330,85,1.7,0,0
+White Sauce Pasta,1,Lunch,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn",14,480,20,58,2.5,5.0,,12,8,560,270,400,65,2,45,0.7
+White Sauce Pasta,1,Dinner,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn",14,480,20,58,2.5,5.0,,12,8,560,270,400,65,2,45,0.7
+Red Sauce Pasta,1,Lunch,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn, Tomatoes",13,460,18,60,3.2,6.0,,10,10,620,220,560,70,1.9,50,0.6
+Red Sauce Pasta,1,Dinner,"Pasta, Butter, Flour 405, Milk, Garlic, Black Pepper, Salt, Cheese, Capsicum, Borocolli, Corn, Tomatoes",13,460,18,60,3.2,6.0,,10,10,620,220,560,70,1.9,50,0.6
+Hakka Noodles,1,Lunch,"Noodles, Cabbage, Carrot, Capsicum, Onion, Soy Sauce, Vinegar, Schezwan Chutney, Black Pepper, Salt, Oil",9,380,12,62,2.8,5.5,,1.8,8,1100,50,330,45,1.1,40,0
+Hakka Noodles,1,Dinner,"Noodles, Cabbage, Carrot, Capsicum, Onion, Soy Sauce, Vinegar, Schezwan Chutney, Black Pepper, Salt, Oil",9,380,12,62,2.8,5.5,,1.8,8,1100,50,330,45,1.1,40,0
+Lasagna,2,Lunch,"Lasagna Sheets, Tomatoes, Cheese, White Sauce, Vegetables, Garlic, Onion, Olive Oil, Salt, Black Pepper",16,520,26,52,3.5,6.5,,14,11,850,380,560,65,2.6,22,1
+Lasagna,2,Dinner,"Lasagna Sheets, Tomatoes, Cheese, White Sauce, Vegetables, Garlic, Onion, Olive Oil, Salt, Black Pepper",16,520,26,52,3.5,6.5,,14,11,850,380,560,65,2.6,22,1
+Pizza,0.5,Lunch,Frozen Pizza,12,380,16,44,2.2,3.0,,7,5,900,270,270,35,1.8,4,0.7
+Pizza,0.5,Dinner,Frozen Pizza,12,380,16,44,2.2,3.0,,7,5,900,270,270,35,1.8,4,0.7
+Pizza,0.5,Snack,Frozen Pizza,12,380,16,44,2.2,3.0,,7,5,900,270,270,35,1.8,4,0.7
+Spring Roll,0.5,Breakfast,Frozen Spring Rolls,6,280,14,32,1.8,3.5,,2.5,5,600,40,200,25,0.6,8,0
+Spring Roll,0.5,Breakfast,Frozen Spring Rolls,6,280,14,32,1.8,3.5,,2.5,5,600,40,200,25,0.6,8,0
+Spring Roll,0.5,Snack,Frozen Spring Rolls,6,280,14,32,1.8,3.5,,2.5,5,600,40,200,25,0.6,8,0
+Spring Roll,0.5,Breakfast,Frozen Spring Rolls,6,280,14,32,1.8,3.5,,2.5,5,600,40,200,25,0.6,8,0
+Spring Roll,0.5,Dinner,Frozen Spring Rolls,6,280,14,32,1.8,3.5,,2.5,5,600,40,200,25,0.6,8,0
+Vegane Maultaschen in Brühe,0.25,Lunch,"Vegane Maultaschen, Vegetable Broth, Onion, Salt, Black Pepper, Coriander Leaves",14,340,10,48,3.2,4.5,,1.2,5,1350,70,330,45,1.2,4,0
+Vegane Maultaschen in Brühe,0.25,Dinner,"Vegane Maultaschen, Vegetable Broth, Onion, Salt, Black Pepper, Coriander Leaves",14,340,10,48,3.2,4.5,,1.2,5,1350,70,330,45,1.2,4,0
+Angebratene Vegane Maultaschen,0.25,Lunch,"Vegane Maultaschen, Onion, Butter, Salt, Black Pepper, Turmeric, Coriander Leaves",14,390,16,48,3.2,4.5,,6,5,950,65,320,45,1.2,4,0
+Angebratene Vegane Maultaschen,0.25,Dinner,"Vegane Maultaschen, Onion, Butter, Salt, Black Pepper, Turmeric, Coriander Leaves",14,390,16,48,3.2,4.5,,6,5,950,65,320,45,1.2,4,0
+Fresh Pesto Gnocchi,0.25,Lunch,"Fresh Gnocchi, Pesto Verde, Cherry Tomatoes, Olive Oil, Salt, Black Pepper, Gouda Cheese",11,420,16,58,2.4,4.0,,4.5,5,1000,160,480,45,1.3,14,0.3
+Fresh Pesto Gnocchi,0.25,Dinner,"Fresh Gnocchi, Pesto Verde, Cherry Tomatoes, Olive Oil, Salt, Black Pepper, Gouda Cheese",11,420,16,58,2.4,4.0,,4.5,5,1000,160,480,45,1.3,14,0.3
+Cheese Tortellini in Passata,0.25,Lunch,"Fresh Cheese Tortellini, Tomato Passata, Cream, Garlic, Salt, Black Pepper, Italian Herbs",15,440,18,54,2.8,4.2,,9,10,950,200,520,50,1.6,14,0.6
+Cheese Tortellini in Passata,0.25,Dinner,"Fresh Cheese Tortellini, Tomato Passata, Cream, Garlic, Salt, Black Pepper, Italian Herbs",15,440,18,54,2.8,4.2,,9,10,950,200,520,50,1.6,14,0.6
+Falafel Hummus Wrap,0.25,Lunch,"Tortilla Wraps, Falafel, Hummus, Tomatoes, Salad Mix, Lemon, Salt, Olive Oil",15,410,17,52,4.5,8.5,,2.5,6,950,120,480,80,1.7,16,0
+Falafel Hummus Wrap,0.25,Dinner,"Tortilla Wraps, Falafel, Hummus, Tomatoes, Salad Mix, Lemon, Salt, Olive Oil",15,410,17,52,4.5,8.5,,2.5,6,950,120,480,80,1.7,16,0
+Falafel Hummus Wrap,0.25,Snack,"Tortilla Wraps, Falafel, Hummus, Tomatoes, Salad Mix, Lemon, Salt, Olive Oil",15,410,17,52,4.5,8.5,,2.5,6,950,120,480,80,1.7,16,0
+Paneer Bhurji Toast,0.25,Breakfast,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5,,13,6,620,410,340,50,2.4,16,0.8
+Paneer Bhurji Toast,0.25,Lunch,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5,,13,6,620,410,340,50,2.4,16,0.8
+Paneer Bhurji Toast,0.25,Dinner,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5,,13,6,620,410,340,50,2.4,16,0.8
+Paneer Bhurji Toast,0.25,Snack,"Paneer, Bread, Onion, Tomatoes, Green Chilies, Butter, Turmeric, Cumin Seeds, Salt, Coriander Leaves",19,390,22,30,2.8,3.5,,13,6,620,410,340,50,2.4,16,0.8
+Smoked Tofu Bhurji Toast,0.25,Breakfast,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0,,2.5,6,720,210,400,80,2,14,0
+Smoked Tofu Bhurji Toast,0.25,Lunch,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0,,2.5,6,720,210,400,80,2,14,0
+Smoked Tofu Bhurji Toast,0.25,Dinner,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0,,2.5,6,720,210,400,80,2,14,0
+Smoked Tofu Bhurji Toast,0.25,Snack,"Smoked Tofu, Bread, Onion, Tomatoes, Green Chilies, Turmeric, Garam Masala, Salt, Oil, Coriander Leaves",22,360,16,32,4.8,5.0,,2.5,6,720,210,400,80,2,14,0
+Canned Chickpea Chaat,0.25,Breakfast,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0,,0.6,9,650,95,580,75,1.9,22,0
+Canned Chickpea Chaat,0.25,Lunch,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0,,0.6,9,650,95,580,75,1.9,22,0
+Canned Chickpea Chaat,0.25,Dinner,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0,,0.6,9,650,95,580,75,1.9,22,0
+Canned Chickpea Chaat,0.25,Snack,"Canned Chickpeas, Onion, Tomatoes, Cucumber, Lemon, Chat Masala, Cumin Seeds, Salt, Coriander Leaves",14,290,5,46,4.2,10.0,,0.6,9,650,95,580,75,1.9,22,0
+Smoked Tofu Wok Stir Fry,0.25,Lunch,"Smoked Tofu, Frozen Wok Vegetables, Soy Sauce, Schezwan Chutney, Garlic, Salt, Oil",21,330,14,28,5.1,7.2,,2,11,1150,200,580,85,2,45,0
+Smoked Tofu Wok Stir Fry,0.25,Dinner,"Smoked Tofu, Frozen Wok Vegetables, Soy Sauce, Schezwan Chutney, Garlic, Salt, Oil",21,330,14,28,5.1,7.2,,2,11,1150,200,580,85,2,45,0
+High Protein Quark Berry Bowl,0.25,Breakfast,"Magerquark, Rolled Oats, Frozen Berries, Milk, Honey, Nuts, Chia Seeds",32,360,6,45,2.6,6.5,,1.5,25,120,330,560,90,2,18,1.8
+High Protein Quark Berry Bowl,0.25,Snack,"Magerquark, Rolled Oats, Frozen Berries, Milk, Honey, Nuts, Chia Seeds",32,360,6,45,2.6,6.5,,1.5,25,120,330,560,90,2,18,1.8
+Overnight Peanut Butter Oats,0.25,Breakfast,"Rolled Oats, Milk, Peanut Butter, Banana, Chia Seeds, Honey",16,410,15,56,3.1,7.0,,3.5,24,160,260,720,145,2.5,7,0.8
+Overnight Peanut Butter Oats,0.25,Snack,"Rolled Oats, Milk, Peanut Butter, Banana, Chia Seeds, Honey",16,410,15,56,3.1,7.0,,3.5,24,160,260,720,145,2.5,7,0.8
+Baked Beans on Cheese Toast,0.25,Breakfast,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0,,6.5,13,1150,240,500,70,2,3,0.4
+Baked Beans on Cheese Toast,0.25,Lunch,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0,,6.5,13,1150,240,500,70,2,3,0.4
+Baked Beans on Cheese Toast,0.25,Dinner,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0,,6.5,13,1150,240,500,70,2,3,0.4
+Baked Beans on Cheese Toast,0.25,Snack,"Canned Baked Beans, Bread, Butter, Gouda Cheese, Black Pepper, Salt",16,370,12,50,3.8,8.0,,6.5,13,1150,240,500,70,2,3,0.4
+Masala Maggi with Peas and Paneer,0.25,Lunch,"Instant Noodles, Paneer, Green Peas, Butter, Garam Masala, Salt, Turmeric",15,420,20,46,2.5,3.8,,12,5,1150,260,300,45,1.8,18,0.4
+Masala Maggi with Peas and Paneer,0.25,Dinner,"Instant Noodles, Paneer, Green Peas, Butter, Garam Masala, Salt, Turmeric",15,420,20,46,2.5,3.8,,12,5,1150,260,300,45,1.8,18,0.4
+Masala Maggi with Peas and Paneer,0.25,Snack,"Instant Noodles, Paneer, Green Peas, Butter, Garam Masala, Salt, Turmeric",15,420,20,46,2.5,3.8,,12,5,1150,260,300,45,1.8,18,0.4
+Couscous and Bean Salad Bowl,0.25,Lunch,"Instant Couscous, Kidney Beans, Canned Corn, Feta Cheese, Cherry Tomatoes, Cucumber, Olive Oil, Lemon, Salt",17,430,14,60,4.6,9.5,,5,7,750,200,560,85,2,18,0.5
+Couscous and Bean Salad Bowl,0.25,Dinner,"Instant Couscous, Kidney Beans, Canned Corn, Feta Cheese, Cherry Tomatoes, Cucumber, Olive Oil, Lemon, Salt",17,430,14,60,4.6,9.5,,5,7,750,200,560,85,2,18,0.5
+Curd Rice with Tadka,0.25,Lunch,"Rice, Yogurt, Mustard Seeds, Curry Leaves, Green Chilies, Ginger, Ghee, Salt",11,340,10,52,1.8,2.0,,6,9,430,230,350,40,1.4,4,0.7
+Curd Rice with Tadka,0.25,Dinner,"Rice, Yogurt, Mustard Seeds, Curry Leaves, Green Chilies, Ginger, Ghee, Salt",11,340,10,52,1.8,2.0,,6,9,430,230,350,40,1.4,4,0.7
+German Brotzeit Platter,0.25,Breakfast,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0,,10,6,900,350,430,65,2.4,10,0.8
+German Brotzeit Platter,0.25,Lunch,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0,,10,6,900,350,430,65,2.4,10,0.8
+German Brotzeit Platter,0.25,Dinner,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0,,10,6,900,350,430,65,2.4,10,0.8
+German Brotzeit Platter,0.25,Snack,"Whole Grain Bread, Frischkäse, Gouda Cheese, Cucumber, Tomatoes, Salt, Black Pepper",18,360,16,36,2.5,6.0,,10,6,900,350,430,65,2.4,10,0.8
+Cheesy Bean Quesadilla,0.25,Lunch,"Tortilla Wraps, Gouda Cheese, Kidney Beans, Canned Corn, Salsa, Butter, Salt",16,390,17,44,3.2,6.5,,9,6,900,310,480,70,2.2,9,0.6
+Cheesy Bean Quesadilla,0.25,Dinner,"Tortilla Wraps, Gouda Cheese, Kidney Beans, Canned Corn, Salsa, Butter, Salt",16,390,17,44,3.2,6.5,,9,6,900,310,480,70,2.2,9,0.6
+Cheesy Bean Quesadilla,0.25,Snack,"Tortilla Wraps, Gouda Cheese, Kidney Beans, Canned Corn, Salsa, Butter, Salt",16,390,17,44,3.2,6.5,,9,6,900,310,480,70,2.2,9,0.6
+Avocado Mozzarella Toast,0.25,Breakfast,"Whole Grain Bread, Avocado, Tomatoes, Mozzarella, Olive Oil, Salt, Black Pepper, Chili Flakes",14,370,22,30,2.2,6.5,,7.5,4,600,230,580,70,1.9,13,0.7
+Avocado Mozzarella Toast,0.25,Lunch,"Whole Grain Bread, Avocado, Tomatoes, Mozzarella, Olive Oil, Salt, Black Pepper, Chili Flakes",14,370,22,30,2.2,6.5,,7.5,4,600,230,580,70,1.9,13,0.7
+Avocado Mozzarella Toast,0.25,Snack,"Whole Grain Bread, Avocado, Tomatoes, Mozzarella, Olive Oil, Salt, Black Pepper, Chili Flakes",14,370,22,30,2.2,6.5,,7.5,4,600,230,580,70,1.9,13,0.7
+Soy Milk Oats Shake,0.25,Breakfast,"Soy Milk, Rolled Oats, Peanut Butter, Banana, Honey, Chia Seeds",20,390,15,48,3.5,5.5,,2.5,22,180,330,760,140,2.2,6,0.9
+Soy Milk Oats Shake,0.25,Snack,"Soy Milk, Rolled Oats, Peanut Butter, Banana, Honey, Chia Seeds",20,390,15,48,3.5,5.5,,2.5,22,180,330,760,140,2.2,6,0.9
+Canned Lentil Soup with Broetchen,0.25,Lunch,"Canned Lentil Soup, Bread, Butter, Salt, Black Pepper",18,380,9,56,5.5,11.0,,4,7,1450,80,650,75,2,5,0
+Canned Lentil Soup with Broetchen,0.25,Dinner,"Canned Lentil Soup, Bread, Butter, Salt, Black Pepper",18,380,9,56,5.5,11.0,,4,7,1450,80,650,75,2,5,0
+Korniger Frischkaese Bowl,0.25,Breakfast,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0,,3.5,7,950,200,480,55,1.6,15,1.5
+Korniger Frischkaese Bowl,0.25,Lunch,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0,,3.5,7,950,200,480,55,1.6,15,1.5
+Korniger Frischkaese Bowl,0.25,Dinner,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0,,3.5,7,950,200,480,55,1.6,15,1.5
+Korniger Frischkaese Bowl,0.25,Snack,"Körniger Frischkäse, Cherry Tomatoes, Cucumber, Olive Oil, Salt, Black Pepper, Whole Grain Bread",27,310,10,26,1.8,3.0not,,3.5,7,950,200,480,55,1.6,15,1.5
+Tomato Soup with Cheddar Cheese and Bread,0.25,Breakfast,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7,,10,18,1650,380,600,55,2.6,14,0.6
+Tomato Soup with Cheddar Cheese and Bread,0.25,Lunch,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7,,10,18,1650,380,600,55,2.6,14,0.6
+Tomato Soup with Cheddar Cheese and Bread,0.25,Dinner,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7,,10,18,1650,380,600,55,2.6,14,0.6
+Tomato Soup with Cheddar Cheese and Bread,0.25,Snack,"Tomato Soup, Cheddar Cheese, Bread",19,543,19,76,4,1.7,,10,18,1650,380,600,55,2.6,14,0.6
 Halloumi Dum Aloo,1.5,Lunch,"baby potatoes, Halloumi, onion, tomatoes, garlic, ginger, plain yogurt, vegetable oil, cumin seeds, ground coriander, turmeric, chilli powder, garam masala, Salt, bay leaf, cardamom pods, cinnamon"
 Halloumi Dum Aloo,1.5,Dinner,"baby potatoes, Halloumi, onion, tomatoes, garlic, ginger, plain yogurt, vegetable oil, cumin seeds, ground coriander, turmeric, chilli powder, garam masala, Salt, bay leaf, cardamom pods, cinnamon"
+Pithla Bhaat,1,Lunch,"Gram Flour, Rice, Onion, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Garlic, Salt, Oil",15,545,17,83,2.9,6,,1.6,6,430,45,480,95,2,12,0
+Pithla Bhaat,1,Dinner,"Gram Flour, Rice, Onion, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Garlic, Salt, Oil",15,545,17,83,2.9,6,,1.6,6,430,45,480,95,2,12,0
+Nougat Bits,0.25,Breakfast,"Nougat Bits, Milk",11,350,14.5,43,1.2,2,,5,25,170,260,420,60,1.4,3,1.2
+Nougat Bits,0.25,Snack,"Nougat Bits, Milk",11,350,14.5,43,1.2,2,,5,25,170,260,420,60,1.4,3,1.2
+Corn Flakes,0.25,Breakfast,"Corn Flakes, Milk",10,320,7.5,52,4,1.5,,4.5,14,430,245,350,30,1,3,1.5
+Corn Flakes,0.25,Snack,"Corn Flakes, Milk",10,320,7.5,52,4,1.5,,4.5,14,430,245,350,30,1,3,1.5
+Moong Dal Chilla,0.5,Breakfast,"Yellow Moong Dal, Onion, Green Chilies, Ginger, Coriander Leaves, Cumin Seeds, Oil, Salt",19,340,8,48,4,9,,0.9,4,400,70,750,130,2,8,0
+Moong Dal Chilla,0.5,Snack,"Yellow Moong Dal, Onion, Green Chilies, Ginger, Coriander Leaves, Cumin Seeds, Oil, Salt",19,340,8,48,4,9,,0.9,4,400,70,750,130,2,8,0
+Thalipeeth,0.5,Breakfast,"Jowar Flour, Gram Flour, Wheat Flour, Onion, Green Chilies, Coriander Leaves, Turmeric, Cumin Seeds, Oil, Salt, Yogurt",13,390,13,55,5,10,,1.6,6,430,125,510,105,2,10,0.2
+Thalipeeth,0.5,Snack,"Jowar Flour, Gram Flour, Wheat Flour, Onion, Green Chilies, Coriander Leaves, Turmeric, Cumin Seeds, Oil, Salt, Yogurt",13,390,13,55,5,10,,1.6,6,430,125,510,105,2,10,0.2
+Aloo Paratha with Curd,0.75,Breakfast,"Wheat Flour, Potato, Green Chilies, Coriander Leaves, Cumin Seeds, Garam Masala, Ghee, Yogurt, Salt",13,485,17,70,4,9,,9,7,450,160,850,105,2.3,25,0.4
+Aloo Paratha with Curd,0.75,Lunch,"Wheat Flour, Potato, Green Chilies, Coriander Leaves, Cumin Seeds, Garam Masala, Ghee, Yogurt, Salt",13,485,17,70,4,9,,9,7,450,160,850,105,2.3,25,0.4
+Paneer Paratha,0.75,Breakfast,"Wheat Flour, Paneer, Green Chilies, Coriander Leaves, Cumin Seeds, Garam Masala, Ghee, Salt",24,535,25,54,4,8,,14,4,430,390,350,110,3.4,6,0.7
+Paneer Paratha,0.75,Lunch,"Wheat Flour, Paneer, Green Chilies, Coriander Leaves, Cumin Seeds, Garam Masala, Ghee, Salt",24,535,25,54,4,8,,14,4,430,390,350,110,3.4,6,0.7
+Methi Thepla,0.5,Breakfast,"Wheat Flour, Gram Flour, Kasuri Methi, Yogurt, Turmeric, Chili Powder, Oil, Salt",10,355,13,50,4,8,,1.8,3,400,80,370,90,1.8,5,0.1
+Methi Thepla,0.5,Snack,"Wheat Flour, Gram Flour, Kasuri Methi, Yogurt, Turmeric, Chili Powder, Oil, Salt",10,355,13,50,4,8,,1.8,3,400,80,370,90,1.8,5,0.1
+Khaman Dhokla,0.5,Breakfast,"Gram Flour, Yogurt, Baking Powder, Turmeric, Mustard Seeds, Curry Leaves, Green Chilies, Lemon, Sugar, Oil, Salt",11,280,8,41,2.8,5,,1.6,11,750,80,450,75,1.2,10,0.2
+Khaman Dhokla,0.5,Snack,"Gram Flour, Yogurt, Baking Powder, Turmeric, Mustard Seeds, Curry Leaves, Green Chilies, Lemon, Sugar, Oil, Salt",11,280,8,41,2.8,5,,1.6,11,750,80,450,75,1.2,10,0.2
+Misal Pav,1,Breakfast,"Whole Moong, Pav, Onion, Tomato, Coconut Dry, Garlic, Ginger, Garam Masala, Chili Powder, Turmeric, Lemon, Oil, Salt",20,530,17,74,6,14,,5,7,620,110,900,130,2.5,18,0
+Misal Pav,1,Lunch,"Whole Moong, Pav, Onion, Tomato, Coconut Dry, Garlic, Ginger, Garam Masala, Chili Powder, Turmeric, Lemon, Oil, Salt",20,530,17,74,6,14,,5,7,620,110,900,130,2.5,18,0
+Sprouted Moong Chaat,0.25,Snack,"Whole Moong, Onion, Tomato, Cucumber, Lemon, Chat Masala, Coriander Leaves, Salt",13,205,2,34,3,9,,0.3,7,420,80,780,105,1.6,28,0
+Roasted Makhana,0.25,Snack,"Makhana, Ghee, Turmeric, Black Pepper, Salt",4,155,5,23,0.5,4,,3,0.3,300,20,420,60,0.4,0,0
+Chana Sundal,0.25,Snack,"Canned Chickpeas, Coconut Dry, Mustard Seeds, Curry Leaves, Red Chillies, Lemon, Oil, Salt",11,250,8,33,3.8,10,,3,2,520,70,300,50,1.6,8,0
+Matar Paneer with Roti,1,Lunch,"Paneer, Green Peas, Wheat Flour, Cream, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",26,585,27,60,5,12,,16,9,600,460,750,120,4,40,0.8
+Matar Paneer with Roti,1,Dinner,"Paneer, Green Peas, Wheat Flour, Cream, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",26,585,27,60,5,12,,16,9,600,460,750,120,4,40,0.8
+Aloo Gobi with Roti,0.75,Lunch,"Potato, Cauliflower, Wheat Flour, Cumin Seeds, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",14,485,14,76,5,14,,1.6,9,520,110,1500,140,2.6,125,0
+Aloo Gobi with Roti,0.75,Dinner,"Potato, Cauliflower, Wheat Flour, Cumin Seeds, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",14,485,14,76,5,14,,1.6,9,520,110,1500,140,2.6,125,0
+Bhindi Masala with Roti,0.75,Lunch,"Okra, Wheat Flour, Cumin Seeds, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",12,415,14,60,4.5,13,,1.6,8,500,210,1000,190,2.7,60,0
+Bhindi Masala with Roti,0.75,Dinner,"Okra, Wheat Flour, Cumin Seeds, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",12,415,14,60,4.5,13,,1.6,8,500,210,1000,190,2.7,60,0
+Baingan Bharta with Roti,1,Lunch,"Aubergine, Green Peas, Wheat Flour, Cumin Seeds, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",12,415,13,62,4.5,15,,1.5,15,510,85,1200,130,2.4,35,0
+Baingan Bharta with Roti,1,Dinner,"Aubergine, Green Peas, Wheat Flour, Cumin Seeds, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",12,415,13,62,4.5,15,,1.5,15,510,85,1200,130,2.4,35,0
+Kadhi Rice,0.75,Lunch,"Yogurt, Gram Flour, Rice, Ginger, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Curry Leaves, Asafoetida, Ghee, Salt",15,495,13,80,2.5,4,,6,11,520,280,520,65,2,6,0.8
+Kadhi Rice,0.75,Dinner,"Yogurt, Gram Flour, Rice, Ginger, Green Chilies, Turmeric, Mustard Seeds, Cumin Seeds, Curry Leaves, Asafoetida, Ghee, Salt",15,495,13,80,2.5,4,,6,11,520,280,520,65,2,6,0.8
+Sambar Rice,1,Lunch,"Tur Dal, Rice, Carrot, Onion, Tomato, Sambhar Masala, Turmeric, Mustard Seeds, Curry Leaves, Lemon, Oil, Salt",17,490,8,88,5,12,,1,9,560,100,850,100,2.2,22,0
+Sambar Rice,1,Dinner,"Tur Dal, Rice, Carrot, Onion, Tomato, Sambhar Masala, Turmeric, Mustard Seeds, Curry Leaves, Lemon, Oil, Salt",17,490,8,88,5,12,,1,9,560,100,850,100,2.2,22,0
+Vegetable Biryani with Raita,1,Lunch,"Rice, Carrot, Green Peas, Cauliflower, Onion, Yogurt, Cucumber, Mint, Ginger, Garlic, Garam Masala, Turmeric, Cardamom, Cloves, Bay Leaf, Ghee, Salt",14,525,15,84,4,8,,8.5,13,520,210,680,65,1.8,32,0.4
+Vegetable Biryani with Raita,1,Dinner,"Rice, Carrot, Green Peas, Cauliflower, Onion, Yogurt, Cucumber, Mint, Ginger, Garlic, Garam Masala, Turmeric, Cardamom, Cloves, Bay Leaf, Ghee, Salt",14,525,15,84,4,8,,8.5,13,520,210,680,65,1.8,32,0.4
+Lobia Masala Rice,1,Lunch,"Black Eyed Peas, Rice, Cumin Seeds, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",20,560,10,98,6.5,14,,1.3,8,480,110,950,135,3,18,0
+Lobia Masala Rice,1,Dinner,"Black Eyed Peas, Rice, Cumin Seeds, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",20,560,10,98,6.5,14,,1.3,8,480,110,950,135,3,18,0
+Palak Dal Rice,0.75,Lunch,"Tur Dal, Spinach, Rice, Garlic, Tomato, Green Chilies, Turmeric, Cumin Seeds, Ghee, Salt",20,505,9,86,7,12,,4.5,3,520,200,1300,190,2.7,48,0
+Palak Dal Rice,0.75,Dinner,"Tur Dal, Spinach, Rice, Garlic, Tomato, Green Chilies, Turmeric, Cumin Seeds, Ghee, Salt",20,505,9,86,7,12,,4.5,3,520,200,1300,190,2.7,48,0
+Soya Chunk Curry with Roti,0.75,Lunch,"Soya Chunks, Wheat Flour, Yogurt, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",38,525,13,64,13,18,,1.8,11,500,270,1700,235,4,18,0.1
+Soya Chunk Curry with Roti,0.75,Dinner,"Soya Chunks, Wheat Flour, Yogurt, Coriander Leaves, Onion, Tomato, Ginger, Garlic, Turmeric, Chili Powder, Garam Masala, Oil, Salt",38,525,13,64,13,18,,1.8,11,500,270,1700,235,4,18,0.1
+Pizza Hut Margherita (S),0.5,Lunch,,51,1210,48,144,7,9,no,22,12,2400,850,700,100,6,6,2.4
+Pizza Hut Margherita (S),0.5,Dinner,,51,1210,48,144,7,9,no,22,12,2400,850,700,100,6,6,2.4
+Pizza Hut Margherita (M),0.5,Lunch,,70,1650,66,196,9.5,12,no,30,16,3270,1160,950,136,8.2,8,3.3
+Pizza Hut Margherita (M),0.5,Dinner,,70,1650,66,196,9.5,12,no,30,16,3270,1160,950,136,8.2,8,3.3
+Pizza Hut Margherita (L),0.5,Lunch,,107,2525,100,300,14.5,19,no,46,25,5000,1770,1460,208,12.5,12.5,5
+Pizza Hut Margherita (L),0.5,Dinner,,107,2525,100,300,14.5,19,no,46,25,5000,1770,1460,208,12.5,12.5,5

@@ -12,6 +12,8 @@ Merges:
 # Add an entry here when two different names mean the same thing to buy.
 ALIASES = {
     "avacado": "Avocado",
+    "aubergine": "Eggplant",
+    "bhindi": "Okra",
     "borocolli": "Broccoli",
     "rajma": "Kidney Beans",
     "coriander leaves": "Coriander",

@@ -2,51 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ProTeen Planner</title>
 <style>
   :root {
     --bg: #f6f5f1;
     --surface: #ffffff;
-    --surface-2: #f0eee8;
+    --surface-2: #f3f1ec;
     --border: #e2dfd6;
     --text: #1f2421;
-    --muted: #6b716c;
+    --muted: #5d635f;
     --accent: #2f7a4f;
     --accent-soft: #e3f1e8;
     --on-accent: #ffffff;
-    --sale: #c2410c;
+    --sale: #b83c0a;
     --sale-soft: #fdeee4;
     --warn: #b7791f;
     --over: #c53030;
     --bar-bg: #e8e5dd;
-    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 8px rgba(0,0,0,.04);
-    --radius: 10px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+    --shadow-lift: 0 2px 6px rgba(0,0,0,.10), 0 18px 40px rgba(0,0,0,.20);
+    --glass: rgba(246,245,241,.74);
+
+    --radius: 14px;
+    --radius-s: 10px;
+    --ease: cubic-bezier(.2, .8, .2, 1); /* settles like a critically damped spring */
+    --protein_g: #b4234f; --kcal: #b8470c; --fat_g: #8a5a00; --carbs_g: #0a63b8; --iron_mg: #7043a8; --fiber_g: #2f7a4f; --water: #0a78a8;
+    --glass-top: rgba(255,255,255,.85); --glass-low: rgba(255,255,255,.4); --glass-rim: rgba(255,255,255,.95); --glass-edge: rgba(0,0,0,.1);
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #151816;
-      --surface: #1d211f;
-      --surface-2: #252a27;
-      --border: #333a36;
-      --text: #e7ebe8;
-      --muted: #98a09b;
-      --accent: #5cc08a;
-      --accent-soft: #1f3a2b;
-      --on-accent: #0f1f16;
-      --sale: #fb923c;
-      --sale-soft: #3a2518;
-      --warn: #e0a84a;
-      --over: #f17070;
-      --bar-bg: #2d3330;
-      --shadow: none;
+      --bg: #151816; --surface: #1d211f; --surface-2: #272c29; --border: #333a36;
+      --text: #e7ebe8; --muted: #a3aba6; --accent: #5cc08a; --accent-soft: #1f3a2b; --on-accent: #0f1f16;
+      --sale: #fb923c; --sale-soft: #3a2518; --warn: #e0a84a; --over: #f17070;
+      --bar-bg: #333a36; --shadow: none;
+      --shadow-lift: 0 2px 6px rgba(0,0,0,.4), 0 18px 40px rgba(0,0,0,.55);
+      --glass: rgba(21,24,22,.72);
+      --protein_g: #ff7a9e; --kcal: #ff9357; --fat_g: #e6b450; --carbs_g: #64b0ff; --iron_mg: #bf9aec; --fiber_g: #5cc08a; --water: #4cc4f0;
+    --glass-top: rgba(255,255,255,.2); --glass-low: rgba(255,255,255,.07); --glass-rim: rgba(255,255,255,.4); --glass-edge: rgba(0,0,0,.45);
+      color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #151816; --surface: #1d211f; --surface-2: #252a27; --border: #333a36;
-    --text: #e7ebe8; --muted: #98a09b; --accent: #5cc08a; --accent-soft: #1f3a2b; --on-accent: #0f1f16;
+    --bg: #151816; --surface: #1d211f; --surface-2: #272c29; --border: #333a36;
+    --text: #e7ebe8; --muted: #a3aba6; --accent: #5cc08a; --accent-soft: #1f3a2b; --on-accent: #0f1f16;
     --sale: #fb923c; --sale-soft: #3a2518; --warn: #e0a84a; --over: #f17070;
-    --bar-bg: #2d3330; --shadow: none;
+    --bar-bg: #333a36; --shadow: none;
+    --shadow-lift: 0 2px 6px rgba(0,0,0,.4), 0 18px 40px rgba(0,0,0,.55);
+    --glass: rgba(21,24,22,.72);
+    --protein_g: #ff7a9e; --kcal: #ff9357; --fat_g: #e6b450; --carbs_g: #64b0ff; --iron_mg: #bf9aec; --fiber_g: #5cc08a; --water: #4cc4f0;
+    --glass-top: rgba(255,255,255,.2); --glass-low: rgba(255,255,255,.07); --glass-rim: rgba(255,255,255,.4); --glass-edge: rgba(0,0,0,.45);
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; }
@@ -54,222 +61,384 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font: .875rem/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
   }
   button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Press feedback starts on pointer-down */
   button {
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 8px;
-    padding: 6px 12px;
+    border-radius: var(--radius-s);
+    padding: .4375rem .8125rem;
+    font-weight: 500;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .25s var(--ease), background-color .15s, filter .15s;
   }
-  button:hover { background: var(--surface-2); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  button.primary:hover { filter: brightness(1.08); }
-  button.icon { padding: 2px 7px; border: none; background: transparent; color: var(--muted); }
-  button.icon:hover { color: var(--text); background: var(--surface-2); }
+  button:active { transform: scale(.96); background: var(--surface-2); transition-duration: .08s; }
+  button.primary { background: var(--accent); border-color: transparent; color: var(--on-accent); font-weight: 600; }
+  button.primary:active { background: var(--accent); filter: brightness(.92); }
+  button.icon { padding: .125rem .4375rem; border: none; background: transparent; color: var(--muted); }
+  @media (hover: hover) {
+    button:hover { background: var(--surface-2); }
+    button.primary:hover { background: var(--accent); filter: brightness(1.06); }
+    button.icon:hover { color: var(--text); background: var(--bar-bg); }
+  }
   input[type=text], input[type=number], input[type=search], select {
     border: 1px solid var(--border);
     background: var(--surface);
-    border-radius: 8px;
-    padding: 6px 10px;
+    border-radius: var(--radius-s);
+    padding: .4375rem .6875rem;
   }
+  input[type=checkbox] { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
 
+  /* Header: translucent, fades into the content instead of a hard divider */
   header {
     position: sticky; top: 0; z-index: 10;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 16px;
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: .75rem 1rem;
+    display: flex; flex-wrap: wrap; gap: .625rem; align-items: center;
   }
-  header h1 { font-size: 18px; margin: 0 12px 0 0; }
-  .week-nav { display: flex; align-items: center; gap: 6px; }
-  .week-nav strong { min-width: 170px; text-align: center; }
+  header::before {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 -14px; pointer-events: none;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-mask: linear-gradient(#000 calc(100% - 14px), transparent);
+    mask: linear-gradient(#000 calc(100% - 14px), transparent);
+  }
+  header h1 { font-size: 1.25rem; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; margin: 0 .5rem 0 0; }
+  .week-nav { display: flex; align-items: center; gap: .375rem; }
+  .week-nav strong { min-width: 9.5rem; text-align: center; font-variant-numeric: tabular-nums; }
   .spacer { flex: 1; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  label.check { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .group { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+  .group button { border: none; background: transparent; }
+  .group button + button { box-shadow: -1px 0 0 var(--border); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+  .group button + button:not(:last-child) { border-radius: 0; }
+  .group button:active { transform: none; background: var(--bar-bg); }
+  @media (hover: hover) { .group button:hover:not(:active) { background: var(--surface-2); } }
+  label.check { display: inline-flex; gap: .4375rem; align-items: center; color: var(--muted); cursor: pointer; }
 
   .banner {
-    margin: 12px 16px 0;
-    padding: 10px 14px;
+    margin: .5rem 1rem 0;
+    padding: .625rem .875rem;
     border-radius: var(--radius);
     background: var(--sale-soft);
-    color: var(--text);
-    font-size: 13px;
+    font-size: .8125rem;
   }
   .banner.none { background: var(--surface-2); color: var(--muted); }
   .banner code { background: var(--surface); padding: 1px 5px; border-radius: 4px; }
 
-  main {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px;
-    align-items: start;
-  }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1rem; align-items: start; }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
   }
-  .card > h2 {
-    font-size: 14px; margin: 0; padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  .card > h2, dialog h2 {
+    font-size: 1.0625rem; line-height: 1.25; letter-spacing: -.012em; font-weight: 650;
+    margin: 0; padding: .875rem 1rem .5rem;
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem;
   }
-  .card .body { padding: 12px 14px; }
+  .card > h2 button { font-size: .8125rem; letter-spacing: 0; }
+  .card .body { padding: .5rem 1rem 1rem; }
 
   /* Library */
-  .lib-filters {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    padding: 12px 14px; border-bottom: 1px solid var(--border);
-  }
-  .lib-filters input[type=search] { flex: 1 1 240px; min-width: 0; }
+  .lib-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .25rem 1rem .5rem; }
+  .lib-filters input[type=search] { flex: 1 1 15rem; min-width: 0; }
   .lib-filters select { flex: 0 1 auto; min-width: 0; }
   .lib-filters .lib-hint { flex-basis: 100%; }
-  .lib-hint { font-size: 12px; color: var(--muted); }
+  .lib-hint { font-size: .8125rem; color: var(--muted); }
   .lib-hint b { color: var(--accent); }
   .lib-list {
-    padding: 12px 14px; display: grid; gap: 8px;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    padding: .5rem 1rem 1rem; display: grid; gap: .625rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
   }
-  #librarySection, #week { scroll-margin-top: 130px; }
-  .meal.dim { opacity: .4; }
-  .meal.dim:hover { opacity: .8; }
+  #librarySection, #week { scroll-margin-top: 5rem; }
   .meal {
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    cursor: pointer;
+    border-radius: var(--radius-s);
+    padding: .625rem .75rem;
+    cursor: grab;
     background: var(--surface);
   }
-  .meal:hover { border-color: var(--accent); }
-  .meal .name { font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
-  .meal .macros { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .meal .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .meal, .slot {
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    transition: transform .25s var(--ease), border-color .15s, background-color .15s, opacity .15s;
+  }
+  .meal:active, .slot:active:not(:has(button:active)) { transform: scale(.98); transition-duration: .08s; }
+  .meal.dim { opacity: .5; }
+  @media (hover: hover) {
+    .meal:hover { border-color: var(--accent); }
+    .meal.dim:hover { opacity: .85; }
+    .slot:hover { border-color: var(--muted); }
+  }
+  .meal .name { font-weight: 600; letter-spacing: -.005em; }
+  .meal .macros { font-size: .75rem; color: var(--muted); margin-top: .125rem; font-variant-numeric: tabular-nums; }
+  .meal .tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .4375rem; }
   .tag {
-    font-size: 11px; padding: 1px 7px; border-radius: 999px;
-    background: var(--surface-2); color: var(--muted); white-space: nowrap;
+    font-size: .6875rem; letter-spacing: .01em; padding: .0625rem .4375rem; border-radius: 999px;
+    background: var(--surface-2); color: var(--muted); white-space: nowrap; font-weight: 500;
   }
   .tag.sale { background: var(--sale-soft); color: var(--sale); font-weight: 600; }
-  .empty { color: var(--muted); padding: 16px; text-align: center; }
+  .empty { color: var(--muted); padding: 1rem; text-align: center; }
 
   /* Week grid */
-  .week {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 12px;
-  }
+  .week { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .75rem; }
+  @media (min-width: 1180px) { .week { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+  .day { display: flex; flex-direction: column; min-width: 0; }
   .day h3 {
-    margin: 0; padding: 10px 12px; font-size: 13px;
-    border-bottom: 1px solid var(--border);
+    margin: 0; padding: .75rem .875rem .25rem; font-size: .9375rem; letter-spacing: -.01em; font-weight: 650;
     display: flex; justify-content: space-between; align-items: baseline;
   }
-  .day h3 span { color: var(--muted); font-weight: 400; }
+  .day h3 span { color: var(--muted); font-weight: 400; font-size: .8125rem; letter-spacing: 0; }
   .day.today { border-color: var(--accent); }
-  .slots { padding: 8px; display: grid; gap: 6px; }
+  .day.today h3 { color: var(--accent); }
+  .slots { padding: .5rem; display: grid; gap: .4375rem; }
   .slot {
+    position: relative;
     border: 1px dashed var(--border);
-    border-radius: 8px;
-    padding: 6px 8px;
-    min-height: 52px;
+    border-radius: var(--radius-s);
+    padding: .4375rem .5625rem;
+    min-height: 3.5rem;
     cursor: pointer;
-    transition: border-color .1s, background .1s;
   }
-  .slot:hover { border-color: var(--muted); }
-  .slot.filled { border-style: solid; background: var(--surface-2); }
-  .slot.selected { border: 2px solid var(--accent); padding: 5px 7px; background: var(--accent-soft); }
-  .slot.dragover { border-color: var(--accent); background: var(--accent-soft); }
+  .slot.filled { border: 1px solid transparent; background: var(--surface-2); cursor: grab; }
+  .slot.selected, .slot.dragover {
+    border: 1px solid var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .slot.dragover { transform: scale(1.02); }
+  .slot.lifted { opacity: .35; }
+  .slot.landing { opacity: 0; transition: none; }
   .slot .label {
-    font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
-    display: flex; justify-content: space-between; align-items: center;
+    font-size: .6875rem; font-weight: 500; letter-spacing: .02em; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center; min-height: 1.125rem;
   }
-  .slot .label .actions { display: none; }
-  .slot.filled:hover .label .actions, .slot.selected .label .actions { display: flex; }
-  .slot .title { font-weight: 600; margin-top: 1px; }
-  .slot .sub { font-size: 12px; color: var(--muted); }
-  .slot .placeholder { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .slot .actions { position: absolute; top: .1875rem; right: .1875rem; display: flex; opacity: 0; transition: opacity .15s; }
+  .slot:focus-within .actions, .slot.selected .actions { opacity: 1; }
+  @media (hover: hover) { .slot:hover .actions { opacity: 1; } }
+  .slot .title { font-weight: 600; line-height: 1.3; letter-spacing: -.005em; margin-top: .0625rem; overflow-wrap: anywhere; }
+  .slot .sub { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .375rem; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: .125rem; }
+  .slot .placeholder { color: var(--muted); font-size: .75rem; margin-top: .25rem; }
 
-  .bars { padding: 4px 12px 12px; display: grid; gap: 5px; }
-  .bar { display: grid; grid-template-columns: 52px 1fr 70px; gap: 6px; align-items: center; font-size: 11px; }
-  .bar .track { height: 6px; border-radius: 3px; background: var(--bar-bg); overflow: hidden; }
+  .bars { padding: .25rem .875rem .875rem; display: grid; gap: .4375rem; margin-top: auto; }
+  .bar { display: grid; grid-template-columns: 1fr auto; gap: .1875rem .375rem; font-size: .6875rem; letter-spacing: .01em; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; height: 5px; border-radius: 3px; background: var(--bar-bg); overflow: hidden; }
   .bar .fill { height: 100%; border-radius: 3px; background: var(--warn); }
   .bar .fill.ok { background: var(--accent); }
   .bar .fill.over { background: var(--over); }
-  .bar .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar .val { color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* Bottom panels */
-  .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
-  .stat { background: var(--surface-2); border-radius: 8px; padding: 10px; }
-  .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .stat .v { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
-  .stat .g { font-size: 11px; color: var(--muted); }
+  .bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .625rem; }
+  .stat { background: var(--surface-2); border-radius: var(--radius-s); padding: .75rem; }
+  .stat .k { font-size: .75rem; color: var(--muted); }
+  .stat .v { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 650; font-variant-numeric: tabular-nums; margin: .125rem 0; }
+  .stat .g { font-size: .75rem; color: var(--muted); }
 
-  .shop h4 { margin: 10px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .shop h4 { margin: 1rem 0 .375rem; font-size: .8125rem; font-weight: 600; color: var(--muted); }
   .shop h4:first-child { margin-top: 0; }
-  .shop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  .shop li { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; }
+  .shop ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .shop li label { display: flex; gap: .625rem; align-items: flex-start; padding: .3125rem 0; cursor: pointer; }
+  .shop li input { margin-top: .125rem; flex: none; }
   .shop li.done .item { text-decoration: line-through; color: var(--muted); }
-  .shop .item { flex: 1; }
-  .shop .offer { font-size: 12px; color: var(--sale); }
-  .shop .count { font-size: 12px; color: var(--muted); }
-  .shop-scroll { max-height: 420px; overflow-y: auto; }
+  .shop .item { flex: 1; min-width: 0; }
+  .shop .offer { font-size: .75rem; color: var(--sale); }
+  .shop .count { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .shop-scroll { max-height: 28rem; overflow-y: auto; overscroll-behavior: contain; }
 
-  details.goals { padding: 0 14px 12px; }
-  details.goals summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
-  .goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
-  .goal-grid label { font-size: 11px; color: var(--muted); display: grid; gap: 2px; }
-  .goal-grid input { width: 100%; padding: 4px 6px; }
+  details.goals { padding: 0 1rem .5rem; }
+  details.goals summary { cursor: pointer; color: var(--muted); padding: .25rem 0; width: fit-content; }
+  .goal-grid, .rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: .875rem .5rem; justify-items: center; }
+  .goal-grid { margin: .5rem 0; }
 
-  .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: var(--text); color: var(--bg);
-    padding: 8px 16px; border-radius: 8px; font-size: 13px;
-    opacity: 0; transition: opacity .2s; pointer-events: none;
+  /* Dials: a 270° ring in the nutrient's colour, a glass cap and a glass knob to drag */
+  .dial { width: 100%; max-width: 8rem; text-align: center; }
+  .dial .face { position: relative; aspect-ratio: 1; }
+  .dial svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 9; stroke-linecap: round; }
+  .dial .track { stroke: var(--c); opacity: .18; }
+  .dial .arc { stroke: var(--c); }
+  .glass {
+    background: linear-gradient(160deg, var(--glass-top), var(--glass-low));
+    box-shadow: inset 0 1px 1px var(--glass-rim), inset 0 0 0 .5px var(--glass-rim), 0 0 0 .5px var(--glass-edge), 0 4px 14px rgba(0,0,0,.14);
+    -webkit-backdrop-filter: blur(10px) saturate(180%); backdrop-filter: blur(10px) saturate(180%);
   }
-  .toast.show { opacity: 1; }
-
-  .pickbar {
-    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20;
-    display: none; align-items: center; gap: 10px;
-    background: var(--accent); color: var(--on-accent);
-    padding: 8px 8px 8px 16px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.2);
-    max-width: calc(100vw - 32px); font-size: 13px;
+  .dial .cap {
+    position: absolute; inset: 19%; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .pickbar.show { display: flex; }
-  .pickbar button { border: none; background: rgba(255,255,255,.2); color: inherit; border-radius: 999px; padding: 4px 12px; }
-  .pickbar button:hover { background: rgba(255,255,255,.3); }
+  .dial .cap input, .dial .cap b {
+    width: 100%; min-height: 0; padding: 0; border: none; border-radius: .375rem; background: none; text-align: center;
+    font-size: 1.1875rem; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+    appearance: textfield; -moz-appearance: textfield;
+  }
+  .dial input::-webkit-inner-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+  .dial small { font-size: .6875rem; color: var(--muted); }
+  .dial .name { margin-top: -.5rem; font-size: .8125rem; font-weight: 600; color: var(--c); }
+  .knob {
+    position: absolute; width: 1.75rem; height: 1.75rem; min-width: 0; min-height: 0; margin: -.875rem 0 0 -.875rem; padding: 0;
+    border: none; border-radius: 50%; touch-action: none; cursor: grab;
+    -webkit-backdrop-filter: blur(1.5px) saturate(200%) brightness(1.15); backdrop-filter: blur(1.5px) saturate(200%) brightness(1.15);
+    transition: transform .25s var(--ease);
+  }
+  .knob, .knob:hover, .knob:active { background: linear-gradient(160deg, var(--glass-top), var(--glass-low)); }
+  .knob::after { content: ""; position: absolute; inset: -.5rem; }
+  .knob:active { transform: scale(1.3); cursor: grabbing; }
 
+  /* Report, laid out like the Health app */
+  .report-body { padding: .25rem 1rem 1rem; overflow-y: auto; overscroll-behavior: contain; max-height: calc(100dvh - 9rem); }
+  .report-body h3 { margin: 1.25rem 0 .5rem; font-size: 1.1875rem; letter-spacing: -.015em; font-weight: 700; }
+  .report-body h3:first-child { margin-top: .25rem; }
+  .panel { background: var(--surface-2); border-radius: var(--radius); padding: .875rem; }
+  .panel + .panel { margin-top: .625rem; }
+  .panel h4 { margin: 0 0 .25rem; font-size: .8125rem; font-weight: 650; color: var(--c, var(--text)); }
+  .panel h4 span { float: right; font-weight: 500; color: var(--muted); }
+  .panel p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
+  .levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; margin-top: .5rem; }
+  .levels div { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .levels b { color: var(--c); font-weight: 600; }
+  .levels span { float: right; }
+  .levels + .lib-hint { margin: .75rem 0 0; font-weight: 400; }
+  .levels i { display: block; clear: both; height: 5px; margin-top: .1875rem; border-radius: 3px; background: linear-gradient(var(--c) 0 0) 0 / var(--w) 100% no-repeat var(--bar-bg); }
+  .report-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .report-actions button { flex: 1 1 10rem; }
+  .report-body details { margin-top: 1rem; color: var(--muted); }
+  .report-body details summary { cursor: pointer; }
+
+  /* Form for own meals */
+  .meal-form { padding: 0 1rem 1rem; display: grid; gap: .875rem; overflow-y: auto; max-height: calc(100dvh - 8rem); }
+  .meal-form label, .meal-form fieldset { display: grid; gap: .25rem; font-size: .8125rem; color: var(--muted); }
+  .meal-form input:not([type=checkbox]), .meal-form textarea { width: 100%; color: var(--text); font-size: 1rem; }
+  .meal-form textarea { font: inherit; font-size: 1rem; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-s); padding: .4375rem .6875rem; resize: vertical; }
+  .meal-form fieldset { border: none; padding: 0; margin: 0; min-width: 0; }
+  .meal-form legend { padding: 0; margin-bottom: .25rem; }
+  .meal-form .choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .meal-form .choices label { display: inline-flex; align-items: center; gap: .4375rem; padding: .4375rem .75rem; border-radius: 999px; background: var(--surface-2); color: var(--text); cursor: pointer; }
+  .meal-form .choices label:has(:checked) { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .meal-form .values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .meal-form details summary { cursor: pointer; font-size: .8125rem; color: var(--accent); padding: .25rem 0; }
+  .meal-form .error { margin: 0; color: var(--over); font-weight: 600; }
+  .meal-form .error:empty { display: none; }
+  .meal-form:focus-visible { outline: none; }
+  .ai-status { margin: 0; display: grid; gap: .25rem; font-size: .8125rem; }
+  .ai-status:empty { display: none; }
+  .ai-status .skipped { color: var(--over); }
+  #mealForm h2 button { font-size: .8125rem; border-radius: 999px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .meal-form .toolbar { position: sticky; bottom: -1rem; justify-content: flex-end; padding: .75rem 0; margin-bottom: -1rem; background: var(--surface); }
+  .meal-form .remove { margin-right: auto; color: var(--over); }
+  .meal .edit { float: right; margin: -.1875rem -.25rem 0 .25rem; font-size: .75rem; color: var(--accent); }
+
+  /* Floating layer */
+  .ghost { position: fixed; left: 0; top: 0; z-index: 30; cursor: grabbing; touch-action: none; will-change: transform; }
+  .ghost > * {
+    margin: 0; opacity: 1; background: var(--surface) !important; border: 1px solid var(--border) !important;
+    transform: scale(1.03); box-shadow: var(--shadow-lift); pointer-events: none;
+    animation: lift .2s var(--ease);
+  }
+  .ghost.flying > * { transform: none; }
+  .ghost.done { opacity: 0; transition: opacity .12s; pointer-events: none; }
+  .ghost .actions { display: none; }
+  @keyframes lift { from { transform: none; box-shadow: none; } }
+  body.dragging, body.dragging * { cursor: grabbing !important; }
+
+  .toast, .pickbar {
+    position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20;
+    display: flex; align-items: center; gap: .625rem;
+    max-width: calc(100vw - 2rem); border-radius: 999px; font-size: .8125rem; font-weight: 500;
+    box-shadow: 0 6px 24px rgba(0,0,0,.18);
+    opacity: 0; visibility: hidden; transform: translate(-50%, 1rem) scale(.97);
+    transition: opacity .2s, transform .35s var(--ease), visibility 0s .35s;
+  }
+  .toast.show, .pickbar.show {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0);
+    transition: opacity .2s, transform .35s var(--ease), visibility 0s;
+  }
+  .toast { z-index: 21; background: var(--text); color: var(--bg); padding: .5rem 1rem; }
+  .pickbar.show ~ .toast.show { transform: translate(-50%, -3.5rem); }
+  .toast button { border: none; background: transparent; color: inherit; font-weight: 700; text-decoration: underline; padding: .125rem .25rem; }
+  .pickbar { background: var(--accent); color: var(--on-accent); padding: .5rem .5rem .5rem 1rem; }
+  .pickbar button { border: none; background: rgba(255,255,255,.22); color: inherit; border-radius: 999px; padding: .25rem .75rem; }
+
+  /* Dialog grows out of the button that opened it (origin set in showReport) */
   dialog {
     border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-radius: 18px;
     background: var(--surface);
     color: var(--text);
     padding: 0;
-    width: min(640px, calc(100vw - 32px));
-    max-height: calc(100vh - 64px);
+    width: min(640px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 4rem);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    opacity: 0; transform: scale(.94);
+    transition: opacity .2s, transform .35s var(--ease), overlay .35s allow-discrete, display .35s allow-discrete;
   }
-  dialog::backdrop { background: rgba(0,0,0,.35); }
-  dialog h2 {
-    font-size: 14px; margin: 0; padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
+  dialog[open] { opacity: 1; transform: none; }
+  dialog::backdrop {
+    background: rgba(0,0,0,.35); opacity: 0;
+    transition: opacity .3s, overlay .35s allow-discrete, display .35s allow-discrete;
   }
-  dialog .files { padding: 10px 14px 0; font-size: 12px; color: var(--muted); }
+  dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    dialog[open] { opacity: 0; transform: scale(.94); }
+    dialog[open]::backdrop { opacity: 0; }
+  }
+  dialog .files { padding: 0 1rem; font-size: .8125rem; color: var(--muted); }
   dialog pre {
-    margin: 0; padding: 12px 14px;
-    font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-    overflow: auto; max-height: 60vh;
+    margin: 0; padding: .75rem 1rem 1rem;
+    font: .75rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow: auto; max-height: min(60vh, calc(100dvh - 10rem)); overscroll-behavior: contain;
   }
 
   @media (max-width: 900px) {
-    .bottom { grid-template-columns: 1fr; }
+    .bottom { grid-template-columns: minmax(0, 1fr); }
     header { position: static; }
-    #librarySection, #week { scroll-margin-top: 12px; }
-    .week-nav strong { min-width: 0; }
+    header::before { display: none; }
+    .spacer { display: none; }
+    #librarySection, #week { scroll-margin-top: .75rem; }
+    .week-nav strong { min-width: 0; padding: 0 .25rem; }
+  }
+  /* Phones: swipe between days with the browser's own momentum */
+  @media (max-width: 700px) {
+    .week {
+      display: flex; gap: .75rem; margin: 0 -1rem; padding: 0 1rem .5rem;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1rem;
+      overscroll-behavior-x: contain; scrollbar-width: none;
+    }
+    .week::-webkit-scrollbar { display: none; }
+    .day { flex: 0 0 82%; scroll-snap-align: start; }
+    body.dragging .week { scroll-snap-type: none; }
+  }
+  @media (pointer: coarse) {
+    button, select, input[type=search], input[type=number] { min-height: 2.75rem; }
+    input[type=search], input[type=number], select { font-size: 1rem; }
+    button.icon { min-width: 2.75rem; font-size: 1.125rem; }
+    .slot { min-height: 4rem; }
+    .slot.filled .title, .slot.filled .label { padding-right: 5.25rem; }
+    .slot .actions { opacity: 1; }
+    .shop li label { padding: .625rem 0; }
+    .toast button, .pickbar button { min-height: 2.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    button:active, .meal:active, .slot:active, .slot.dragover, .ghost > * { transform: none !important; }
+    .toast, .pickbar { transform: translate(-50%, 0); transition: opacity .2s, visibility 0s .2s; }
+    dialog, dialog[open] { transform: none; transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    header::before, .glass, .knob { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-contrast: more) {
+    :root { --border: currentColor; --muted: var(--text); }
+    header::before { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .slot.filled { border-color: var(--border); }
   }
 </style>
 </head>
@@ -278,19 +447,23 @@
 <header>
   <h1>🍽️ ProTeen</h1>
   <div class="week-nav">
-    <button id="prevWeek" title="Previous week">‹</button>
+    <button id="prevWeek" title="Previous week" aria-label="Previous week">‹</button>
     <strong id="weekLabel"></strong>
-    <button id="nextWeek" title="Next week">›</button>
+    <button id="nextWeek" title="Next week" aria-label="Next week">›</button>
     <button id="thisWeek">Today</button>
   </div>
   <div class="spacer"></div>
   <div class="toolbar">
     <label class="check"><input type="checkbox" id="preferSale" checked> Prefer offers</label>
+    <span class="group">
     <button id="autoFill">Auto-fill empty</button>
     <button id="reshuffle">Re-plan week</button>
     <button id="clearWeek">Clear</button>
+    </span>
+    <span class="group">
     <button id="exportIcs">Export .ics</button>
     <button id="showReport">Nutrition report</button>
+    </span>
     <button class="primary" id="savePlan" title="Write meal_plan.ics, shopping_list.txt and nutrition_report.txt into the ProTeen folder">Save to ProTeen</button>
   </div>
 </header>
@@ -302,17 +475,17 @@
   <section class="week" id="week"></section>
 
   <section class="card library" id="librarySection">
-    <h2>Meals <span class="tag" id="mealCount"></span></h2>
+    <h2><span>Meals <span class="tag" id="mealCount"></span></span><button id="addMeal">+ Add meal</button></h2>
     <div class="lib-filters">
-      <input type="search" id="search" placeholder="Search meals or ingredients…">
-        <select id="catFilter">
+      <input type="search" id="search" aria-label="Search meals or ingredients" placeholder="Search meals or ingredients…">
+        <select id="catFilter" aria-label="Category">
           <option value="">All categories</option>
           <option>Breakfast</option>
           <option>Lunch</option>
           <option>Snack</option>
           <option>Dinner</option>
         </select>
-        <select id="sortBy">
+        <select id="sortBy" aria-label="Sort by">
           <option value="sale">Most on offer</option>
           <option value="protein">Most protein</option>
           <option value="kcal">Fewest kcal</option>
@@ -347,14 +520,14 @@
 </main>
 
 <dialog id="reportDialog">
-  <h2>Nutrition report <button class="icon" id="closeReport" title="Close">×</button></h2>
+  <h2>Nutrition report <button class="icon" id="closeReport" title="Close" aria-label="Close">×</button></h2>
   <div class="files" id="reportFiles"></div>
-  <pre id="reportText"></pre>
+  <div class="report-body" id="reportBody"></div>
 </dialog>
 
 <div class="pickbar" id="pickbar"><span id="pickText"></span><button id="pickCancel">Cancel</button></div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="planner_data.js"></script>
 <script>
@@ -372,6 +545,9 @@
     return;
   }
 
+  // Set by the iOS/Android app (mobile/src/app.js); undefined in a browser
+  const APP = window.PROTEEN_APP;
+
   const SLOTS = ["Breakfast", "Lunch", "Snack", "Dinner"];
   const SLOT_TIMES = DATA.slotTimes || { Breakfast: "06:00", Lunch: "11:00", Snack: "17:00", Dinner: "20:00" };
   const NUTRIENTS = [
@@ -381,6 +557,18 @@
     { key: "carbs_g", label: "Carbs", unit: "g", def: 250, cap: true },
     { key: "iron_mg", label: "Iron", unit: "mg", def: 18 },
     { key: "fiber_g", label: "Fiber", unit: "g", def: 25 },
+  ];
+  // Shown with a daily reference for adults; auto-fill doesn't use them. `max` means less is better.
+  const MORE_NUTRIENTS = [
+    { key: "satfat_g", label: "Saturated fat", unit: "g", ref: 20, max: true },
+    { key: "sugar_g", label: "Sugar", unit: "g", ref: 90, max: true },
+    { key: "sodium_mg", label: "Sodium", unit: "mg", ref: 2000, max: true },
+    { key: "calcium_mg", label: "Calcium", unit: "mg", ref: 1000 },
+    { key: "potassium_mg", label: "Potassium", unit: "mg", ref: 4000 },
+    { key: "magnesium_mg", label: "Magnesium", unit: "mg", ref: 350 },
+    { key: "zinc_mg", label: "Zinc", unit: "mg", ref: 10 },
+    { key: "vitamin_c_mg", label: "Vitamin C", unit: "mg", ref: 100 },
+    { key: "vitamin_b12_ug", label: "Vitamin B12", unit: "µg", ref: 4 },
   ];
   const BAR_NUTRIENTS = ["protein_g", "kcal", "iron_mg", "fiber_g"];
   const STORAGE_KEY = "proteen-planner-v1";
@@ -393,12 +581,14 @@
   // Duplicate spellings ("Tomato"/"Tomatoes", "Avacado"/"Avocado") share one key.
   // The mapping comes from ingredients.py, the same rules scheduler.py uses.
   const ING_MAP = DATA.ingredients || {};
+  const ING_LOWER = new Map(Object.entries(ING_MAP).map(([name, hit]) => [name.toLowerCase(), hit]));
+  const ingHit = name => ING_MAP[name.trim()] || ING_LOWER.get(name.trim().toLowerCase());
   function ingKey(name) {
-    const hit = ING_MAP[name.trim()];
+    const hit = ingHit(name);
     return hit ? hit.key : name.trim().toLowerCase();
   }
   function ingName(name) {
-    const hit = ING_MAP[name.trim()];
+    const hit = ingHit(name);
     return hit ? hit.name : name.trim();
   }
 
@@ -414,10 +604,12 @@
     }
   }
 
-  for (const meal of meals) {
+  function prepareMeal(meal) {
     meal.saleIngredients = meal.ingredients.filter(i => offersByKey.has(ingKey(i)));
     meal.search = (meal.title + " " + meal.ingredients.join(" ")).toLowerCase();
+    return meal;
   }
+  meals.forEach(prepareMeal);
 
   // ----------------------------------------------------------------
   // State (localStorage is a convenience only; the page works without it)
@@ -432,10 +624,25 @@
   }
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    if (APP) {
+      APP.storeState(STORAGE_KEY, JSON.stringify(state));
+      clearTimeout(notesTimer);
+      notesTimer = setTimeout(planNotes, 1500); // the plan may have changed
+    }
   }
+  let notesTimer;
 
   const state = Object.assign({ plan: {}, goals: {}, checked: {} }, loadState());
   for (const n of NUTRIENTS) if (!(n.key in state.goals)) state.goals[n.key] = n.def;
+
+  // Meals added with the form. Meals.csv wins if it has a meal with the same name.
+  state.ownMeals = state.ownMeals || [];
+  function useOwnMeal(own) {
+    const meal = prepareMeal({ ...own, own: true });
+    meals.push(meal);
+    mealByTitle.set(meal.title, meal);
+  }
+  for (const own of state.ownMeals) if (!mealByTitle.has(own.title)) useOwnMeal(own);
 
   let weekStart = mondayOf(new Date());
   let selected = null; // {date, slot}
@@ -457,6 +664,12 @@
   function weekDates() { return Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)); }
   const fmtDay = new Intl.DateTimeFormat(undefined, { weekday: "short" });
   const fmtDate = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" });
+
+  const fmtWhen = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function mealTime(date, slot) {
+    const [h, min] = SLOT_TIMES[slot].split(":").map(Number);
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate(), h, min);
+  }
 
   function slotId(date, slot) { return iso(date) + "|" + slot; }
   function getMeal(date, slot) {
@@ -509,7 +722,7 @@
   }
 
   function pickMeal(date, slot, jitter) {
-    const candidates = meals.filter(m => m.categories.includes(slot));
+    const candidates = meals.filter(m => m.categories.includes(slot) && m.auto !== false);
     if (!candidates.length) return null;
     const current = dayTotals(date, slot);
     const usage = weekUsage();
@@ -528,13 +741,26 @@
     return best;
   }
 
+  // Runs a change and returns a function that puts back only the slots it touched
+  function changePlan(change) {
+    const before = Object.assign({}, state.plan);
+    change();
+    saveState();
+    const touched = [...new Set([...Object.keys(before), ...Object.keys(state.plan)])]
+      .filter(id => before[id] !== state.plan[id]);
+    const undo = () => {
+      for (const id of touched) if (before[id]) state.plan[id] = before[id]; else delete state.plan[id];
+      saveState();
+      render();
+    };
+    return { count: touched.length, undo };
+  }
+
   function autoFill(overwrite) {
     for (const d of weekDates()) {
       if (overwrite) for (const s of SLOTS) setMeal(d, s, null);
       for (const s of SLOTS) if (!getMeal(d, s)) setMeal(d, s, pickMeal(d, s, 0.6));
     }
-    saveState();
-    render();
   }
 
   // ----------------------------------------------------------------
@@ -561,6 +787,11 @@
   function renderBanner() {
     const b = document.getElementById("banner");
     b.innerHTML = "";
+    if (APP && !offers.length) {
+      b.className = "banner none";
+      b.append(...APP.offerControls(false));
+      return;
+    }
     if (!discounts || !offers.length) {
       b.className = "banner none";
       b.append("No offers loaded. Run ", el("code", {}, "python3 discounts.py --market <ID>"),
@@ -573,6 +804,7 @@
     const matched = offersByKey.size;
     b.append(el("b", {}, offers.length + " offers"), " from " + stores + until +
       " · " + matched + " of your ingredients are on offer");
+    if (APP) b.append(...APP.offerControls(true));
   }
 
   function renderWeekLabel() {
@@ -580,27 +812,43 @@
     document.getElementById("weekLabel").textContent = fmtDate.format(weekStart) + " – " + fmtDate.format(end);
   }
 
-  function renderBars(totals) {
+  function renderBars(totals, id) {
     return el("div", { class: "bars" }, BAR_NUTRIENTS.map(key => {
       const n = NUTRIENTS.find(x => x.key === key);
       const goal = state.goals[key] || 1;
       const pct = totals[key] / goal;
       const cls = pct > 1.15 && n.cap ? "over" : pct >= 0.85 ? "ok" : "";
-      return el("div", { class: "bar", title: n.label + ": " + round(totals[key]) + " / " + goal + n.unit },
+      return el("div", { class: "bar", "data-bar": id + "|" + key, title: n.label + ": " + round(totals[key]) + " / " + goal + n.unit },
         el("span", {}, n.label),
-        el("div", { class: "track" }, el("div", { class: "fill " + cls, style: "width:" + Math.min(pct * 100, 100) + "%" })),
+        el("div", { class: "track" }, el("div", { class: "fill " + cls, style: "transform:translateX(" + (Math.min(pct * 100, 100) - 100) + "%)" })),
         el("span", { class: "val" }, round(totals[key]) + "/" + goal + n.unit));
     }));
+  }
+
+  function eatenButton(date, slot, meal) {
+    if (!APP || !APP.logMeal || iso(date) > iso(new Date())) return null;
+    const done = !!(state.eaten || {})[eatenId(date, slot, meal)];
+    return el("button", {
+      class: "eaten" + (done ? " on" : ""), "aria-pressed": String(done),
+      "aria-label": done ? "Remove " + meal.title + " from Health" : "Ate " + meal.title + ", save to Health",
+      onclick: e => { e.stopPropagation(); toggleEaten(date, slot, meal); },
+    }, done ? "✓ In Health" : "Ate it");
   }
 
   function renderSlot(date, slot) {
     const meal = getMeal(date, slot);
     const isSel = selected && selected.date === iso(date) && selected.slot === slot;
-    const cls = "slot" + (meal ? " filled" : "") + (isSel ? " selected" : "");
+    const cls = "slot" + (meal ? " filled" : "") + (isSel ? " selected" : "") +
+      (flight && flight.fromId === slotId(date, slot) ? " landing" : "");
+    const pick = () => {
+      selected = isSel ? null : { date: iso(date), slot };
+      render();
+      if (selected) scrollToSection("librarySection");
+    };
 
     const actions = el("span", { class: "actions" },
       el("button", {
-        class: "icon", title: "Suggest another meal", onclick: e => {
+        class: "icon", title: "Suggest another meal", "aria-label": "Suggest another meal", onclick: e => {
           e.stopPropagation();
           const prev = meal && meal.title;
           let next = pickMeal(date, slot, 2.5);
@@ -609,45 +857,57 @@
         }
       }, "↻"),
       meal && el("button", {
-        class: "icon", title: "Remove", onclick: e => {
-          e.stopPropagation(); setMeal(date, slot, null); saveState(); render();
+        class: "icon", title: "Remove", "aria-label": "Remove " + meal.title, onclick: e => {
+          e.stopPropagation();
+          planAction(() => setMeal(date, slot, null), "Removed " + meal.title);
         }
       }, "×"));
 
     const node = el("div", {
       class: cls,
-      onclick: () => {
-        selected = isSel ? null : { date: iso(date), slot };
-        render();
-        if (selected) setTimeout(() =>
-          document.getElementById("librarySection").scrollIntoView({ block: "start" }));
+      "data-id": slotId(date, slot), tabindex: "0", role: "group",
+      "aria-label": fmtDay.format(date) + " " + slot + ": " + (meal ? meal.title : "empty") + ". Press Enter to choose a meal.",
+      onclick: pick,
+      onkeydown: e => {
+        if (e.target === node && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(); }
       },
-      ondragover: e => { e.preventDefault(); node.classList.add("dragover"); },
-      ondragleave: () => node.classList.remove("dragover"),
-      ondrop: e => {
-        e.preventDefault();
-        const m = mealByTitle.get(e.dataTransfer.getData("text/plain"));
-        if (m) { setMeal(date, slot, m); saveState(); render(); }
-      },
+      onpointerdown: e => pressCard(e, meal, slotId(date, slot)),
     },
       el("div", { class: "label" }, slot, actions),
       meal
         ? [el("div", { class: "title" }, meal.title),
            el("div", { class: "sub" }, round(meal.nutrition.protein_g) + "g protein · " + round(meal.nutrition.kcal) + " kcal",
-             meal.saleIngredients.length ? el("span", { class: "tag sale", style: "margin-left:6px" }, "🏷 " + meal.saleIngredients.length) : null)]
-        : el("div", { class: "placeholder" }, isSel ? "Pick a meal below ↓" : "Click to choose"));
+             meal.saleIngredients.length ? el("span", { class: "tag sale" }, "🏷 " + meal.saleIngredients.length) : null),
+           eatenButton(date, slot, meal)]
+        : el("div", { class: "placeholder" }, isSel ? "Pick a meal below ↓" : "Choose a meal"));
     return node;
   }
 
   function renderWeek() {
     const wrap = document.getElementById("week");
+    const scrollLeft = wrap.scrollLeft;
+    const oldBars = new Map([...wrap.querySelectorAll(".bar")].map(b => {
+      const fill = b.querySelector(".fill");
+      return [b.dataset.bar, new DOMMatrix(getComputedStyle(fill).transform).m41 / (fill.offsetWidth || 1) * 100];
+    }));
     wrap.innerHTML = "";
     const todayIso = iso(new Date());
     for (const d of weekDates()) {
       wrap.append(el("article", { class: "card day" + (iso(d) === todayIso ? " today" : "") },
         el("h3", {}, fmtDay.format(d), el("span", {}, fmtDate.format(d))),
         el("div", { class: "slots" }, SLOTS.map(s => renderSlot(d, s))),
-        renderBars(dayTotals(d))));
+        renderBars(dayTotals(d), iso(d))));
+    }
+    wrap.scrollLeft = scrollLeft;
+
+    // Bars move on from where they are on screen, even mid-animation
+    if (reduceMotion.matches) return;
+    for (const b of wrap.querySelectorAll(".bar")) {
+      const from = oldBars.get(b.dataset.bar), fill = b.querySelector(".fill");
+      const to = parseFloat(fill.style.transform.slice(11));
+      if (from == null || Math.abs(from - to) < 0.5) continue;
+      fill.animate([{ transform: "translateX(" + from + "%)" }, { transform: "translateX(" + to + "%)" }],
+        { duration: 400, easing: "cubic-bezier(.2, .8, .2, 1)" });
     }
   }
 
@@ -681,7 +941,8 @@
       const d = new Date(selected.date + "T00:00");
       hint.append("Filling ", el("b", {}, fmtDay.format(d) + " " + selected.slot), ". Meals for " + selected.slot + " are shown first; the others are dimmed but can still be picked.");
     } else {
-      hint.append("Click a slot, then a meal — or drag meals onto the week.");
+      hint.append(APP ? "Choose a meal to add it to the next empty slot this week."
+        : "Choose a slot, then a meal. Or drag a meal onto the week (on touch, hold it first).");
     }
 
     const wrap = document.getElementById("library");
@@ -694,11 +955,19 @@
         return i + ": " + o.title + " (" + o.store + " " + euro(o.price) + ")";
       }).join("\n");
       wrap.append(el("div", {
-        class: "meal" + (fits(m) ? "" : " dim"), draggable: "true",
+        class: "meal" + (fits(m) ? "" : " dim"), "data-title": m.title, tabindex: "0", role: "button",
         title: m.ingredients.join(", ") + (saleTitles ? "\n\nOn offer:\n" + saleTitles : ""),
-        ondragstart: e => e.dataTransfer.setData("text/plain", m.title),
+        onpointerdown: e => pressCard(e, m, null),
+        onkeydown: e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); assignFromLibrary(m); }
+        },
         onclick: () => assignFromLibrary(m),
       },
+        m.own ? el("button", {
+          class: "icon edit", "aria-label": "Edit " + m.title,
+          onpointerdown: e => e.stopPropagation(), onkeydown: e => e.stopPropagation(),
+          onclick: e => { e.stopPropagation(); openMealForm(m); },
+        }, "Edit") : null,
         el("div", { class: "name" }, m.title),
         el("div", { class: "macros" },
           round(m.nutrition.protein_g) + "g P · " + round(m.nutrition.kcal) + " kcal · " +
@@ -732,13 +1001,13 @@
     const dates = weekDates();
     const start = dates.findIndex(d => iso(d) === selected.date);
     selected = null;
-    for (let i = start + 1; i < dates.length; i++) {
+    // (in the app: go back to the day instead)
+    for (let i = start + 1; i < dates.length && !APP; i++) {
       if (!getMeal(dates[i], slot)) { selected = { date: iso(dates[i]), slot }; break; }
     }
     saveState();
     render();
-    if (!selected) setTimeout(() =>
-      document.getElementById("week").scrollIntoView({ block: "start" }));
+    if (!selected) scrollToSection("week");
   }
 
   function shoppingItems() {
@@ -764,7 +1033,7 @@
     if (!items.length) { wrap.append(el("div", { class: "empty" }, "Plan some meals to build your list.")); return; }
 
     const checkedForWeek = state.checked[iso(weekStart)] || {};
-    const row = item => el("li", { class: checkedForWeek[item.key] ? "done" : "" },
+    const row = item => el("li", { class: checkedForWeek[item.key] ? "done" : "" }, el("label", {},
       el("input", {
         type: "checkbox", checked: !!checkedForWeek[item.key], onchange: e => {
           const wk = state.checked[iso(weekStart)] = state.checked[iso(weekStart)] || {};
@@ -778,12 +1047,12 @@
           "🏷 " + item.offers[0].title + " · " + item.offers[0].store + " " + euro(item.offers[0].price) +
           (item.offers[0].regularPrice ? " (was " + euro(item.offers[0].regularPrice) + ")" : "") +
           (item.offers.length > 1 ? " · +" + (item.offers.length - 1) + " more" : "")) : null),
-      el("span", { class: "count" }, "×" + item.count));
+      el("span", { class: "count" }, "×" + item.count)));
 
     const onSale = items.filter(i => i.offers.length);
     const rest = items.filter(i => !i.offers.length);
     if (onSale.length) wrap.append(el("h4", {}, "On offer this week (" + onSale.length + ")"), el("ul", {}, onSale.map(row)));
-    wrap.append(el("h4", {}, "Everything else (" + rest.length + ")"), el("ul", {}, rest.map(row)));
+    wrap.append(el("h4", {}, (onSale.length ? "Everything else (" : "To buy (") + rest.length + ")"), el("ul", {}, rest.map(row)));
   }
 
   function renderStats() {
@@ -813,22 +1082,364 @@
       stat("Meals planned /week", mealsPlanned, "of " + SLOTS.length * 7 + " slots"),
       stat("Use offers /week", mealsOnSale, "meals with 🏷 items"),
       stat("Est. savings /week", savings ? euro(savings) : "–", "vs. regular price"));
+    if (APP) { renderTrends(sums, n); return; }
     for (const x of NUTRIENTS) {
       wrap.append(stat("Avg " + x.label + " /day", round(sums[x.key] / n) + x.unit, "goal " + state.goals[x.key] + x.unit));
     }
   }
 
+  // Nutrition tab: one card per nutrient with the daily average and the week as bars
+  function renderTrends(sums, days) {
+    const dates = weekDates(), totals = dates.map(d => dayTotals(d)), todayIso = iso(new Date());
+    document.getElementById("moreNutrients").replaceChildren(...moreNutrients());
+    document.getElementById("trends").replaceChildren(...NUTRIENTS.map(n => {
+      const goal = state.goals[n.key], top = Math.max(goal, ...totals.map(t => t[n.key]), 1) * 1.05;
+      const label = n.key === "kcal" ? "Energy" : n.label, unit = n.unit || "kcal";
+      return el("article", { class: "card trend", style: "--c:var(--" + n.key + ")" },
+        el("div", {},
+          el("h3", {}, label),
+          el("div", { class: "k" }, "Daily average"),
+          el("div", { class: "v" }, round(sums[n.key] / days).toLocaleString(), el("small", {}, " " + unit)),
+          el("div", { class: "k" }, "Goal " + goal.toLocaleString() + " " + unit)),
+        el("div", {
+          class: "chart", role: "img", style: "--goal:" + goal / top * 100 + "%",
+          "aria-label": label + " per day: " + dates.map((d, i) => fmtDay.format(d) + " " + round(totals[i][n.key]) + " " + unit).join(", "),
+        }, dates.map((d, i) => el("div", { class: "col" + (iso(d) === todayIso ? " now" : "") },
+          el("div", { class: "well" }, el("i", { style: "height:" + totals[i][n.key] / top * 100 + "%" })),
+          el("span", {}, fmtDay.format(d).slice(0, 1))))));
+    }));
+  }
+
+  // ----------------------------------------------------------------
+  // Dials
+  // ----------------------------------------------------------------
+
+  const DIALS = { protein_g: [200, 5], kcal: [4000, 50], fat_g: [150, 5], carbs_g: [500, 10], iron_mg: [45, 1], fiber_g: [60, 1] }; // [end of the scale, step]
+  const ARC = "M21.72 78.28A40 40 0 1 1 78.28 78.28"; // 270° around the middle, open at the bottom
+  const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
+
+  function dial(n, cap) {
+    const face = el("div", { class: "face" });
+    face.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><path class="track" d="' + ARC + '"/><path class="arc" pathLength="100" d="' + ARC + '"/></svg>';
+    face.append(el("div", { class: "cap glass" }, cap, el("small", {}, n.unit || "kcal")));
+    const arc = face.querySelector(".arc");
+    return {
+      face, node: el("div", { class: "dial", style: "--c:var(--" + n.key + ")" }, face, el("div", { class: "name" }, n.label)),
+      show(share) {
+        const part = clamp(share, 0, 1);
+        arc.style.display = part ? "" : "none";
+        arc.setAttribute("stroke-dasharray", part * 100 + " 200");
+      },
+    };
+  }
+
+  // Turn the knob, use the arrow keys, or type the number in the middle
+  // Average per planned day for the nutrients without a goal of their own
+  function moreNutrients() {
+    const planned = weekDates().map(d => SLOTS.map(s => getMeal(d, s)).filter(Boolean)).filter(day => day.length);
+    if (!planned.length) return [el("p", { class: "lib-hint" }, "Plan some meals to see these.")];
+    const all = planned.flat(), missing = new Set(all.filter(m => MORE_NUTRIENTS.some(n => m.nutrition[n.key] == null)).map(m => m.title)).size;
+    const show = v => v < 10 ? (Math.round(v * 10) / 10).toLocaleString() : round(v).toLocaleString();
+    return [
+      el("div", { class: "levels" }, MORE_NUTRIENTS.map(n => {
+        const average = all.reduce((sum, m) => sum + (m.nutrition[n.key] || 0), 0) / planned.length;
+        const color = n.max && average > n.ref ? "var(--over)" : "var(--accent)";
+        return el("div", { style: "--c:" + color + ";--w:" + Math.min(average / n.ref, 1) * 100 + "%" },
+          el("b", {}, n.label), el("span", {}, show(average) + " " + n.unit), el("i", {}),
+          (n.max ? "at most " : "of ") + n.ref.toLocaleString() + " " + n.unit);
+      })),
+      missing ? el("p", { class: "lib-hint" }, missing + (missing === 1 ? " meal has" : " meals have") + " no values for some of these, so the real numbers are higher.") : null,
+    ].filter(Boolean);
+  }
+
   function renderGoals() {
-    const wrap = document.getElementById("goalInputs");
-    wrap.innerHTML = "";
-    for (const n of NUTRIENTS) {
-      wrap.append(el("label", {}, n.label + (n.unit ? " (" + n.unit + ")" : ""),
-        el("input", {
-          type: "number", min: "0", value: state.goals[n.key], onchange: e => {
-            state.goals[n.key] = Number(e.target.value) || 0; saveState(); render();
-          }
-        })));
+    document.getElementById("goalInputs").replaceChildren(...NUTRIENTS.map(n => {
+      const [max, step] = DIALS[n.key];
+      const input = el("input", { type: "number", min: "0", inputmode: "numeric", "aria-label": n.label + " goal" });
+      const knob = el("button", { class: "knob glass", type: "button", role: "slider", "aria-label": n.label + " goal", "aria-valuemin": step, "aria-valuemax": max });
+      const d = dial(n, input);
+      d.face.append(knob);
+      let value = state.goals[n.key];
+
+      const show = (goal, share = goal / max) => {
+        value = goal;
+        input.value = goal;
+        d.show(share);
+        const angle = (135 + clamp(share, 0, 1) * 270) * Math.PI / 180;
+        knob.style.left = 50 + 40 * Math.cos(angle) + "%";
+        knob.style.top = 50 + 40 * Math.sin(angle) + "%";
+        knob.setAttribute("aria-valuenow", goal);
+        knob.setAttribute("aria-valuetext", goal + " " + (n.unit || "kcal"));
+      };
+      const save = () => { state.goals[n.key] = value; saveState(); show(value); render(); };
+      const at = e => {
+        const box = d.face.getBoundingClientRect();
+        const angle = Math.atan2(e.clientY - box.top - box.height / 2, e.clientX - box.left - box.width / 2) * 180 / Math.PI;
+        return ((angle - 135 + 360) % 360) / 270; // over 1: in the gap at the bottom
+      };
+
+      let grab = null; // {id, last, offset}
+      knob.addEventListener("pointerdown", e => {
+        if (e.button) return;
+        knob.setPointerCapture(e.pointerId);
+        const share = clamp(value / max, 0, 1);
+        let offset = share - at(e);
+        if (offset < -.5) offset += 360 / 270;
+        grab = { id: e.pointerId, last: share, offset };
+      });
+      knob.addEventListener("pointermove", e => {
+        if (!grab || e.pointerId !== grab.id) return;
+        let share = at(e) + grab.offset;
+        if (share > 1 + 45 / 270) share -= 360 / 270;
+        share = clamp(share, 0, 1);
+        if (Math.abs(share - grab.last) > .5) share = grab.last > .5 ? 1 : 0; // never jump across the gap
+        grab.last = share;
+        const goal = Math.max(step, Math.round(share * max / step) * step);
+        if (goal !== value && APP) APP.feedback("tick");
+        show(goal, share);
+      });
+      const drop = () => { if (grab) { grab = null; save(); } };
+      knob.addEventListener("pointerup", drop);
+      knob.addEventListener("pointercancel", drop);
+      knob.addEventListener("keydown", e => {
+        const turn = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+        if (!turn) return;
+        e.preventDefault();
+        show(clamp((turn > 0 ? Math.floor(value / step) : Math.ceil(value / step)) * step + turn * step, step, max));
+        save();
+      });
+      input.addEventListener("change", () => { value = Math.max(0, Number(input.value) || 0); save(); });
+      show(value);
+      return d.node;
+    }));
+  }
+
+  // ----------------------------------------------------------------
+  // Own meals
+  // ----------------------------------------------------------------
+
+  function openMealForm(meal) {
+    const field = (name, attrs) => el("input", { name, autocomplete: "off", ...attrs });
+    const number = (name, value, step) => field(name, { type: "number", min: "0", step, inputmode: "decimal", value });
+    const error = el("p", { class: "error", role: "alert" });
+    const close = () => dialog.close();
+    const form = el("form", {
+      class: "meal-form", novalidate: true, onsubmit: e => {
+        e.preventDefault();
+        const data = new FormData(form), text = name => data.get(name).trim();
+        const title = text("title"), clash = mealByTitle.get(title);
+        const own = {
+          title, categories: data.getAll("category"), hours: Math.max(0, Number(data.get("minutes")) || 30) / 60,
+          ingredients: text("ingredients").split(/[,\n]/).map(i => i.trim()).filter(Boolean),
+          nutrition: Object.fromEntries(NUTRIENTS.map(n => [n.key, Math.max(0, Number(data.get(n.key)) || 0)])),
+          recipe: text("recipe").split("\n").map(s => s.replace(/^\s*\d+[.)]\s*/, "").trim()).filter(Boolean),
+        };
+        error.textContent = !title ? "Give the meal a name."
+          : clash && clash !== meal ? "You already have a meal called " + title + "."
+          : !own.categories.length ? "Choose at least one time of day." : "";
+        if (error.textContent) return;
+        for (const n of MORE_NUTRIENTS) if (text(n.key)) own.nutrition[n.key] = Math.max(0, Number(text(n.key)) || 0);
+        if (!own.recipe.length) own.recipe = null;
+        if (meal) {
+          dropMeal(meal);
+          for (const id in state.plan) if (state.plan[id] === meal.title) state.plan[id] = title;
+        }
+        state.ownMeals.push(own);
+        useOwnMeal(own);
+        saveState(); render(); close();
+        toast(meal ? "Saved " + title : title + " added to your meals");
+      },
+    },
+      el("label", {}, "Name", field("title", { type: "text", value: meal ? meal.title : "", maxlength: "80" })),
+      el("fieldset", {}, el("legend", {}, "Good for"), el("div", { class: "choices" }, SLOTS.map(s => el("label", {},
+        el("input", { type: "checkbox", name: "category", value: s, checked: meal ? meal.categories.includes(s) : !!selected && selected.slot === s }), s)))),
+      el("fieldset", {}, el("legend", {}, "Nutrition per serving"), el("div", { class: "values" }, NUTRIENTS.map(n =>
+        el("label", {}, n.unit ? n.label + " (" + n.unit + ")" : "Calories (kcal)", number(n.key, meal ? meal.nutrition[n.key] : "", "any"))))),
+      el("details", {}, el("summary", {}, "More nutrition (optional)"), el("div", { class: "values" }, MORE_NUTRIENTS.map(n =>
+        el("label", {}, n.label + " (" + n.unit + ")", number(n.key, meal ? meal.nutrition[n.key] ?? "" : "", "any"))))),
+      el("label", {}, "Ingredients, separated by commas", el("textarea", { name: "ingredients", rows: "2", placeholder: "Paneer, Onion, Tomato" }, meal ? meal.ingredients.join(", ") : "")),
+      el("label", {}, "Time in minutes", number("minutes", meal ? round(meal.hours * 60) : 30, "5")),
+      el("label", {}, "Recipe, one step per line (optional)", el("textarea", { name: "recipe", rows: "4" }, meal && meal.recipe ? meal.recipe.join("\n") : "")),
+      error,
+      el("div", { class: "toolbar" },
+        meal ? el("button", { type: "button", class: "remove", onclick: () => { close(); removeOwnMeal(meal); } }, "Delete") : null,
+        el("button", { type: "button", onclick: close }, "Cancel"),
+        el("button", { class: "primary", type: "submit" }, "Save")));
+    const dialog = el("dialog", { id: "mealForm" }, el("h2", {}, meal ? "Edit meal" : "Add meal",
+      meal ? null : el("button", { type: "button", onclick: () => { close(); openAiForm(); } }, "✨ Add with AI")), form);
+    dialog.addEventListener("close", () => setTimeout(() => dialog.remove(), 400)); // after the closing animation
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
+  // ----------------------------------------------------------------
+  // Meals from an AI chat: copy a prompt, paste the answer
+  // ----------------------------------------------------------------
+
+  function aiPrompt(wishes) {
+    const names = [...new Set(meals.filter(m => !m.own).flatMap(m => m.ingredients).map(ingName))].sort((a, b) => a.localeCompare(b));
+    return `Create meals for my meal planner app.
+
+${wishes ? "Meals I want:\n" + wishes : "First ask me which meals I want, then create them."}
+
+Answer with one JSON array in a code block and nothing else. Use one object per meal, exactly like this:
+
+[
+  {
+    "name": "Dal Rice",
+    "good_for": ["Lunch", "Dinner"],
+    "minutes": 45,
+    "protein_g": 18,
+    "kcal": 480,
+    "fat_g": 9,
+    "carbs_g": 82,
+    "iron_mg": 5,
+    "fiber_g": 11,
+    "satfat_g": 3,
+    "sugar_g": 4,
+    "sodium_mg": 450,
+    "calcium_mg": 60,
+    "potassium_mg": 780,
+    "magnesium_mg": 95,
+    "zinc_mg": 2.4,
+    "vitamin_c_mg": 6,
+    "vitamin_b12_ug": 0,
+    "ingredients": ["Tur Dal", "Rice", "Onion"],
+    "recipe": ["Cook 70 g rice.", "Cook 60 g tur dal until soft."]
+  }
+]
+
+Rules:
+- "good_for" uses only: Breakfast, Lunch, Snack, Dinner.
+- Nutrition is for one serving, as plain numbers without units. Work it out from the amounts in the recipe, and check that 4 x protein + 4 x carbs + 9 x fat is close to kcal.
+- "ingredients" are names only, without amounts. The amounts for one serving go in the recipe.
+- "recipe" has 3 to 6 short steps.
+- Fill in every field for every meal.
+- For ingredients, use these names where they fit: ${names.join(", ")}.
+`;
+  }
+
+  // Reads the AI's answer, also with text or a code block around it. Returns {found: [own meal], skipped: [reason]}.
+  function readAiMeals(text) {
+    const start = text.search(/[[{]/), end = Math.max(text.lastIndexOf("]"), text.lastIndexOf("}"));
+    if (start < 0 || end < start) throw new Error("There are no meals in this text. Paste the AI's whole answer.");
+    const json = text.slice(start, end + 1);
+    let data;
+    try { data = JSON.parse(json); } catch (e) {
+      try { data = JSON.parse(json.replace(/[“”„]/g, '"').replace(/,\s*([\]}])/g, "$1")); } catch (e2) {
+        throw new Error("The answer is incomplete or changed. Copy the AI's whole code block and paste it again.");
+      }
     }
+    const list = Array.isArray(data) ? data : Array.isArray(data.meals) ? data.meals : [data];
+    const words = v => (Array.isArray(v) ? v : String(v ?? "").split(/[,\n]/)).map(x => String(x).trim()).filter(Boolean);
+    const amount = v => { const n = parseFloat(v); return n > 0 ? n : 0; };
+    const found = [], skipped = [], seen = new Set([...mealByTitle.keys()].map(x => x.toLowerCase()));
+    for (const item of list) {
+      const title = String((item && item.name) || "").trim().slice(0, 80);
+      if (!title) { skipped.push("One meal has no name"); continue; }
+      if (seen.has(title.toLowerCase())) { skipped.push(title + ": you already have it"); continue; }
+      const times = words(item.good_for).map(x => x.toLowerCase());
+      const categories = SLOTS.filter(s => times.includes(s.toLowerCase()));
+      if (!categories.length) { skipped.push(title + ": no time of day"); continue; }
+      const nutrition = Object.fromEntries(NUTRIENTS.map(n => [n.key, amount(item[n.key])]));
+      for (const n of MORE_NUTRIENTS) if (item[n.key] != null && item[n.key] !== "") nutrition[n.key] = amount(item[n.key]);
+      if (!nutrition.kcal) { skipped.push(title + ": no calories"); continue; }
+      const recipe = (Array.isArray(item.recipe) ? item.recipe : String(item.recipe ?? "").split("\n"))
+        .map(x => String(x).replace(/^\s*\d+[.)]\s*/, "").trim()).filter(Boolean);
+      seen.add(title.toLowerCase());
+      found.push({ title, categories, hours: (amount(item.minutes) || 30) / 60, ingredients: words(item.ingredients), nutrition, recipe: recipe.length ? recipe : null });
+    }
+    return { found, skipped };
+  }
+
+  function openAiForm() {
+    const wishes = el("textarea", { rows: "2", placeholder: "Poha with peanuts, a high-protein paneer wrap…" });
+    const answer = el("textarea", { rows: "6", autocapitalize: "off", autocorrect: "off", spellcheck: "false", placeholder: "Paste the AI's answer here" });
+    const status = el("p", { class: "ai-status", role: "status" });
+    const copy = el("button", {
+      type: "button", class: "primary", onclick: async () => {
+        const text = aiPrompt(wishes.value.trim());
+        try {
+          await navigator.clipboard.writeText(text);
+          copy.textContent = "Copied. Now paste it into your AI chat";
+        } catch (e) { // no clipboard access: show it for copying by hand
+          answer.value = text;
+          answer.select();
+          status.textContent = "Copy the text above by hand.";
+        }
+      },
+    }, "Copy AI prompt");
+    const add = el("button", { class: "primary", type: "submit" }, "Add meals");
+    let ready = null;
+    const check = () => {
+      ready = null;
+      add.disabled = true;
+      add.textContent = "Add meals";
+      status.replaceChildren();
+      if (!answer.value.trim()) return;
+      try {
+        const { found, skipped } = readAiMeals(answer.value);
+        status.replaceChildren(
+          ...found.map(m => el("span", {}, "✓ " + m.title + " · " + round(m.nutrition.protein_g) + "g protein · " + round(m.nutrition.kcal) + " kcal")),
+          ...skipped.map(s => el("span", { class: "skipped" }, "✕ " + s)));
+        if (!found.length) return;
+        ready = found;
+        add.disabled = false;
+        add.textContent = found.length === 1 ? "Add 1 meal" : "Add " + found.length + " meals";
+      } catch (e) {
+        status.replaceChildren(el("span", { class: "skipped" }, e.message));
+      }
+    };
+    answer.addEventListener("input", check);
+
+    const form = el("form", {
+      class: "meal-form", onsubmit: e => {
+        e.preventDefault();
+        if (!ready) return;
+        const added = ready;
+        for (const own of added) { state.ownMeals.push(own); useOwnMeal(own); }
+        saveState(); render(); dialog.close();
+        toast(added.length === 1 ? added[0].title + " added to your meals" : added.length + " meals added", () => {
+          for (const own of added) {
+            const meal = mealByTitle.get(own.title);
+            if (!meal || !meal.own) continue;
+            dropMeal(meal);
+            for (const id in state.plan) if (state.plan[id] === own.title) delete state.plan[id];
+          }
+          saveState(); render();
+        });
+      },
+    },
+      el("label", {}, "1. Which meals? One or several", wishes),
+      copy,
+      el("label", {}, "2. Paste the prompt into ChatGPT, Claude or another AI, then paste its answer here", answer),
+      status,
+      el("div", { class: "toolbar" }, el("button", { type: "button", onclick: () => dialog.close() }, "Cancel"), add));
+    const dialog = el("dialog", { id: "aiForm" }, el("h2", {}, "Add with AI"), form);
+    dialog.addEventListener("close", () => setTimeout(() => dialog.remove(), 400)); // after the closing animation
+    check();
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
+  function dropMeal(meal) {
+    meals.splice(meals.indexOf(meal), 1);
+    mealByTitle.delete(meal.title);
+    state.ownMeals = state.ownMeals.filter(m => m.title !== meal.title);
+  }
+
+  function removeOwnMeal(meal) {
+    const own = state.ownMeals.find(m => m.title === meal.title);
+    const slots = Object.keys(state.plan).filter(id => state.plan[id] === meal.title);
+    dropMeal(meal);
+    for (const id of slots) delete state.plan[id];
+    saveState(); render();
+    toast(meal.title + " deleted", () => {
+      state.ownMeals.push(own);
+      useOwnMeal(own);
+      for (const id of slots) if (!state.plan[id]) state.plan[id] = own.title;
+      saveState(); render();
+    });
   }
 
   function renderPickbar() {
@@ -836,17 +1447,563 @@
     bar.classList.toggle("show", !!selected);
     if (selected) {
       const d = new Date(selected.date + "T00:00");
-      document.getElementById("pickText").textContent = "Filling " + fmtDay.format(d) + " " + selected.slot + " — click a meal";
+      document.getElementById("pickText").textContent = "Filling " + fmtDay.format(d) + " " + selected.slot + (APP ? "" : " — click a meal");
     }
   }
 
+  function scrollToSection(id) {
+    if (APP) { showTab(id === "week" ? "plan" : "meals"); return; }
+    setTimeout(() => document.getElementById(id).scrollIntoView({
+      block: "start", behavior: reduceMotion.matches ? "auto" : "smooth",
+    }));
+  }
+
   function render() {
+    // Rebuilding the page drops keyboard focus, so put it back afterwards
+    const f = document.activeElement;
+    const key = f && f.dataset && (f.dataset.id ? "id" : f.dataset.title ? "title" : null);
+    const value = key && f.dataset[key];
     renderPickbar();
     renderWeekLabel();
     renderWeek();
     renderLibrary();
     renderStats();
     renderShopping();
+    if (APP) renderDayStrip();
+    if (value) {
+      const again = [...document.querySelectorAll("[data-" + key + "]")].find(n => n.dataset[key] === value);
+      if (again) again.focus({ preventScroll: true });
+    }
+  }
+
+  // Where meals and shopping go (app only). Asked for once, then changed in Settings.
+  // ----------------------------------------------------------------
+
+  const TARGETS = {
+    event: { id: "calendarId", name: "calendarName", label: "Calendar" },
+    reminder: { id: "reminderListId", name: "reminderListName", label: "Reminders list" },
+  };
+
+  async function chooseTarget(type) {
+    const t = TARGETS[type];
+    const choice = APP.choose ? await APP.choose(type, state[t.id]) : await chooseCalendar(await APP.calendars());
+    if (!choice) return null;
+    state[t.id] = choice.id;
+    state[t.name] = choice.title || "ProTeen";
+    saveState();
+    renderSettings();
+    return choice.id;
+  }
+  const target = async type => state[TARGETS[type].id] ?? await chooseTarget(type);
+
+  // A calendar or list that was deleted has to be chosen again
+  function targetError(type, e) {
+    if (/any more/.test(e.message)) {
+      delete state[TARGETS[type].id];
+      delete state[TARGETS[type].name];
+      saveState();
+      renderSettings();
+    }
+    toast(e.message);
+  }
+
+  // ----------------------------------------------------------------
+  // Water (app only)
+  // ----------------------------------------------------------------
+
+  const DRINKS = [150, 200, 250, 330, 500, 750];
+  state.water = state.water || {};         // "2026-12-30": [{id, ml, at, health}]
+  state.waterGoal = state.waterGoal || 2000;
+  let waterElsewhere = [];                 // from other apps, read from Health: [{at, ml, source}]
+  let waterQueue = Promise.resolve();      // Health gets one change at a time
+  let waterDial, waterLevel, renderWater = () => {};
+  const amountAverage = el("div", { class: "v" });
+
+  const lastDays = () => Array.from({ length: 7 }, (_, i) => addDays(new Date(), i - 6));
+  function waterOn(date) {
+    const day = iso(date);
+    const own = state.water[day] || [], other = waterElsewhere.filter(w => iso(new Date(w.at)) === day);
+    return { own, other, total: [...own, ...other].reduce((sum, w) => sum + w.ml, 0) };
+  }
+
+  function addWater(ml) {
+    const day = iso(new Date()), before = waterOn(new Date()).total;
+    const drink = { id: "water-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), ml, at: Date.now() };
+    (state.water[day] = state.water[day] || []).push(drink);
+    saveState();
+    renderWater();
+    APP.feedback("drop");
+    const reached = before < state.waterGoal && before + ml >= state.waterGoal;
+    toast(reached ? "Water goal reached 💧" : ml + " ml added", () => removeWater(day, drink));
+    syncWater();
+  }
+
+  function removeWater(day, drink) {
+    state.water[day] = (state.water[day] || []).filter(d => d.id !== drink.id);
+    saveState();
+    renderWater();
+    if (APP.logWater) waterQueue = waterQueue.then(() => drink.health && APP.logWater({ id: drink.id, remove: true })).catch(e => toast(e.message));
+  }
+
+  // Sends drinks that Health doesn't have yet, also ones from before access was allowed
+  function syncWater() {
+    if (!APP.logWater) return;
+    waterQueue = waterQueue.then(async () => {
+      for (const date of lastDays()) for (const drink of [...waterOn(date).own]) {
+        if (drink.health) continue;
+        await APP.logWater({ id: drink.id, ml: drink.ml, at: drink.at });
+        drink.health = true;
+        saveState();
+      }
+      delete state.waterWarned;
+    }).catch(e => {
+      if (state.waterWarned) return; // once is enough; the drink is saved in the app either way
+      state.waterWarned = true;
+      saveState();
+      toast(e.message);
+    });
+  }
+
+  async function openWater() {
+    renderWater();
+    if (!APP.readWater) return;
+    try {
+      const days = lastDays(), start = days[0];
+      waterElsewhere = await APP.readWater(new Date(start.getFullYear(), start.getMonth(), start.getDate()), new Date());
+      renderWater();
+    } catch (e) {
+      console.error("Could not read water from Health", e);
+    }
+    syncWater();
+  }
+
+  function setUpWater() {
+    const amount = el("b", {});
+    waterDial = dial({ key: "water", label: "", unit: "ml" }, amount);
+    waterLevel = el("i", { class: "level" });
+    waterDial.face.querySelector(".cap").prepend(waterLevel);
+    const goal = waterDial.face.querySelector("small"), left = el("p", { class: "left" });
+    const goalText = el("b", {}), chart = el("div", { class: "chart", role: "img" }), list = el("div", { class: "card rows drinks" }), listTitle = el("h3", {}, "Today");
+    const custom = el("input", { type: "number", min: "1", max: "5000", inputmode: "numeric", placeholder: "Other amount in ml", "aria-label": "Other amount in ml" });
+    const setGoal = ml => { state.waterGoal = clamp(ml, 500, 6000); saveState(); renderWater(); APP.feedback("tick"); };
+    const time = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" });
+
+    document.getElementById("water").append(
+      el("div", { class: "card water-today" }, waterDial.node, left,
+        el("div", { class: "amounts" }, DRINKS.map(ml => el("button", { onclick: () => addWater(ml) }, "+ " + ml + " ml"))),
+        el("form", { class: "other", onsubmit: e => {
+          e.preventDefault();
+          const ml = round(Number(custom.value));
+          if (!(ml > 0 && ml <= 5000)) { toast("Enter an amount up to 5,000 ml"); return; }
+          custom.value = "";
+          custom.blur();
+          addWater(ml);
+        } }, custom, el("button", { class: "primary", type: "submit" }, "Add"))),
+      el("div", { class: "card trend", style: "--c:var(--water)" },
+        el("div", {}, el("h3", {}, "Last 7 days"), el("div", { class: "k" }, "Daily average"), amountAverage),
+        chart),
+      el("div", { class: "card goal-row" }, el("span", {}, "Daily goal"),
+        el("div", {}, el("button", { "aria-label": "Lower goal", onclick: () => setGoal(state.waterGoal - 250) }, "−"), goalText,
+          el("button", { "aria-label": "Raise goal", onclick: () => setGoal(state.waterGoal + 250) }, "+"))),
+      listTitle, list,
+      APP.logWater ? el("p", { class: "lib-hint" }, "Synced with Apple Health, including water from other apps.") : "");
+
+    renderWater = () => {
+      const now = new Date(), today = waterOn(now), share = today.total / state.waterGoal;
+      amount.textContent = today.total.toLocaleString();
+      goal.textContent = "of " + state.waterGoal.toLocaleString() + " ml";
+      waterDial.show(share);
+      waterLevel.style.height = Math.min(share, 1) * 100 + "%";
+      left.textContent = share >= 1 ? "Goal reached. Well done!" : (state.waterGoal - today.total).toLocaleString() + " ml to go";
+      goalText.textContent = state.waterGoal.toLocaleString() + " ml";
+
+      const days = lastDays(), totals = days.map(d => waterOn(d).total), top = Math.max(state.waterGoal, ...totals) * 1.05;
+      amountAverage.replaceChildren(round(totals.reduce((a, b) => a + b, 0) / 7).toLocaleString(), el("small", {}, " ml"));
+      chart.style.setProperty("--goal", state.waterGoal / top * 100 + "%");
+      chart.setAttribute("aria-label", "Water per day: " + days.map((d, i) => fmtDay.format(d) + " " + totals[i] + " ml").join(", "));
+      chart.replaceChildren(...days.map((d, i) => el("div", { class: "col" + (i === 6 ? " now" : "") },
+        el("div", { class: "well" }, el("i", { style: "height:" + totals[i] / top * 100 + "%" })), el("span", {}, fmtDay.format(d).slice(0, 1)))));
+
+      const drinks = [...today.own, ...today.other].sort((a, b) => b.at - a.at);
+      listTitle.hidden = list.hidden = !drinks.length;
+      list.replaceChildren(...drinks.map(d => el("div", { class: "row" },
+        el("span", {}, d.ml.toLocaleString() + " ml"),
+        el("em", {}, time.format(d.at) + (d.source ? " · " + d.source : "")),
+        d.source ? null : el("button", { class: "icon", "aria-label": "Remove " + d.ml + " ml", onclick: () => {
+          removeWater(iso(now), d);
+          toast(d.ml + " ml removed", () => { // back at its old time
+            (state.water[iso(now)] = state.water[iso(now)] || []).push({ id: d.id + "r", ml: d.ml, at: d.at });
+            saveState(); renderWater(); syncWater();
+          });
+        } }, "×"))));
+    };
+    // A new day starts at zero, also when the app stayed open overnight
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && tab === "water") openWater(); });
+  }
+
+  // Love notes: flirty notifications for every meal of the next seven days (app only)
+  function nextMeals() {
+    const now = new Date(), list = [];
+    for (let i = 0; i < 7; i++) for (const slot of SLOTS) {
+      const day = addDays(new Date(now.getFullYear(), now.getMonth(), now.getDate()), i), meal = getMeal(day, slot);
+      list.push({ at: mealTime(day, slot), title: meal ? meal.title : null });
+    }
+    return list;
+  }
+
+  // The phone itself asks for permission, once. Turning them off is up to the phone's settings.
+  async function planNotes() {
+    const ask = !state.notesAsked;
+    try {
+      await APP.notes(nextMeals(), ask);
+      if (ask) { state.notesAsked = true; saveState(); }
+    } catch (e) {
+      console.error("Could not plan notifications", e);
+    }
+  }
+
+  function renderSettings() {
+    const row = (label, value, onclick) => el("button", { class: "row", onclick }, el("span", {}, label), el("em", {}, value || ""));
+    const pick = type => {
+      const t = TARGETS[type];
+      return row(t.label, state[t.id] == null ? "Not chosen" : state[t.name] || "Chosen", async () => {
+        try {
+          const before = state[t.id], id = await chooseTarget(type);
+          if (id != null && before != null && id !== before) toast("Used the next time you add a week");
+        } catch (e) { toast(e.message); }
+      });
+    };
+    document.getElementById("settings").replaceChildren(
+      el("h3", {}, "Where things go"),
+      el("div", { class: "card rows" }, pick("event"), APP.choose ? pick("reminder") : null),
+      el("p", {}, APP.choose ? "Meals go to this calendar and shopping goes to this list, without asking again."
+        : "Meals go to this calendar, without asking again."),
+      ...(APP.openHealth ? [el("h3", {}, "Apple Health"),
+        el("div", { class: "card rows" }, row("Open Nutrition in Health", "", openHealth)),
+        el("p", {}, "Only meals you mark with “Ate it” are saved to Health.")] : []));
+  }
+
+  // ----------------------------------------------------------------
+  // Tabs (app only; a browser shows everything on one page)
+  // ----------------------------------------------------------------
+
+  const ICONS = {
+    plan: "M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 10h16M8 3v4M16 3v4",
+    meals: "M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 21v-7h-2.5V8c0-3 1.2-5 2.5-5z",
+    shopping: "M3 4h2.2l2.3 11h10l2-8H6M9 19.5v.01M16.5 19.5v.01",
+    water: "M12 3.2s6.6 6.9 6.6 11.2a6.6 6.6 0 0 1-13.2 0C5.4 10.1 12 3.2 12 3.2z",
+    settings: "M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+    nutrition: "M12 20S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 20 12 20z",
+  };
+  const TABS = { plan: "Plan", meals: "Meals", shopping: "Shopping", water: "Water", nutrition: "Nutrition" };
+  const TITLES = { ...TABS, settings: "Settings" }; // opened with the gear button
+  let beforeSettings = "plan";
+  let tab = null, activeDay = (new Date().getDay() + 6) % 7;
+  const tabScroll = {};
+
+  function setUpTabs() {
+    const $ = s => document.querySelector(s);
+    const main = $("main"), toolbar = $("header .toolbar"), [stats, shop] = $(".bottom").children;
+    // Give every part of the page to the tabs that show it
+    const show = (node, tabs) => { node.dataset.tabs = tabs; return node; };
+    main.prepend(show(el("div", { class: "daystrip", id: "dayStrip" }), "plan"));
+    show($(".week-nav"), "plan shopping nutrition");
+    show($("#week"), "plan").after(show(toolbar, "plan"));
+    show($("#librarySection"), "meals");
+    main.prepend(show($("#banner"), "shopping"));
+    show(shop, "shopping");
+    show(stats, "nutrition").before(show(el("div", { class: "trends", id: "trends" }), "nutrition"));
+    stats.after(show(el("div", { class: "card" }, $("details.goals")), "nutrition"),
+      show(el("div", { class: "report-actions" }, $("#showReport"),
+        APP.openHealth ? el("button", { onclick: openHealth }, "Open Apple Health") : null), "nutrition"));
+    $("details.goals").open = true;
+    $("#trends").after(show(el("div", { class: "card" }, el("h2", {}, "More nutrients, daily average"), el("div", { class: "body", id: "moreNutrients" })), "nutrition"));
+    main.append(show(el("section", { class: "settings", id: "settings" }), "settings"),
+      show(el("section", { class: "water", id: "water" }), "water"));
+    setUpWater();
+    const gear = el("button", { class: "gear", "aria-label": "Settings", onclick: () => showTab(tab === "settings" ? beforeSettings : "settings") });
+    gear.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS.settings + '"/></svg>';
+    $("header").append(gear);
+    renderSettings();
+    $("#exportIcs").after($("#savePlan"));
+
+    const press = name => {
+      if (tab === name) scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      else showTab(name);
+    };
+    const bar = el("nav", { class: "tabbar glass", "aria-label": "Sections" }, Object.keys(TABS).map(name => {
+      const button = el("button", { "data-tab": name, onclick: () => press(name) }, el("span", {}, TABS[name]));
+      button.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>');
+      return button;
+    }));
+    document.body.append(bar);
+    // iOS 26 and later: Apple's own Liquid Glass tab bar takes over. It floats above the page, so sheets hide it.
+    if (APP.tabs) APP.tabs.show(Object.entries(TABS).map(([id, title]) => ({ id, title })), press).then(native => {
+      if (!native) return;
+      bar.classList.add("off");
+      APP.tabs.select(tab);
+      let covered = false;
+      new MutationObserver(() => {
+        const now = !!document.querySelector("dialog[open]");
+        if (now !== covered) APP.tabs.hide(covered = now);
+      }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
+    }).catch(() => {});
+
+    // The strip follows the day that is on screen
+    const week = $("#week");
+    week.addEventListener("scroll", () => {
+      if (tab !== "plan" || week.scrollWidth <= week.clientWidth) return;
+      const day = Math.min(6, Math.max(0, Math.round(week.scrollLeft / dayStep(week))));
+      if (day !== activeDay) { activeDay = day; renderDayStrip(); }
+    }, { passive: true });
+  }
+
+  const dayStep = week => week.children[1].offsetLeft - week.children[0].offsetLeft;
+  function showDay(smooth) {
+    const week = document.getElementById("week");
+    week.scrollTo({ left: activeDay * dayStep(week), behavior: smooth && !reduceMotion.matches ? "smooth" : "auto" });
+  }
+
+  function showTab(name) {
+    if (tab) tabScroll[tab] = scrollY;
+    if (name === "settings" && tab && tab !== name) beforeSettings = tab;
+    if (name === "water") openWater();
+    tab = name;
+    document.body.dataset.tab = name;
+    if (APP.tabs) APP.tabs.select(name);
+    document.querySelector("header h1").textContent = TITLES[name];
+    for (const node of document.querySelectorAll("[data-tabs]")) {
+      node.classList.toggle("off", !node.dataset.tabs.split(" ").includes(name));
+    }
+    for (const button of document.querySelectorAll(".tabbar button")) {
+      if (button.dataset.tab === name) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+    }
+    if (name === "plan") showDay(false); // hidden elements forget their scroll position
+    scrollTo(0, name === "meals" && selected ? 0 : tabScroll[name] || 0);
+  }
+
+  // Seven days with a ring for how much of the protein goal is planned
+  function renderDayStrip() {
+    const todayIso = iso(new Date());
+    document.getElementById("dayStrip").replaceChildren(...weekDates().map((d, i) => {
+      const share = Math.min(dayTotals(d).protein_g / (state.goals.protein_g || 1), 1);
+      return el("button", {
+        class: (i === activeDay ? "on" : "") + (iso(d) === todayIso ? " now" : ""), "aria-pressed": String(i === activeDay),
+        "aria-label": fmtDay.format(d) + " " + fmtDate.format(d) + ", " + round(share * 100) + "% of protein goal planned",
+        onclick: () => { activeDay = i; renderDayStrip(); showDay(true); },
+      }, el("span", {}, fmtDay.format(d).slice(0, 1)),
+        el("b", { style: "--share:" + share * 360 + "deg" }, el("em", {}, String(d.getDate()))));
+    }));
+  }
+
+  // ----------------------------------------------------------------
+  // Dragging meals (library -> slot, slot -> slot)
+  //
+  // The card follows the pointer 1:1 from where it was grabbed. On release it
+  // keeps its speed, lands in the slot it was heading for, and can be caught
+  // again while it is still moving.
+  // ----------------------------------------------------------------
+
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let drag = null;    // the active press or drag
+  let flight = null;  // a released card on its way to {id}
+  let suppressClick = false;
+
+  const slotEl = id => document.querySelector('.slot[data-id="' + id + '"]');
+  const project = v => (v / 1000) * 0.99 / (1 - 0.99);
+
+  function slotAt(x, y) {
+    const hit = document.elementsFromPoint(x, y).find(n => !n.closest(".ghost"));
+    return hit ? hit.closest(".slot") : null;
+  }
+
+  function pressCard(e, meal, fromId) {
+    if (e.button !== 0 || drag || !meal || e.target.closest("button")) return;
+    if (APP && !fromId) return; // the week is on another tab
+    const node = e.currentTarget;
+    drag = {
+      meal, fromId, node, pointerId: e.pointerId, touch: e.pointerType === "touch", active: false,
+      startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, history: [],
+    };
+    // Touch: hold briefly first, so a normal swipe still scrolls the page
+    if (drag.touch) drag.timer = setTimeout(liftCard, 260);
+  }
+
+  function liftCard() {
+    if (flight) endFlight(flight);
+    const rect = drag.node.getBoundingClientRect();
+    const copy = drag.node.cloneNode(true);
+    copy.removeAttribute("data-id");
+    copy.classList.remove("selected", "dim");
+    copy.style.width = drag.node.offsetWidth + "px";
+    const ghost = el("div", { class: "ghost" }, copy);
+    document.body.append(ghost);
+    Object.assign(drag, { ghost, baseX: rect.left, baseY: rect.top });
+    if (drag.fromId) drag.node.classList.add("lifted");
+    startTracking(drag.node);
+    if (APP) APP.feedback("lift");
+  }
+
+  function startTracking(captureNode) {
+    drag.active = true;
+    try { captureNode.setPointerCapture(drag.pointerId); } catch (e) { /* pointer already gone */ }
+    document.body.classList.add("dragging");
+    moveGhost();
+    autoScroll();
+  }
+
+  // Grab a card that is still flying: continue from where it is on screen
+  function catchCard(e) {
+    if (e.button !== 0 || drag || !flight) return;
+    e.preventDefault();
+    const f = flight;
+    flight = null;
+    cancelAnimationFrame(f.raf);
+    const slot = f.fromId && slotEl(f.fromId);
+    if (slot) { slot.classList.remove("landing"); slot.classList.add("lifted"); }
+    f.ghost.classList.remove("flying");
+    drag = {
+      meal: f.meal, fromId: f.fromId, node: slot, ghost: f.ghost, pointerId: e.pointerId, touch: e.pointerType === "touch",
+      startX: e.clientX, startY: e.clientY, x: e.clientX, y: e.clientY, baseX: f.x, baseY: f.y, history: [],
+    };
+    startTracking(f.ghost);
+  }
+
+  function moveGhost() {
+    const x = drag.baseX + drag.x - drag.startX, y = drag.baseY + drag.y - drag.startY;
+    drag.ghost.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    const over = slotAt(drag.x, drag.y);
+    if (over !== drag.over) {
+      if (drag.over) drag.over.classList.remove("dragover");
+      if (over) over.classList.add("dragover");
+      drag.over = over;
+    }
+  }
+
+  // Scroll while holding a card near an edge; faster the closer it gets.
+  // Based on time, so the speed is the same on 60 Hz and 120 Hz screens.
+  function autoScroll(now) {
+    if (!drag || !drag.active) return;
+    const dt = now && drag.scrolledAt ? Math.min(now - drag.scrolledAt, 100) / 1000 : 0;
+    drag.scrolledAt = now;
+    const push = (pos, size, edge) =>
+      pos < edge ? -(edge - pos) / edge : pos > size - edge ? (pos - size + edge) / edge : 0;
+    const dy = push(drag.y, innerHeight, 110) * 1000 * dt;
+    const week = document.getElementById("week");
+    const dx = week.scrollWidth > week.clientWidth ? push(drag.x, innerWidth, 48) * 600 * dt : 0;
+    if (dy) scrollBy(0, dy);
+    if (dx) week.scrollLeft += dx;
+    if (dy || dx) moveGhost();
+    drag.raf = requestAnimationFrame(autoScroll);
+  }
+
+  function dragMove(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.active) {
+      const dist = Math.hypot(drag.x - drag.startX, drag.y - drag.startY);
+      if (drag.touch) { if (dist > 10) dropPress(); return; }
+      if (dist < 6) return;
+      liftCard();
+    }
+    drag.history.push({ x: drag.x, y: drag.y, t: e.timeStamp });
+    if (drag.history.length > 12) drag.history.shift();
+    moveGhost();
+  }
+
+  function dropPress() { clearTimeout(drag.timer); drag = null; }
+
+  function releaseVelocity(d, now) {
+    const recent = d.history.filter(p => now - p.t < 90);
+    if (recent.length < 2) return { x: 0, y: 0 };
+    const a = recent[0], b = recent[recent.length - 1], dt = Math.max(b.t - a.t, 8) / 1000;
+    return { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt };
+  }
+
+  function dragEnd(e, cancelled) {
+    if (!drag || (e.pointerId != null && e.pointerId !== drag.pointerId)) return;
+    if (!drag.active) { dropPress(); return; }
+    const d = drag;
+    drag = null;
+    cancelAnimationFrame(d.raf);
+    document.body.classList.remove("dragging");
+    if (d.over) d.over.classList.remove("dragover");
+    if (d.node) d.node.classList.remove("lifted");
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; });
+
+    const v = cancelled ? { x: 0, y: 0 } : releaseVelocity(d, e.timeStamp);
+    const target = cancelled ? null : slotAt(d.x + project(v.x), d.y + project(v.y)) || slotAt(d.x, d.y);
+    const toId = target && target.dataset.id;
+    const moved = toId && toId !== d.fromId;
+
+    flight = {
+      meal: d.meal, ghost: d.ghost, fromId: moved ? toId : d.fromId,
+      x: d.baseX + d.x - d.startX, y: d.baseY + d.y - d.startY, vx: v.x, vy: v.y,
+    };
+    if (moved) {
+      changePlan(() => {
+        const displaced = state.plan[toId];
+        state.plan[toId] = d.meal.title;
+        if (d.fromId) { if (displaced) state.plan[d.fromId] = displaced; else delete state.plan[d.fromId]; }
+      });
+      selected = null;
+    }
+    render(); // marks the destination slot as "landing"
+    fly(flight);
+  }
+
+  function fly(f) {
+    const home = () => f.fromId ? slotEl(f.fromId)
+      : [...document.querySelectorAll(".meal")].find(n => n.dataset.title === f.meal.title);
+    if (reduceMotion.matches || !home()) { endFlight(f); return; }
+    f.ghost.classList.add("flying");
+    f.ghost.onpointerdown = catchCard;
+
+    // Independent x/y springs. Slight bounce only if the card was thrown.
+    const damping = Math.hypot(f.vx, f.vy) > 250 ? 0.82 : 1, response = 0.34;
+    const k = (2 * Math.PI / response) ** 2, c = 4 * Math.PI * damping / response;
+    let last = performance.now();
+    const step = now => {
+      const node = home();
+      if (!node) { endFlight(f); return; }
+      const to = node.getBoundingClientRect(); // read live, so scrolling mid-flight is fine
+      let dt = Math.min(Math.max(now - last, 0) / 1000, 0.05);
+      last = now;
+      for (; dt > 0; dt -= 0.004) {
+        const h = Math.min(dt, 0.004);
+        f.vx += (k * (to.left - f.x) - c * f.vx) * h; f.x += f.vx * h;
+        f.vy += (k * (to.top - f.y) - c * f.vy) * h; f.y += f.vy * h;
+      }
+      f.ghost.style.transform = "translate3d(" + f.x + "px," + f.y + "px,0)";
+      if (Math.hypot(to.left - f.x, to.top - f.y) < 0.5 && Math.hypot(f.vx, f.vy) < 15) { endFlight(f); return; }
+      f.raf = requestAnimationFrame(step);
+    };
+    f.raf = requestAnimationFrame(step);
+  }
+
+  function endFlight(f) {
+    cancelAnimationFrame(f.raf);
+    if (flight === f) flight = null;
+    const slot = f.fromId && slotEl(f.fromId);
+    if (slot) slot.classList.remove("landing");
+    if (APP) APP.feedback("land");
+    f.ghost.classList.add("done");
+    setTimeout(() => f.ghost.remove(), 130);
+  }
+
+  addEventListener("pointermove", dragMove);
+  addEventListener("pointerup", e => dragEnd(e, false));
+  addEventListener("pointercancel", e => dragEnd(e, true));
+  addEventListener("click", e => {
+    if (suppressClick) { e.stopPropagation(); e.preventDefault(); suppressClick = false; }
+  }, true);
+  addEventListener("contextmenu", e => { if (drag && drag.touch) e.preventDefault(); });
+  for (const id of ["week", "library"]) {
+    // Once a card is lifted by touch, the finger moves the card and not the page
+    document.getElementById(id).addEventListener("touchmove", e => {
+      if (drag && drag.active) e.preventDefault();
+    }, { passive: false });
   }
 
   // ----------------------------------------------------------------
@@ -854,6 +2011,7 @@
   // ----------------------------------------------------------------
 
   function download(name, text, type) {
+    if (APP) { APP.share([{ name, text }]).catch(e => toast("Sharing failed: " + e.message)); return; }
     const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
     document.body.append(a); a.click(); a.remove();
   }
@@ -864,28 +2022,165 @@
   }
   function icsEscape(s) { return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
 
-  function exportIcs() {
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ProTeen//Planner//EN", "X-WR-CALNAME:ProTeen Meal Plan"];
-    const stamp = icsDate(new Date());
-    let count = 0;
+  // This week's meals as calendar events: [{id, title, start, end, notes}]
+  function weekEvents() {
+    const events = [];
     for (const d of weekDates()) for (const s of SLOTS) {
       const m = getMeal(d, s);
       if (!m) continue;
-      const [h, min] = SLOT_TIMES[s].split(":").map(Number);
-      const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, min);
-      const end = new Date(start.getTime() + m.hours * 3600000);
+      const start = mealTime(d, s);
       const nut = m.nutrition;
-      const desc = "Protein: " + nut.protein_g + "g\nCalories: " + nut.kcal + " kcal\nFat: " + nut.fat_g +
-        "g\nCarbs: " + nut.carbs_g + "g\nIron: " + nut.iron_mg + "mg\nFiber: " + nut.fiber_g + "g" +
-        "\n\nIngredients: " + m.ingredients.join(", ");
-      lines.push("BEGIN:VEVENT", "UID:" + slotId(d, s).replace("|", "-") + "@proteen", "DTSTAMP:" + stamp,
-        "DTSTART:" + icsDate(start), "DTEND:" + icsDate(end), "SUMMARY:" + icsEscape(m.title),
-        "DESCRIPTION:" + icsEscape(desc), "END:VEVENT");
-      count++;
+      events.push({
+        id: slotId(d, s).replace("|", "-"), title: m.title,
+        start, end: new Date(start.getTime() + m.hours * 3600000),
+        notes: "Protein: " + nut.protein_g + "g\nCalories: " + nut.kcal + " kcal\nFat: " + nut.fat_g +
+          "g\nCarbs: " + nut.carbs_g + "g\nIron: " + nut.iron_mg + "mg\nFiber: " + nut.fiber_g + "g" +
+          "\n\nIngredients: " + m.ingredients.join(", ") +
+          (m.recipe ? "\n\nRecipe (1 serving):\n" + m.recipe.map((step, i) => (i + 1) + ". " + step).join("\n") : ""),
+      });
+    }
+    return events;
+  }
+
+  // Calendar text for this week, or null if nothing is planned
+  function icsText() {
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ProTeen//Planner//EN", "X-WR-CALNAME:ProTeen Meal Plan"];
+    const stamp = icsDate(new Date());
+    const events = weekEvents();
+    for (const e of events) {
+      lines.push("BEGIN:VEVENT", "UID:" + e.id + "@proteen", "DTSTAMP:" + stamp,
+        "DTSTART:" + icsDate(e.start), "DTEND:" + icsDate(e.end), "SUMMARY:" + icsEscape(e.title),
+        "DESCRIPTION:" + icsEscape(e.notes), "END:VEVENT");
     }
     lines.push("END:VCALENDAR");
-    if (!count) { toast("Nothing planned this week"); return; }
-    download("meal_plan_" + iso(weekStart) + ".ics", lines.join("\r\n"), "text/calendar");
+    return events.length ? lines.join("\r\n") : null;
+  }
+
+  // In the app: put the week into one of the phone's calendars. Doing it again updates it.
+  async function addToCalendar() {
+    const week = iso(weekStart), events = weekEvents();
+    const added = state.calendarWeeks = state.calendarWeeks || {};
+    if (!events.length && !added[week]) { toast("Nothing planned this week"); return; }
+    const button = document.getElementById("exportIcs");
+    button.disabled = true;
+    try {
+      if (events.length) {
+        if (await target("event") == null) return;
+      }
+      await APP.replaceEvents(weekStart, addDays(weekStart, 7), events.map(({ id, ...e }) => e), state.calendarId || "");
+      const updated = added[week];
+      if (events.length) added[week] = true; else delete added[week];
+      saveState();
+      toast(!events.length ? "Removed this week from your calendar"
+        : (updated ? "Updated " : "Added ") + events.length + (events.length === 1 ? " meal" : " meals") + " in your calendar");
+    } catch (e) {
+      targetError("event", e);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  // Android: resolves to {id, title}, with id "" for ProTeen's own calendar, or null if cancelled
+  function chooseCalendar(calendars) {
+    return new Promise(resolve => {
+      const select = el("select", { "aria-label": "Calendar" },
+        el("option", { value: "" }, "ProTeen (its own calendar)"),
+        calendars.map(c => el("option", { value: c.id, selected: c.id === state.calendarId },
+          c.title + (c.account ? " (" + c.account + ")" : ""))));
+      const dialog = el("dialog", { class: "ask" },
+        el("h2", {}, "Choose calendar"),
+        el("p", {}, "Choose where this week's meals go. If they were added before, they're updated or moved."),
+        select,
+        el("div", { class: "toolbar" },
+          el("button", { onclick: () => dialog.close() }, "Cancel"),
+          el("button", { class: "primary", onclick: () => dialog.close("add") }, "Done")));
+      dialog.addEventListener("close", () => {
+        const chosen = calendars.find(c => c.id === select.value);
+        resolve(dialog.returnValue === "add" ? { id: select.value, title: chosen && chosen.title } : null);
+        setTimeout(() => dialog.remove(), 400); // after the closing animation
+      });
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+
+  // What's still to buy for the given weeks, with when each meal is cooked. Past days are left out.
+  function shoppingNeeds(weeks) {
+    const today = iso(new Date()), items = new Map();
+    for (const week of weeks) {
+      const checked = state.checked[week] || {}, monday = new Date(week + "T00:00");
+      for (let i = 0; i < 7; i++) for (const s of SLOTS) {
+        const d = addDays(monday, i), m = getMeal(d, s);
+        if (!m || iso(d) < today) continue;
+        for (const ing of m.ingredients) {
+          const key = ingKey(ing);
+          if (checked[key]) continue;
+          const o = (offersByKey.get(key) || [])[0];
+          const item = items.get(key) || {
+            title: ingName(ing), lines: [],
+            names: Object.keys(ING_MAP).filter(n => ING_MAP[n].key === key),
+            offer: o ? "On offer: " + o.title + ", " + o.store + " " + euro(o.price) : "",
+          };
+          const line = fmtWhen.format(mealTime(d, s)) + " · " + m.title;
+          if (!item.lines.includes(line)) item.lines.push(line);
+          items.set(key, item);
+        }
+      }
+    }
+    return [...items.values()].sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  // In the app: iPhone gets the items in a Reminders list, Android one calendar reminder with the list in it
+  async function addReminders() {
+    const week = iso(weekStart), android = APP.platform === "android", now = new Date();
+    const added = state.shoppingWeeks = state.shoppingWeeks || {};
+    // On iPhone, weeks added earlier are sent along so that an ingredient is never listed twice
+    const earlier = Object.keys(added).filter(w => added[w] && w !== week && addDays(new Date(w + "T00:00"), 7) > now);
+    const mine = shoppingNeeds([week]);
+    if (!mine.length && !added[week]) { toast("Nothing left to buy this week"); return; }
+    try {
+      if (android) {
+        // The evening before the week starts, or the next chance if that's over
+        let due = addDays(weekStart, -1); due.setHours(18);
+        if (due < now) { due = new Date(now); due.setHours(18, 0, 0, 0); }
+        if (due < now) due = new Date(now.getTime() + 3600000);
+        await APP.syncShopping({ week, items: mine, due: due.getTime() });
+        toast(mine.length ? "You'll be reminded " + fmtWhen.format(due) : "Removed this week's shopping reminder");
+      } else {
+        const list = await target("reminder");
+        if (list == null) return;
+        const result = await APP.syncShopping({ items: shoppingNeeds([...earlier, week].sort()), list });
+        toast(result.count + (result.count === 1 ? " item" : " items") + " in " + result.list +
+          (result.existing ? ". " + result.existing + (result.existing === 1 ? " was" : " were") + " already there." : ""));
+      }
+      added[week] = mine.length > 0;
+      saveState();
+    } catch (e) {
+      targetError("reminder", e);
+    }
+  }
+
+  // Apple Health only gets what was really eaten: one meal at a time, never the plan itself
+  const eatenId = (date, slot, meal) => slotId(date, slot) + "|" + meal.title;
+  async function toggleEaten(date, slot, meal) {
+    const id = eatenId(date, slot, meal), eaten = state.eaten = state.eaten || {};
+    const at = iso(date) === iso(new Date()) ? new Date() : mealTime(date, slot);
+    try {
+      await APP.logMeal({ id, title: meal.title, at, eaten: !eaten[id], nutrition: meal.nutrition });
+      if (eaten[id]) delete eaten[id]; else eaten[id] = true;
+      saveState();
+      render();
+      toast(meal.title + (eaten[id] ? " saved to Health" : " removed from Health"));
+    } catch (e) {
+      toast(e.message);
+    }
+  }
+
+  function exportIcs() {
+    if (APP) return addToCalendar();
+    const text = icsText();
+    if (!text) { toast("Nothing planned this week"); return; }
+    download("meal_plan_" + iso(weekStart) + ".ics", text, "text/calendar");
   }
 
   function shoppingText() {
@@ -896,10 +2191,14 @@
   }
 
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, undo) {
     const t = document.getElementById("toast");
-    t.textContent = msg; t.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    const hide = () => t.classList.remove("show");
+    t.replaceChildren(msg);
+    if (undo) t.append(el("button", { onclick: () => { hide(); undo(); } }, "Undo"));
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hide, undo ? 7000 : Math.max(2200, msg.length * 60));
   }
 
   // ----------------------------------------------------------------
@@ -908,29 +2207,42 @@
 
   document.getElementById("prevWeek").onclick = () => { weekStart = addDays(weekStart, -7); selected = null; render(); };
   document.getElementById("nextWeek").onclick = () => { weekStart = addDays(weekStart, 7); selected = null; render(); };
-  document.getElementById("thisWeek").onclick = () => { weekStart = mondayOf(new Date()); selected = null; render(); };
-  document.getElementById("autoFill").onclick = () => autoFill(false);
-  document.getElementById("reshuffle").onclick = () => {
-    if (confirm("Replace every meal this week with a new plan?")) autoFill(true);
+  document.getElementById("thisWeek").onclick = () => {
+    weekStart = mondayOf(new Date()); selected = null;
+    if (APP) activeDay = (new Date().getDay() + 6) % 7;
+    render();
+    if (APP && tab === "plan") showDay(true);
   };
-  document.getElementById("clearWeek").onclick = () => {
-    if (!confirm("Clear all meals this week?")) return;
-    for (const d of weekDates()) for (const s of SLOTS) setMeal(d, s, null);
-    saveState(); render();
-  };
+  // No confirmation boxes: every change here can be undone from the message
+  function planAction(change, message, nothing) {
+    const result = changePlan(change);
+    render();
+    if (result.count) toast(message, result.undo); else toast(nothing);
+  }
+  document.getElementById("autoFill").onclick = () =>
+    planAction(() => autoFill(false), "Filled the empty slots", "No empty slots this week");
+  document.getElementById("reshuffle").onclick = () =>
+    planAction(() => autoFill(true), "Planned a new week", "Nothing changed");
+  document.getElementById("clearWeek").onclick = () =>
+    planAction(() => { for (const d of weekDates()) for (const s of SLOTS) setMeal(d, s, null); },
+      "Cleared the week", "Nothing planned this week");
   document.getElementById("exportIcs").onclick = exportIcs;
   document.getElementById("copyList").onclick = () => {
     const text = shoppingText();
     if (!text) return toast("List is empty");
     navigator.clipboard.writeText(text).then(() => toast("Copied"), () => toast("Copy failed"));
   };
-  document.getElementById("downloadList").onclick = () => {
-    // Same format as scheduler.py's shopping_list.txt (one ingredient per line, duplicates merged)
-    const names = shoppingItems().map(i => i.name);
-    if (!names.length) return toast("List is empty");
+  // Same format as scheduler.py's shopping_list.txt (one ingredient per line, duplicates merged)
+  function shoppingFile() {
     const lower = x => x.toLowerCase();
-    const sorted = names.sort((a, b) => (lower(a) < lower(b) ? -1 : lower(a) > lower(b) ? 1 : 0)); // matches Python's sort
-    download("shopping_list.txt", sorted.join("\n") + "\n", "text/plain");
+    return shoppingItems().map(i => i.name)
+      .sort((a, b) => (lower(a) < lower(b) ? -1 : lower(a) > lower(b) ? 1 : 0)) // matches Python's sort
+      .map(name => name + "\n").join("");
+  }
+  document.getElementById("downloadList").onclick = () => {
+    const text = shoppingFile();
+    if (!text) return toast("List is empty");
+    download("shopping_list.txt", text, "text/plain");
   };
 
   // ----------------------------------------------------------------
@@ -949,16 +2261,81 @@
     return plan;
   }
 
+  // Averages as dials, then highlights in words, then each day
+  function renderReport(text) {
+    const days = weekDates().filter(d => SLOTS.some(s => getMeal(d, s))).map(d => ({ date: d, totals: dayTotals(d) }));
+    const unit = n => (n.unit ? n.unit : " kcal"), color = n => "--c:var(--" + n.key + ")";
+    const stats = NUTRIENTS.map(n => {
+      const goal = state.goals[n.key], average = days.reduce((sum, d) => sum + d.totals[n.key], 0) / days.length;
+      return { n, goal, average, share: goal ? average / goal : 0 };
+    });
+
+    const goalName = n => n.unit ? n.label.toLowerCase() : "calorie";
+    const highlights = [];
+    const say = (s, words) => highlights.push(el("div", { class: "panel", style: color(s.n) }, el("h4", {}, s.n.label), el("p", {}, words)));
+    const amount = (s, v) => Math.max(1, round(v)).toLocaleString() + unit(s.n);
+    const protein = stats[0], hit = days.filter(d => d.totals.protein_g >= protein.goal).length;
+    if (protein.goal) say(protein, "Your plan reaches the protein goal on " + hit + " of " + days.length + (days.length === 1 ? " day." : " days."));
+    const low = stats.filter(s => s.goal && s.share < .95 && s.n.key !== "protein_g").sort((a, b) => a.share - b.share)[0];
+    if (low) say(low, "On average, you're " + amount(low, low.goal - low.average) + " below your " + goalName(low.n) + " goal.");
+    const high = stats.filter(s => s.goal && s.n.cap && s.share > 1.05).sort((a, b) => b.share - a.share)[0];
+    if (high) say(high, "On average, you're " + amount(high, high.average - high.goal) + " above your " + goalName(high.n) + " goal.");
+
+    document.getElementById("reportBody").replaceChildren(
+      el("h3", {}, "Daily average"),
+      el("div", { class: "rings" }, stats.map(s => {
+        const d = dial(s.n, el("b", {}, round(s.average).toLocaleString()));
+        d.show(s.share);
+        d.node.append(el("small", {}, s.goal ? round(s.share * 100) + "% of " + s.goal.toLocaleString() : "No goal"));
+        return d.node;
+      })),
+      el("h3", {}, "Highlights"), ...highlights,
+      el("h3", {}, "More nutrients, daily average"), el("div", { class: "panel" }, ...moreNutrients()),
+      el("h3", {}, "Days"),
+      ...days.map(d => el("div", { class: "panel" },
+        el("h4", {}, fmtDay.format(d.date) + ", " + fmtDate.format(d.date)),
+        el("div", { class: "levels" }, NUTRIENTS.map(n => el("div", { style: color(n) + ";--w:" + clamp(d.totals[n.key] / (state.goals[n.key] || 1), 0, 1) * 100 + "%" },
+          el("b", {}, n.label), el("span", {}, round(d.totals[n.key]).toLocaleString() + unit(n)), el("i", {})))))),
+      APP ? el("div", { class: "report-actions" },
+        APP.openHealth ? el("button", { onclick: openHealth }, "Open Apple Health") : null,
+        el("button", { onclick: () => APP.share([{ name: "nutrition_report.txt", text }]).catch(e => toast(e.message)) }, "Share as text")) : null,
+      el("details", {}, el("summary", {}, "Text version"), el("pre", { id: "reportText" }, text)));
+  }
+
+  function openHealth() { APP.openHealth().catch(e => toast(e.message)); }
+
   function showReport() {
     const dialog = document.getElementById("reportDialog");
     document.getElementById("reportFiles").textContent = lastReport.files.length
       ? "Saved to the ProTeen folder: " + lastReport.files.join(", ")
+      : APP ? "For the week you\u2019re viewing."
       : "Preview only. Click \u201cSave to ProTeen\u201d to write the files.";
-    document.getElementById("reportText").textContent = lastReport.report;
+    renderReport(lastReport.report);
     dialog.showModal();
+    const b = document.getElementById("showReport").getBoundingClientRect();
+    dialog.style.transformOrigin =
+      (b.left + b.width / 2 - dialog.offsetLeft) + "px " + (b.top + b.height / 2 - dialog.offsetTop) + "px";
+  }
+
+  // In the app: no server, so the report is worked out on the device and saving means sharing
+  async function savePlanInApp(openReport) {
+    const plan = weekPlan();
+    if (!plan.length) { toast("Nothing planned this week"); return; }
+    const report = APP.report(plan, state.goals, mealByTitle);
+    if (openReport) { lastReport = { report, files: [] }; showReport(); return; }
+    try {
+      await APP.share([
+        { name: "meal_plan.ics", text: icsText() },
+        { name: "shopping_list.txt", text: shoppingFile() },
+        { name: "nutrition_report.txt", text: report },
+      ]);
+    } catch (e) {
+      toast("Sharing failed: " + e.message);
+    }
   }
 
   async function savePlan(openReport) {
+    if (APP) return savePlanInApp(openReport);
     if (!SERVER_MODE) {
       toast("Start the planner with: python3 planner.py");
       return;
@@ -969,7 +2346,7 @@
       const resp = await fetch(openReport ? "/api/report" : "/api/save", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, goals: state.goals }),
+        body: JSON.stringify({ plan, goals: state.goals, meals: state.ownMeals }),
       });
       const result = await resp.json();
       if (!resp.ok) throw new Error(result.error || resp.statusText);
@@ -984,20 +2361,43 @@
   document.getElementById("savePlan").onclick = () => savePlan(false);
   document.getElementById("showReport").onclick = () => savePlan(true);
   document.getElementById("closeReport").onclick = () => document.getElementById("reportDialog").close();
-  if (!SERVER_MODE) {
+  document.getElementById("reportDialog").addEventListener("click", e => {
+    if (e.target === e.currentTarget) e.currentTarget.close(); // click outside
+  });
+  if (APP) {
+    document.getElementById("savePlan").textContent = "Share week";
+    document.getElementById("savePlan").title = "Share the calendar, shopping list and nutrition report";
+    document.getElementById("exportIcs").textContent = "Add to Calendar";
+    document.getElementById("downloadList").textContent = "Share";
+    document.getElementById("downloadList").title = "Share shopping_list.txt";
+    document.getElementById("copyList").before(el("button", { class: "primary", id: "remind", onclick: addReminders },
+      APP.platform === "android" ? "Remind me" : "Add to Reminders"));
+  } else if (!SERVER_MODE) {
     document.getElementById("savePlan").title = "Run python3 planner.py to save into the ProTeen folder";
   }
   for (const id of ["search", "catFilter", "sortBy", "saleOnly"]) {
     document.getElementById(id).addEventListener("input", renderLibrary);
   }
+  document.getElementById("addMeal").onclick = () => openMealForm();
   document.getElementById("pickCancel").onclick = () => { selected = null; render(); };
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && selected) { selected = null; render(); }
+    if (e.key === "Escape" && drag && drag.active) dragEnd({}, true);
+    else if (e.key === "Escape" && selected) { selected = null; render(); }
   });
 
+  if (APP) setUpTabs();
   renderBanner();
   renderGoals();
   render();
+  if (APP) {
+    showTab("plan");
+    setTimeout(planNotes, 2500); // after the loading screen
+    return;
+  }
+
+  // Phones show one day at a time, so start on today
+  const week = document.getElementById("week"), today = week.querySelector(".today");
+  if (today && week.scrollWidth > week.clientWidth) week.scrollLeft = today.offsetLeft - week.offsetLeft - 16;
 })();
 </script>
 </body>

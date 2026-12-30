@@ -27,6 +27,18 @@ NUTRITION_FIELDS = {
     "Iron_mg": "iron_mg",
     "Fiber_g": "fiber_g",
 }
+# Optional columns. They're only shown, and don't influence which meals are picked.
+MORE_NUTRITION_FIELDS = {
+    "SatFat_g": "satfat_g",
+    "Sugar_g": "sugar_g",
+    "Sodium_mg": "sodium_mg",
+    "Calcium_mg": "calcium_mg",
+    "Potassium_mg": "potassium_mg",
+    "Magnesium_mg": "magnesium_mg",
+    "Zinc_mg": "zinc_mg",
+    "VitaminC_mg": "vitamin_c_mg",
+    "VitaminB12_ug": "vitamin_b12_ug",
+}
 
 
 def to_float(value):
@@ -47,6 +59,7 @@ def load_meals(filename):
     that can be used in several categories.
     """
     meals = {}
+    recipes = scheduler.load_recipes(filename)
     with open(filename, "r", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             title = (row.get("TITLE") or "").strip()
@@ -63,8 +76,14 @@ def load_meals(filename):
                         i.strip() for i in (row.get("Ingredients") or "").split(",") if i.strip()
                     ],
                     "nutrition": {
-                        key: to_float(row.get(column)) for column, key in NUTRITION_FIELDS.items()
+                        **{key: to_float(row.get(column)) for column, key in NUTRITION_FIELDS.items()},
+                        # Left out when unknown, so that a gap in the data doesn't look like zero
+                        **{key: to_float(row[column]) for column, key in MORE_NUTRITION_FIELDS.items()
+                           if (row.get(column) or "").strip()},
                     },
+                    "recipe": recipes.get(title),
+                    # False: auto-fill leaves this meal out
+                    "auto": (row.get("AUTO_PLAN") or "").strip().lower() != "no",
                 }
             if category not in meals[title]["categories"]:
                 meals[title]["categories"].append(category)
@@ -111,14 +130,34 @@ def write_data_file(meals_file, discounts_file):
 # ------------------------------------------------------------------
 
 
-def save_plan(plan, goals, meals_file, write_files=True):
+def own_meals(entries):
+    """Meals added in the planner's form, cleaned up to look like the ones from Meals.csv"""
+    meals = {}
+    for entry in entries or []:
+        title = str(entry.get("title") or "").strip()
+        if not title:
+            continue
+        nutrition = entry.get("nutrition") or {}
+        meals[title] = {
+            "title": title,
+            "hours": to_float(entry.get("hours")) or 0.5,
+            "ingredients": [str(i).strip() for i in entry.get("ingredients") or [] if str(i).strip()],
+            "nutrition": {key: to_float(nutrition.get(key)) for key in NUTRITION_FIELDS.values()},
+            "recipe": [str(step) for step in entry.get("recipe") or []] or None,
+        }
+    return meals
+
+
+def save_plan(plan, goals, meals_file, write_files=True, extra_meals=None):
     """
     plan:  [{"date": "2026-10-19", "slot": "Lunch", "title": "Chole Rice"}, ...]
     goals: {"protein_g": 80, ...}
     Writes meal_plan.ics, shopping_list.txt and nutrition_report.txt.
+    extra_meals: meals the user added in the planner; they aren't in Meals.csv.
     With write_files=False nothing in the project is touched; only the report text is returned.
     """
-    meals = {m["title"]: m for m in load_meals(meals_file)}
+    meals = own_meals(extra_meals)
+    meals.update({m["title"]: m for m in load_meals(meals_file)})
     nutrition_goals = dict(scheduler.DEFAULT_NUTRITION_GOALS)
     for key in nutrition_goals:
         if key in goals:
@@ -161,7 +200,7 @@ def save_plan(plan, goals, meals_file, write_files=True):
             previous_end = end_dt
 
             ics_content.append(
-                scheduler.generate_ics_event(start_dt, end_dt, meal["title"], meal["nutrition"])
+                scheduler.generate_ics_event(start_dt, end_dt, meal["title"], meal["nutrition"], meal["recipe"])
             )
             ingredients.update(meal["ingredients"])
             for key in totals:
@@ -185,7 +224,7 @@ def save_plan(plan, goals, meals_file, write_files=True):
         return result
 
     ics_content.append("END:VCALENDAR")
-    with open(scheduler.OUTPUT_ICS_FILENAME, "w") as f:
+    with open(scheduler.OUTPUT_ICS_FILENAME, "w", encoding="utf-8") as f:
         f.write("\n".join(ics_content))
 
     vocabulary = [i for m in meals.values() for i in m["ingredients"]]
@@ -246,7 +285,8 @@ def make_handler(meals_file, discounts_file):
                 length = int(self.headers.get("Content-Length", 0))
                 payload = json.loads(self.rfile.read(length).decode("utf-8"))
                 write_files = self.path == "/api/save"
-                result = save_plan(payload.get("plan", []), payload.get("goals", {}), meals_file, write_files)
+                result = save_plan(payload.get("plan", []), payload.get("goals", {}), meals_file, write_files,
+                                   payload.get("meals"))
                 if write_files:
                     print(f"💾 Saved {result['meals']} meals over {result['days']} days -> {', '.join(result['files'])}")
                 self.send_json(200, result)

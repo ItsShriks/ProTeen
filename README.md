@@ -18,6 +18,7 @@ Plan a week of meals around your nutrition goals and this week's supermarket off
 - [Features](#features)
 - [Quick start](#quick-start)
 - [Web planner](#web-planner)
+- [iOS and Android apps](#ios-and-android-apps)
 - [Command-line scheduler](#command-line-scheduler)
 - [Your meals (`Meals.csv`)](#your-meals-mealscsv)
 - [Supermarket offers](#supermarket-offers)
@@ -27,7 +28,7 @@ Plan a week of meals around your nutrition goals and this week's supermarket off
 
 ## Features
 
-- **Web planner:** fill the week by clicking, dragging or auto-filling, in light or dark mode.
+- **Web planner:** fill the week by clicking, dragging or auto-filling, on a computer or a touch screen, in light or dark mode.
 - **Nutrition goals:** track protein, calories, fat, carbs, iron and fiber against daily targets.
 - **Supermarket offers:** match REWE offers, or offers you type in from any flyer, to your ingredients.
 - **Shopping list:** ingredients are merged across meals, including different spellings.
@@ -50,12 +51,16 @@ The planner opens at `http://127.0.0.1:8765` and is only reachable from your own
 
 ### Plan the week
 
-Click a slot and then a meal, or drag a meal onto the week. Hover over a slot and use ↻ to get another suggestion or × to remove the meal.
+Click a slot and then a meal, or drag a meal onto the week. Drag a planned meal onto another slot to move it, or to swap the two. On a touch screen, hold a meal briefly before dragging.
+
+Hover over a slot and use ↻ to get another suggestion or × to remove the meal. On a touch screen, both buttons are always visible.
 
 ![Meal library with search, filters and tags for ingredients on offer](images/meal-library.png)
 
-- **Auto-fill empty** fills the open slots. **Re-plan week** replaces the whole week.
-- Both choose meals that close the gaps in your daily goals and avoid repeats. With **Prefer offers** ticked, they also favour meals with discounted ingredients.
+- **Auto-fill empty** fills the open slots, **Re-plan week** replaces the whole week and **Clear** empties it. Each can be reversed with **Undo**.
+- **Daily goals:** turn the dials, or type a number in the middle.
+- **Add meal** saves your own meals with nutrition, ingredients and a recipe. You can edit or delete them later. **Add with AI** copies a prompt for any AI chat; paste the answer back to add one or several meals at once.
+- Auto-fill and re-plan choose meals that close the gaps in your daily goals and avoid repeats. With **Prefer offers** ticked, they also favour meals with discounted ingredients.
 - Search by meal or ingredient, filter by category, and sort by offers, protein, calories, iron or name.
 - Change your targets under **Daily goals**.
 
@@ -79,7 +84,7 @@ Discounted items come first, with the store, offer price and regular price. Tick
 
 | File | Contents |
 | :--- | :--- |
-| `meal_plan.ics` | Calendar events with nutrition details |
+| `meal_plan.ics` | Calendar events with nutrition details and recipes |
 | `shopping_list.txt` | One ingredient per line, sorted (works with `Shopping.shortcut`) |
 | `nutrition_report.txt` | Daily breakdown and averages against your goals |
 
@@ -94,6 +99,10 @@ Discounted items come first, with the store, offer price and regular price. Tick
 | `--meals FILE` | Use another meals file |
 | `--discounts FILE` | Use another offers file |
 | `--static` | Open the planner as a file, without a server. **Save to ProTeen** and **Nutrition report** need the server. |
+
+## iOS and Android apps
+
+[`mobile/`](mobile/) turns the web planner into an app for iPhone, iPad and Android. It works offline, keeps your plan on the device, adds your meals to your phone's calendar and the shopping list to your reminders, saves what you ate to Apple Health, and shares the calendar file, shopping list and nutrition report through the phone's share menu. See [mobile/README.md](mobile/README.md) for how to build it.
 
 ## Command-line scheduler
 
@@ -161,6 +170,12 @@ Edit `Meals.csv` to use your own meals, then refresh the planner. Column names m
 | `Carbs_g` | Carbohydrates in grams | `26` |
 | `Iron_mg` | Iron in milligrams | `3.5` |
 | `Fiber_g` | Fiber in grams | `5.0` |
+| `AUTO_PLAN` | Optional. `no` keeps a meal out of automatic plans, so it's only used when you pick it | `no` |
+| `SatFat_g`, `Sugar_g` | Optional. Saturated fat and sugar in grams | `16` |
+| `Sodium_mg`, `Calcium_mg`, `Potassium_mg`, `Magnesium_mg`, `Zinc_mg`, `VitaminC_mg` | Optional. In milligrams | `420` |
+| `VitaminB12_ug` | Optional. In micrograms | `0.8` |
+
+You can also add meals in the planner itself with **Add meal**. Those are kept in your browser or app, not in `Meals.csv`.
 
 Nutrition values are per serving. To offer a meal in several categories, add one row per category.
 
@@ -233,7 +248,9 @@ To merge two more names, add them to `ALIASES` in `ingredients.py`.
 | `discounts.py` | Fetches offers and matches them to ingredients |
 | `ingredients.py` | Merges duplicate ingredient names |
 | `Meals.csv` | Your meals |
+| `Recipes.md` | A short recipe for each meal, shown in the calendar notes |
 | `Shopping.shortcut` | Apple Shortcut that works with `shopping_list.txt` |
+| `mobile/` | iOS and Android apps |
 | `images/` | Screenshots for this README |
 
 ## Contributing
