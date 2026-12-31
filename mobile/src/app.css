@@ -252,3 +252,5 @@ dialog {
 dialog .meal-form { max-height: calc(var(--room) - 3.5rem); }
 #reportDialog[open] { display: flex; flex-direction: column; }
 #reportDialog .report-body { max-height: none; min-height: 0; }
+
+.options .row[aria-pressed="true"]::after { content: "✓"; color: var(--accent); font-weight: 700; }

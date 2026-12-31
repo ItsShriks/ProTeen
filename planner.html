@@ -1847,6 +1847,11 @@ Rules:
       el("div", { class: "card rows" }, pick("event"), APP.choose ? pick("reminder") : null),
       el("p", {}, APP.choose ? "Meals go to this calendar and shopping goes to this list, without asking again."
         : "Meals go to this calendar, without asking again."),
+      el("h3", {}, "Nutrition export"),
+      el("div", { class: "card rows options" }, Object.entries(EXPORT_FORMATS).map(([id, name]) =>
+        el("button", { class: "row", "aria-pressed": String(id === exportFormat()), onclick: () => { state.exportFormat = id; saveState(); renderSettings(); } },
+          el("span", {}, name)))),
+      el("p", {}, "The format of Export in the Nutrition tab, for example for your nutrition or fitness advisor. PDF is the easiest to read."),
       ...(APP.openHealth ? [el("h3", {}, APP.healthName),
         el("div", { class: "card rows" }, row("Use for suggestions and goals", state.healthPlan ? "On" : "Off", toggleHealthPlan), row(APP.platform === "android" ? "Open Health Connect" : "Open Nutrition in Health", "", openHealth)),
         el("p", {}, "ProTeen reads the nutrition of the last 7 days to suggest meals and adjust your goals. Log a meal in ProTeen or in another app, not in both. Only meals you mark with “Ate it” are saved to " + APP.healthName + ".")] : []));
@@ -1883,6 +1888,7 @@ Rules:
     show(stats, "nutrition").before(show(el("div", { class: "trends", id: "trends" }), "nutrition"));
     stats.after(show(el("div", { class: "card" }, $("details.goals")), "nutrition"),
       show(el("div", { class: "report-actions" }, $("#showReport"),
+        el("button", { onclick: exportNutrition }, "Export"),
         APP.openHealth ? el("button", { onclick: openHealth }, "Open " + APP.healthName) : null), "nutrition"));
     $("details.goals").open = true;
     $("#trends").after(show(el("div", { class: "card" }, el("h2", {}, "More nutrients, daily average"), el("div", { class: "body", id: "moreNutrients" })), "nutrition"));
@@ -2492,9 +2498,42 @@ Rules:
         el("div", { class: "levels" }, NUTRIENTS.map(n => el("div", { style: color(n) + ";--w:" + clamp(d.totals[n.key] / (state.goals[n.key] || 1), 0, 1) * 100 + "%" },
           el("b", {}, n.label), el("span", {}, round(d.totals[n.key]).toLocaleString() + unit(n)), el("i", {})))))),
       APP ? el("div", { class: "report-actions" },
+        el("button", { onclick: exportNutrition }, "Export"),
         APP.openHealth ? el("button", { onclick: openHealth }, "Open " + APP.healthName) : null,
         el("button", { onclick: () => APP.share([{ name: "nutrition_report.txt", text }]).catch(e => toast(e.message)) }, "Share as text")) : null,
       el("details", {}, el("summary", {}, "Text version"), el("pre", { id: "reportText" }, text)));
+  }
+
+  // Nutrition of the week as a file for an advisor (app only). The format is chosen in Settings.
+  const EXPORT_FORMATS = { pdf: "PDF", csv: "Spreadsheet (CSV)", txt: "Text" };
+  const exportFormat = () => state.exportFormat in EXPORT_FORMATS ? state.exportFormat : "pdf";
+
+  function exportNutrition() {
+    const fmtLong = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
+    const order = ["kcal", "protein_g", "fat_g", "carbs_g", "fiber_g", "iron_mg"].map(key => NUTRIENTS.find(n => n.key === key));
+    const label = n => n.key === "kcal" ? "Energy" : n.label, unit = n => n.unit || "kcal";
+    const total = (list, n) => list.reduce((sum, m) => sum + (m.values[n.key] || 0), 0);
+    const totals = list => Object.fromEntries(NUTRIENTS.map(n => [n.key, total(list, n)]));
+    const days = weekDates().map(d => {
+      const list = SLOTS.map(slot => ({ slot, meal: getMeal(d, slot) })).filter(x => x.meal)
+        .map(({ slot, meal }) => ({ slot, title: meal.title, eaten: !!(state.eaten || {})[eatenId(d, slot, meal)], values: meal.nutrition }));
+      const eaten = list.filter(m => m.eaten);
+      return { date: iso(d), name: fmtDay.format(d) + ", " + fmtDate.format(d), water: waterOn(d).total, meals: list, planned: totals(list), eaten: eaten.length ? totals(eaten) : null };
+    }).filter(d => d.meals.length || d.water);
+    if (!days.length) { toast("Nothing to export this week"); return; }
+    const planned = days.filter(d => d.meals.length), ate = days.filter(d => d.eaten);
+    const average = (list, get) => list.length ? list.reduce((sum, d) => sum + get(d), 0) / list.length : 0;
+    const dates = weekDates();
+    APP.exportNutrition({
+      from: fmtLong.format(dates[0]), to: fmtLong.format(dates[6]), start: iso(dates[0]), days,
+      columns: [...order, ...MORE_NUTRIENTS].map(n => ({ key: n.key, label: label(n), unit: unit(n) })),
+      goals: order.map(n => ({ label: label(n), unit: unit(n), goal: state.goals[n.key],
+        average: average(planned, d => d.planned[n.key]), eaten: ate.length ? average(ate, d => d.eaten[n.key]) : null })),
+      // Only nutrients that every meal has a value for; anything else would look too low
+      more: MORE_NUTRIENTS.filter(n => planned.length && planned.every(d => d.meals.every(m => m.values[n.key] != null)))
+        .map(n => ({ label: n.label, unit: n.unit, average: average(planned, d => total(d.meals, n)) })),
+      note: "Averages count days with meals. Nutrition values are estimates. \"Eaten\" are meals marked with \"Ate it\" in ProTeen.",
+    }, exportFormat()).catch(e => toast("Export failed: " + e.message));
   }
 
   function openHealth() { APP.openHealth().catch(e => toast(e.message)); }

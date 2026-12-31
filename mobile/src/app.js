@@ -7,6 +7,7 @@ import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import { Preferences } from "@capacitor/preferences";
 import { Share } from "@capacitor/share";
+import { exportFile } from "./export.js";
 import { readOffers } from "./offers.js";
 import { nutritionReport } from "./report.js";
 
@@ -24,8 +25,8 @@ async function share(files) {
   const uris = [];
   for (const file of files) {
     const { uri } = await Filesystem.writeFile({
-      path: "share/" + file.name, data: file.text, directory: Directory.Cache,
-      encoding: Encoding.UTF8, recursive: true,
+      path: "share/" + file.name, data: file.base64 || file.text, directory: Directory.Cache,
+      encoding: file.base64 ? undefined : Encoding.UTF8, recursive: true, // without an encoding, data is base64
     });
     uris.push(uri);
   }
@@ -108,6 +109,8 @@ window.PROTEEN_APP = {
     select: id => { ProTeenTabs.select({ id }).catch(() => {}); },
     hide: hidden => { ProTeenTabs.hide({ hidden }).catch(() => {}); },
   } : null,
+  // Shares a week's nutrition as "pdf", "csv" or "txt"
+  exportNutrition: (week, format) => window.PROTEEN_APP.share([exportFile(week, format)]),
   offerControls,
   report: nutritionReport,
   storeState: (key, value) => { Preferences.set({ key, value }).catch(() => {}); },

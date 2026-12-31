@@ -50,6 +50,7 @@ After changing `planner.html`, `Meals.csv`, `Recipes.md` or anything in `src/`, 
 - **Open Apple Health** goes to Health's Nutrition section. Apple doesn't document that link, so it may stop working after an iOS update.
 - **Ate it** (iPhone) saves that one meal's nutrition to Apple Health. Tap it again to remove it. Planned meals are never sent to Health on their own, and the app only reads water and, if you turn it on, nutrition.
 - **Share week** sends the calendar, shopping list and nutrition report to other apps. It replaces **Save to ProTeen**.
+- **Export** in the Nutrition tab shares the week as a PDF, spreadsheet (CSV) or text, for example with an advisor. Choose the format in Settings.
 - **Offers** are in Settings and are imported. Make `discounts.json` on your computer with [`discounts.py`](../README.md#supermarket-offers), send it to your phone, then tap **Import offers**.
 - The original meals are built into the app. To change those, edit `Meals.csv` and build again.
 - Plans stay on the device and don't sync with the web planner.
